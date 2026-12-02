@@ -17,7 +17,6 @@ const EMPTY_ADVANCED = {
   dateTo: '',
   minAmount: '',
   maxAmount: '',
-  paymentMethod: '',
 };
 
 const scrollToList = () => {
@@ -119,7 +118,6 @@ export function FinanceDashboardClient() {
       if (appliedAdvancedFilters.dateTo && new Date(t.createdAt) > new Date(appliedAdvancedFilters.dateTo)) return false;
       if (appliedAdvancedFilters.minAmount && t.amount < Number(appliedAdvancedFilters.minAmount)) return false;
       if (appliedAdvancedFilters.maxAmount && t.amount > Number(appliedAdvancedFilters.maxAmount)) return false;
-      if (appliedAdvancedFilters.paymentMethod && t.paymentMethod !== appliedAdvancedFilters.paymentMethod) return false;
       return true;
     });
   }, [transactions, searchQuery, statusFilter, appliedAdvancedFilters]);
@@ -138,7 +136,6 @@ export function FinanceDashboardClient() {
       'Hasta': appliedAdvancedFilters.dateTo,
       'Monto min.': appliedAdvancedFilters.minAmount,
       'Monto max.': appliedAdvancedFilters.maxAmount,
-      'Metodo': appliedAdvancedFilters.paymentMethod,
     });
 
     toast.success('Transacciones exportadas', {

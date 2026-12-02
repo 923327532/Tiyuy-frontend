@@ -8,7 +8,6 @@ interface AdvancedFilters {
   dateTo: string;
   minAmount: string;
   maxAmount: string;
-  paymentMethod: string;
 }
 
 interface Props {
@@ -19,15 +18,6 @@ interface Props {
   onClose: () => void;
 }
 
-const PAYMENT_METHODS = [
-  { value: '', label: 'Todos los métodos' },
-  { value: 'CREDIT_CARD', label: 'Tarjeta de crédito' },
-  { value: 'DEBIT_CARD', label: 'Tarjeta de débito' },
-  { value: 'BANK_TRANSFER', label: 'Transferencia bancaria' },
-  { value: 'YAPE', label: 'Yape' },
-  { value: 'PLIN', label: 'Plin' },
-  { value: 'CASH', label: 'Efectivo' },
-];
 
 export function FinanceAdvancedFilters({ filters, onChange, onApply, onClear, onClose }: Props) {
   return (
@@ -89,19 +79,6 @@ export function FinanceAdvancedFilters({ filters, onChange, onApply, onClear, on
             value={filters.maxAmount}
             onChange={(e) => onChange('maxAmount', e.target.value)}
           />
-        </label>
-
-        <label className="agent-advanced-filters__field">
-          <span className="agent-advanced-filters__label">Método de pago</span>
-          <select
-            className="users-filters__select"
-            value={filters.paymentMethod}
-            onChange={(e) => onChange('paymentMethod', e.target.value)}
-          >
-            {PAYMENT_METHODS.map((method) => (
-              <option key={method.value} value={method.value}>{method.label}</option>
-            ))}
-          </select>
         </label>
 
         <div className="agent-advanced-filters__field">
