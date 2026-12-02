@@ -56,7 +56,6 @@ function DiscountRow({ discount, onClick }: DiscountRowProps) {
 export function DiscountsTab({ discounts }: DetailTabProps) {
   const handleViewDiscount = (discount: InmobiliariaDiscount) => {
     // TODO: Implement discount detail view
-    console.log('View discount:', discount);
   };
 
   return (

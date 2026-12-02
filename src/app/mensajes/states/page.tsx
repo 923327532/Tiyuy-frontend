@@ -99,7 +99,6 @@ export default function EstadosPanel({ user, onNewStatus, onStatusSelect, onStat
                 // No mostrar error al usuario ya que el compartido ya funcionó
             },
             onSuccess: () => {
-                console.log('Share registrado exitosamente en el backend');
             }
         });
     };

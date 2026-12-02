@@ -53,7 +53,6 @@ export function PaymentConfirmationClient({ paymentId }: { paymentId: string }) 
       });
 
       const data = await response.json();
-      console.log('🔧 Force process payment response:', data);
       
       if (data.activated) {
         setStatus('success');
@@ -83,7 +82,6 @@ export function PaymentConfirmationClient({ paymentId }: { paymentId: string }) 
       );
       const data = await response.json();
       
-      console.log('🔍 Check payment status:', data);
       setSubscriptionStatus(data.status || '');
       
       if (data.activated) {

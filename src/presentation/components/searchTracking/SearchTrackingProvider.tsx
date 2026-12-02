@@ -25,7 +25,6 @@ export function SearchTrackingProvider({ children, searchData }: SearchTrackingP
     const hasChanged = JSON.stringify(searchData) !== JSON.stringify(previousSearchData.current);
     
     if (hasChanged) {
-      console.log('SearchTracking: Datos cambiaron, trackeando nueva búsqueda:', searchData);
       trackSearch(searchData);
       previousSearchData.current = searchData;
     }

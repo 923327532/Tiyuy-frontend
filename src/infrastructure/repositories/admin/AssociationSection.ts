@@ -43,11 +43,8 @@ export abstract class AssociationSection extends DeveloperDiscountSection {
     if (params.sort) searchParams.append('sort', params.sort);
 
     const url = `${this.basePath}/developers/search?${searchParams.toString()}`;
-    console.log('AdminRepository.searchDevelopers - URL:', url);
-    console.log('AdminRepository.searchDevelopers - params:', params);
 
     const response = await axiosClient.get(url);
-    console.log('AdminRepository.searchDevelopers - response:', response.data);
     return response.data;
   }
 

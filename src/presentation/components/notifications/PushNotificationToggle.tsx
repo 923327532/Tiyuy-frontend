@@ -31,7 +31,6 @@ async function getServiceWorkerRegistration(): Promise<ServiceWorkerRegistration
     if (existing) return existing;
     
     const registration = await navigator.serviceWorker.register('/sw.js');
-    console.log('[Push] Service Worker registered:', registration);
     return registration;
   } catch (error) {
     console.error('[Push] Service Worker registration failed:', error);
@@ -55,7 +54,6 @@ async function subscribeToPush(): Promise<PushSubscription | null> {
       applicationServerKey: urlBase64ToUint8Array(vapidPublicKey) as unknown as BufferSource
     });
     
-    console.log('[Push] Subscribed:', subscription);
     
     return {
       endpoint: subscription.endpoint,
@@ -77,7 +75,6 @@ async function unsubscribeFromPush(): Promise<boolean> {
   const subscription = await registration.pushManager.getSubscription();
   if (subscription) {
     await subscription.unsubscribe();
-    console.log('[Push] Unsubscribed');
     return true;
   }
   return false;

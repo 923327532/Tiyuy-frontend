@@ -271,7 +271,6 @@ export default function UnifiedNotificationsPanel({
                         onClick={(e) => {
                           e.stopPropagation();
                           // Navigate to event
-                          console.log('Navigate to event:', notification.eventId);
                         }}
                         className="flex-1 text-xs bg-blue-600 text-white px-3 py-1.5 rounded hover:bg-blue-700 transition-colors"
                       >

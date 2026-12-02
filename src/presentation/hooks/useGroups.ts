@@ -33,7 +33,6 @@ export function useGroups(userId?: number) {
     mutationFn: (data: CreateGroupData) => groupUseCases.createGroup(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['groups'] });
-      console.log('Group created successfully');
     },
     onError: (error) => {
       console.error('Error creating group:', error);
@@ -45,7 +44,6 @@ export function useGroups(userId?: number) {
     mutationFn: (groupId: number) => groupUseCases.joinGroup(groupId, userId || 0),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['groups'] });
-      console.log('Joined group successfully');
     },
     onError: (error) => {
       console.error('Error joining group:', error);
@@ -57,7 +55,6 @@ export function useGroups(userId?: number) {
     mutationFn: (groupId: number) => groupUseCases.leaveGroup(groupId, userId || 0),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['groups'] });
-      console.log('Left group successfully');
     },
     onError: (error) => {
       console.error('Error leaving group:', error);
@@ -100,7 +97,6 @@ export function useGroupPosts(groupId: number) {
       groupUseCases.createGroupPost(groupId, data, data.userId),
     onSuccess: (result) => {
       queryClient.invalidateQueries({ queryKey: ['group-posts', groupId] });
-      console.log('Post created successfully:', result);
       return result;
     },
     onError: (error) => {
@@ -114,7 +110,6 @@ export function useGroupPosts(groupId: number) {
       groupUseCases.deleteGroupPost(postId, 0), // userId will be obtained from context
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['group-posts', groupId] });
-      console.log('Post deleted successfully');
     },
     onError: (error) => {
       console.error('Error deleting post:', error);
@@ -159,7 +154,6 @@ export function useGroupComments(groupId: number, postId: number) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['group-comments', groupId, postId] });
       queryClient.invalidateQueries({ queryKey: ['group-posts'] }); // Para actualizar contador
-      console.log('Comment created successfully');
     },
     onError: (error) => {
       console.error(' Error al crear comentario:', error);
@@ -173,7 +167,6 @@ export function useGroupComments(groupId: number, postId: number) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['group-comments', postId] });
       queryClient.invalidateQueries({ queryKey: ['group-posts'] }); // Para actualizar contador
-      console.log('Comment deleted successfully');
     },
     onError: (error) => {
       console.error(' Error al eliminar comentario:', error);
@@ -204,7 +197,6 @@ export function useGroupInteractions(currentUserId?: number) {
     mutationFn: (postId: number) => groupUseCases.toggleGroupPostLike(postId, currentUserId || 0),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['group-posts'] });
-      console.log('Post like updated');
     },
     onError: (error) => {
       console.error('Error liking post:', error);
@@ -217,7 +209,6 @@ export function useGroupInteractions(currentUserId?: number) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['group-comments'] });
       queryClient.invalidateQueries({ queryKey: ['group-posts'] });
-      console.log('Comment like updated');
     },
     onError: (error) => {
       console.error('Error liking comment:', error);
@@ -230,7 +221,6 @@ export function useGroupInteractions(currentUserId?: number) {
       groupUseCases.shareGroupPost(postId, currentUserId || 0, message),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['group-posts'] });
-      console.log('Post shared successfully');
     },
     onError: (error) => {
       console.error('Error sharing post:', error);
@@ -259,7 +249,6 @@ export function useGroupImages() {
       groupUseCases.uploadGroupPostImages(postId, files),
     onSuccess: (imageUrls) => {
       queryClient.invalidateQueries({ queryKey: ['group-posts'] });
-      console.log('Images uploaded successfully:', imageUrls);
     },
     onError: (error) => {
       console.error('Error uploading images:', error);
@@ -271,7 +260,6 @@ export function useGroupImages() {
     mutationFn: (imageUrl: string) => groupUseCases.deleteGroupPostImage(imageUrl),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['group-posts'] });
-      console.log('Image deleted successfully');
     },
     onError: (error) => {
       console.error('Error deleting image:', error);

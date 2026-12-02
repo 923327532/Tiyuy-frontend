@@ -84,7 +84,6 @@ export function ProjectMultimediaStep({ formData, onChange, propertyId, unitBlue
     const token = authStorage.getToken() || localStorage.getItem('tiyuy-auth-token') || localStorage.getItem('token');
     if (!token) return;
 
-    console.log('Subiendo planos de unidades desde paso 3...');
     
     // Guardar las URLs subidas para actualizar las unidades
     const uploadedBlueprints: {[key: number]: string} = {};
@@ -108,7 +107,6 @@ export function ProjectMultimediaStep({ formData, onChange, propertyId, unitBlue
             if (response.ok) {
               const result = await response.json();
               const uploadedUrl = Array.isArray(result) ? result[0] : result.url;
-              console.log(`Plano de unidad ${unitId} subido:`, uploadedUrl);
               
               // Guardar la URL para actualizar la unidad
               uploadedBlueprints[parseInt(unitId)] = uploadedUrl;
@@ -139,7 +137,6 @@ export function ProjectMultimediaStep({ formData, onChange, propertyId, unitBlue
             if (response.ok) {
               const result = await response.json();
               const uploadedUrl = Array.isArray(result) ? result[0] : result.url;
-              console.log(`Plano de grupo ${groupId} subido:`, uploadedUrl);
               
               // Guardar la URL para actualizar el grupo
               uploadedBlueprints[parseInt(groupId)] = uploadedUrl;
@@ -195,7 +192,6 @@ export function ProjectMultimediaStep({ formData, onChange, propertyId, unitBlue
       const backendType = type === 'images' ? 'PHOTO' : type === 'blueprints' ? 'BLUEPRINT' : 'RENDER';
       formDataUpload.append('mediaType', backendType);
 
-      console.log(`Subiendo ${files.length} archivos al proyecto ${propertyId}`);
 
       const progressInterval = setInterval(() => {
         setUploadProgress((prev) => Math.min(prev + 5, 95));
@@ -205,7 +201,6 @@ export function ProjectMultimediaStep({ formData, onChange, propertyId, unitBlue
       const endpoint = entityType === 'project' ? 'projects' : 'properties';
       const uploadUrl = `/api/${endpoint}/${propertyId}/upload`;
 
-      console.log(`Enviando POST a: ${uploadUrl}`);
 
       const response = await fetch(uploadUrl, {
         method: 'POST',
@@ -294,7 +289,7 @@ export function ProjectMultimediaStep({ formData, onChange, propertyId, unitBlue
                     src={image}
                     alt={`Imagen ${index + 1}`}
                     className="w-full h-full object-cover"
-                    onLoad={() => console.log(`Imagen ${index + 1} cargada: ${image}`)}
+
                     onError={() => console.error(`Error cargando imagen ${index + 1}: ${image}`)}
                   />
                 </div>

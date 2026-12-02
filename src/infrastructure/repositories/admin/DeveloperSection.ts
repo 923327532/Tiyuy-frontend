@@ -47,11 +47,8 @@ export abstract class DeveloperSection extends FinanceSection {
   }
 
   async changeDeveloperStatus(id: number, data: { status: string; reason?: string; notifyDeveloper?: boolean }): Promise<void> {
-    console.log('[DEBUG AdminRepository] changeDeveloperStatus llamado:', { id, data });
-    console.log('[DEBUG AdminRepository] URL:', `${this.basePath}/developers/${id}/status`);
     try {
       const response = await axiosClient.put(`${this.basePath}/developers/${id}/status`, data);
-      console.log('[DEBUG AdminRepository] Respuesta exitosa:', response.status);
     } catch (error) {
       console.error('[DEBUG AdminRepository] Error en petición:', error);
       throw error;

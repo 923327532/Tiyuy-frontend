@@ -111,13 +111,10 @@ export const useProjects = () => {
   const useCreateProject = () => {
     return useMutation({
       mutationFn: (projectData: Parameters<typeof projectRepo.createProject>[0]) => {
-        console.log(' useCreateProject - Datos que se enviaran:', projectData);
-        console.log(' useCreateProject - Llamando a projectRepo.createProject...');
         
         return projectRepo.createProject(projectData);
       },
       onSuccess: (result) => {
-        console.log(' useCreateProject - Proyecto creado exitosamente:', result);
         queryClient.invalidateQueries({ queryKey: PROJECT_KEYS.lists() });
       },
       onError: (error) => {

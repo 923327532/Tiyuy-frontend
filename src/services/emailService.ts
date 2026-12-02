@@ -17,8 +17,6 @@ export const emailService = {
     };
 
     try {
-      console.log('Email de bienvenida enviado a:', email);
-      console.log('Contenido:', welcomeEmail);
 
       return { success: true, message: 'Email de bienvenida enviado' };
 
@@ -38,8 +36,6 @@ export const emailService = {
     };
 
     try {
-      console.log('Email de recuperación enviado a:', email);
-      console.log('URL de reset:', resetUrl);
 
       return { success: true, message: 'Email de recuperación enviado' };
 

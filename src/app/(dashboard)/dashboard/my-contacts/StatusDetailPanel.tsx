@@ -145,7 +145,6 @@ export default function StatusDetailPanel({ status, user, onClose }: StatusDetai
       const hoursSinceCreation = (now.getTime() - createdAt.getTime()) / (1000 * 60 * 60);
 
       if (hoursSinceCreation > 48) {
-        console.log('Estado expirado, ocultando...');
       }
     }
   }, [status]);

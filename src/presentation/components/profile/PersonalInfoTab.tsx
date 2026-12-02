@@ -35,7 +35,6 @@ export const PersonalInfoTab: React.FC<PersonalInfoTabProps> = ({ user }) => {
     setSuccessMessage('');
 
     try {
-      console.log('Actualizando perfil:', formData);
       
       // Conectar con backend para actualizar perfil
       await updateProfile(formData);

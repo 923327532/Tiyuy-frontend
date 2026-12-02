@@ -54,7 +54,6 @@ export function AdminRealtime() {
       wsRef.current = ws;
 
       ws.onopen = () => {
-        console.log('WebSocket connected');
         setIsConnected(true);
         setConnectionStatus('connected');
         setLastActivity(new Date().toISOString());
@@ -82,7 +81,6 @@ export function AdminRealtime() {
       };
 
       ws.onclose = (event) => {
-        console.log('WebSocket disconnected:', event);
         setIsConnected(false);
         setConnectionStatus('disconnected');
         
@@ -117,7 +115,6 @@ export function AdminRealtime() {
 
     switch (message.type) {
       case 'connection_established':
-        console.log('WebSocket authenticated:', message.userId);
         break;
 
       case 'new_message':
@@ -146,7 +143,6 @@ export function AdminRealtime() {
         break;
 
       default:
-        console.log('Unknown WebSocket message type:', message.type);
     }
   };
 

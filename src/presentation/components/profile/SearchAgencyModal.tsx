@@ -35,10 +35,6 @@ export default function SearchAgencyModal({
   });
 
   // Debug logging
-  console.log('SearchAgencyModal - searchResults:', searchResults);
-  console.log('SearchAgencyModal - isSearching:', isSearching);
-  console.log('SearchAgencyModal - searchError:', searchError);
-  console.log('SearchAgencyModal - searchQuery:', searchQuery, 'cityFilter:', cityFilter);
 
   const agencies = searchResults?.content || [];
 

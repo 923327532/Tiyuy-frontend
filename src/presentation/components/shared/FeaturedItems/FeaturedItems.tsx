@@ -89,16 +89,13 @@ export function FeaturedItems<T>({
         setIsLoading(true);
         setError(null);
         
-        console.log(`🔍 Cargando ${itemName}s destacados...`);
         
         // Cargar items destacados
         const result = await repository.getFeaturedItems();
         let itemsContent = result.content || [];
-        console.log(`✅ ${itemName}s destacados recibidos:`, itemsContent.length);
         
         // Si hay menos de 15, rellenar con recientes para que el carrusel se vea completo
         if (itemsContent.length < 15) {
-          console.log(`⚠️ Solo hay ${itemsContent.length} destacados, rellenando con recientes...`);
           try {
             let recentResult;
             if ('searchProjects' in repository) {
@@ -115,7 +112,6 @@ export function FeaturedItems<T>({
               itemsContent = [...itemsContent, ...additionalProps].slice(0, 15);
             }
           } catch (recentError) {
-            console.log('❌ Error cargando items recientes:', recentError);
           }
         }
         

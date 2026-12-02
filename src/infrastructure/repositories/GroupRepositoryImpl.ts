@@ -31,7 +31,6 @@ export class GroupRepositoryImpl implements GroupRepository {
   }
 
   async leaveGroup(groupId: number, userId: number): Promise<void> {
-    console.log('🔍 LEAVE GROUP - Method: DELETE, URL:', GROUP_ENDPOINTS.LEAVE(groupId));
     await axiosClient.delete(GROUP_ENDPOINTS.LEAVE(groupId));
   }
   
@@ -50,14 +49,8 @@ export class GroupRepositoryImpl implements GroupRepository {
     const baseURL = axiosClient.defaults.baseURL;
     const fullURL = baseURL + endpoint;
     
-    console.log('🚀 GroupRepositoryImpl.createGroupPost:');
-    console.log('📍 baseURL:', baseURL);
-    console.log('📍 endpoint:', endpoint);
-    console.log('📍 FULL URL:', fullURL);
-    console.log('📍 Data:', data);
     
     const response = await axiosClient.post(endpoint, data);
-    console.log('✅ Post created successfully:', response.data);
     return this.mapToGroupPost(response.data);
   }
 
@@ -102,22 +95,14 @@ export class GroupRepositoryImpl implements GroupRepository {
 
   async shareGroupPost(postId: number, userId: number, message?: string): Promise<GroupShare> {
     const endpoint = GROUP_ENDPOINTS.SHARE_POST(postId);
-    console.log('Share request details:');
-    console.log('  - postId:', postId);
-    console.log('  - userId:', userId);
-    console.log('  - message:', message);
-    console.log('  - endpoint:', endpoint);
-    console.log('  - full URL:', `${axiosClient.defaults.baseURL}${endpoint}`);
     
     try {
       // Send share request - backend now allows multiple shares
-      console.log('📡 Sending share request...');
       const response = await axiosClient.post(endpoint, message || '', {
         headers: {
           'Content-Type': 'application/json'
         }
       });
-      console.log('Share response:', response.data);
       return this.mapToGroupShare(response.data);
     } catch (error: any) {
       console.error('Share error details:');
@@ -127,10 +112,8 @@ export class GroupRepositoryImpl implements GroupRepository {
       console.error('  - data:', error.response?.data);
       
       // Try alternative format if first attempt fails
-      console.log('Trying alternative format with object...');
       try {
         const altResponse = await axiosClient.post(endpoint, { shareMessage: message });
-        console.log('Alternative share response:', altResponse.data);
         return this.mapToGroupShare(altResponse.data);
       } catch (altError: any) {
         console.error('Alternative format also failed:', altError.message);

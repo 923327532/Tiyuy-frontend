@@ -163,10 +163,8 @@ export default function AdminProfilePage() {
     const isValidType = ALLOWED_IMAGE_TYPES.includes(file.type);
     const isValidExtension = ALLOWED_EXTENSIONS.includes(fileExtension);
 
-    console.log('Validando archivo:', { name: file.name, type: file.type, extension: fileExtension, isValidType, isValidExtension });
 
     if (!isValidType || !isValidExtension) {
-      console.log('Archivo rechazado - formato no permitido');
       setFormatErrorFile({ name: file.name, type: file.type || 'desconocido' });
       setShowFormatError(true);
       // Resetear el input

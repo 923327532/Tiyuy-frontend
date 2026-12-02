@@ -107,7 +107,6 @@ export function GrupoPostsPanel({ groupId, groupName, currentUserId, currentUser
     setBackgroundColor(color);
     const optimalTextColor = getOptimalTextColor(color);
     setTextColor(optimalTextColor);
-    console.log(`Background: ${color}  Text: ${optimalTextColor}`);
   };
 
   // State for managing comments per post - Initialize properly to prevent undefined
@@ -156,7 +155,6 @@ export function GrupoPostsPanel({ groupId, groupName, currentUserId, currentUser
       queryClient.invalidateQueries({ queryKey: ['group-posts', groupId] });
       
       setEditingPost({ ...editingPost, [post.id]: false });
-      console.log('Post edited successfully');
     } catch (error) {
       console.error('Error editing post:', error);
       toast.error('Error al editar la publicación. Inténtalo de nuevo.');
@@ -174,7 +172,6 @@ export function GrupoPostsPanel({ groupId, groupName, currentUserId, currentUser
     try {
       await deletePost(post.id);
       setShowPostMenu({ ...showPostMenu, [post.id]: false });
-      console.log('Post deleted successfully');
     } catch (error) {
       console.error('Error deleting post:', error);
       toast.error('Error al eliminar la publicación. Inténtalo de nuevo.');
@@ -199,24 +196,19 @@ export function GrupoPostsPanel({ groupId, groupName, currentUserId, currentUser
     try {
       // 1. Create post first (without images) - use mutateAsync to get result
       const createdPost = await createPostAsync({ ...postData, userId: currentUserId });
-      console.log('Post created successfully:', createdPost);
 
       // 2. Upload images if any
       if (selectedImages.length > 0 && createdPost?.id) {
-        console.log('Uploading', selectedImages.length, 'images to post', createdPost.id);
         
         try {
           // Use GroupRepositoryImpl directly to upload images
           const groupRepository = new GroupRepositoryImpl();
           const uploadedUrls = await groupRepository.uploadGroupPostImages(createdPost.id, selectedImages);
           
-          console.log('Images uploaded successfully:', uploadedUrls);
-          console.log('Images already associated to post', createdPost.id);
           
           // Invalidate cache to force posts refresh
           setTimeout(() => {
             queryClient.invalidateQueries({ queryKey: ['group-posts', groupId] });
-            console.log('Cache invalidated - refreshing posts...');
           }, 500); // Small delay to ensure backend updated
           
         } catch (uploadError) {
@@ -272,7 +264,6 @@ export function GrupoPostsPanel({ groupId, groupName, currentUserId, currentUser
       ...prev, 
       [post.id]: !(prev[post.id] || false)
     }));
-    console.log('Toggle comentarios para post:', post.id, 'new state:', !(showComments[post.id] || false));
   };
 
   const handleCommentInputChange = (postId: number, value: string) => {
@@ -293,7 +284,6 @@ export function GrupoPostsPanel({ groupId, groupName, currentUserId, currentUser
       }));
       
       // TODO: Call backend API to toggle like
-      console.log('Toggle like for comment:', commentId, 'new state:', !isCurrentlyLiked);
       
       // For now, just toggle the UI state
     } catch (error) {
@@ -319,7 +309,6 @@ export function GrupoPostsPanel({ groupId, groupName, currentUserId, currentUser
     if (!reply || !reply.trim()) return;
     
     try {
-      console.log('Sending reply:', { groupId, postId, commentId, reply, userId: currentUserId });
       
       const groupUseCases = new GroupUseCases(new GroupRepositoryImpl());
       await groupUseCases.createGroupComment(groupId, postId, {
@@ -327,7 +316,6 @@ export function GrupoPostsPanel({ groupId, groupName, currentUserId, currentUser
         replyToCommentId: commentId
       }, currentUserId);
       
-      console.log('Reply sent successfully');
       
       // Clear input and close reply
       setReplyInputs(prev => ({ ...prev, [commentId]: '' }));
@@ -357,7 +345,6 @@ export function GrupoPostsPanel({ groupId, groupName, currentUserId, currentUser
     if (!comment || !comment.trim()) return;
     
     try {
-      console.log('Sending comment:', { groupId, postId, comment, userId: currentUserId });
       
       // Use GroupUseCases directly
       const groupUseCases = new GroupUseCases(new GroupRepositoryImpl());
@@ -365,7 +352,6 @@ export function GrupoPostsPanel({ groupId, groupName, currentUserId, currentUser
         content: comment.trim()
       }, currentUserId);
       
-      console.log('Comment sent successfully');
       
       // Clear input
       setCommentInputs(prev => ({ ...prev, [postId]: '' }));
@@ -377,7 +363,6 @@ export function GrupoPostsPanel({ groupId, groupName, currentUserId, currentUser
       queryClient.invalidateQueries({ queryKey: ['group-posts'] });
       queryClient.invalidateQueries({ queryKey: ['group-comments', postId] });
       
-      console.log('Comment created and cache invalidated');
       
     } catch (error) {
       console.error('Error sending comment:', error);

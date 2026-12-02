@@ -232,7 +232,6 @@ export default function StatusDetailPanel({ status, user, onClose, statuses = []
       // Si han pasado más de 48 horas, ocultar el estado
       if (hoursSinceCreation > 48) {
         // No guardar más información de este estado
-        console.log('Estado expirado, ocultando...');
         // El estado se dejará de mostrar en la lista principal
         // Esto evita saturar el backend con información antigua
       }

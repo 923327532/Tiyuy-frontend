@@ -37,7 +37,6 @@ export function useAddReaction() {
       });
     },
     onSuccess: (response, variables) => {
-      console.log('✅ Reacción añadida:', response);
       // Invalidar cache del chat para refrescar mensajes
       queryClient.invalidateQueries({ queryKey: ['chat-messages', variables.chatId] });
       queryClient.invalidateQueries({ queryKey: ['chats'] });
@@ -77,7 +76,6 @@ export function useRemoveReaction() {
       });
     },
     onSuccess: (response, variables) => {
-      console.log('✅ Reacción eliminada:', response);
       // Invalidar cache del chat para refrescar mensajes
       queryClient.invalidateQueries({ queryKey: ['chat-messages', variables.chatId] });
       queryClient.invalidateQueries({ queryKey: ['chats'] });

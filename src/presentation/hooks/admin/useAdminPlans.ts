@@ -22,10 +22,8 @@ export const useActiveSubscriptionPlans = () => {
   return useQuery({
     queryKey: [ADMIN_QUERY_KEY, 'subscriptions', 'plans', 'active'],
     queryFn: async () => {
-      console.log('Fetching active subscription plans...');
       try {
         const plans = await adminRepository.getActiveSubscriptionPlans();
-        console.log('Active subscription plans fetched:', plans);
         return plans;
       } catch (error) {
         console.error('Error fetching active subscription plans:', error);
