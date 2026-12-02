@@ -108,6 +108,11 @@ export abstract class DeveloperSection extends FinanceSection {
     return response.data;
   }
 
+  async generateDeveloperDiscountCode(): Promise<{ code: string }> {
+    const response = await axiosClient.post(`${this.basePath}/developers/discount-codes/generate-code`);
+    return response.data;
+  }
+
   async createDeveloperDiscountCode(developerId: number, data: CreateInmobiliariaDiscountRequest): Promise<InmobiliariaDiscount> {
     const response = await axiosClient.post(`${this.basePath}/developers/${developerId}/discount-codes`, data);
     return response.data;

@@ -4,6 +4,7 @@ import { Tag, X } from 'lucide-react';
 import { Modal } from '@/presentation/components/ui/Modal';
 import type { DeveloperDiscountTarget } from '@/core/domain/entities/Admin';
 import { SECONDARY_BUTTON } from '@/presentation/components/admin/users/components/detail/ui/detailParts';
+import { DiscountCodeField } from '@/presentation/components/admin/discounts/components/DiscountCodeField';
 import '@/presentation/components/admin/users/components/detail/styles/UserDetailModal.css';
 import {
   FIELD_INPUT,
@@ -41,6 +42,9 @@ export default function CreateAgencyDiscountModal({
 }: CreateAgencyDiscountModalProps) {
   const canCreate = Boolean(newDiscount.code.trim()) && Boolean(newDiscount.discountPercentage);
 
+  // Clave para reiniciar el estado de generación de código al reabrir el modal
+  const codeFieldResetKey = isOpen ? `agency-discount-${selectedAgency?.id ?? 'new'}` : 'closed';
+
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="xl">
       <div className="user-detail-modal__surface">
@@ -76,22 +80,19 @@ export default function CreateAgencyDiscountModal({
         <div className="user-detail-modal__content">
           <div className="space-y-4">
             <section className={PANEL}>
-              <label htmlFor="discount-code" className={FIELD_LABEL}>
-                Código de Descuento
-              </label>
-              <input
-                id="discount-code"
-                type="text"
+              <DiscountCodeField
                 value={newDiscount.code}
-                onChange={(event) =>
-                  setNewDiscount({ ...newDiscount, code: event.target.value.toUpperCase() })
-                }
-                placeholder="Ej: INMO20OFF"
-                className={`${FIELD_INPUT} font-mono`}
+                onChange={(code) => setNewDiscount({ ...newDiscount, code })}
+                applicability="AGENCY_SPECIFIC"
+                generator="developer"
+                label="Código de Descuento"
+                placeholder="Ej: INMO20OFF o genera uno automático"
+                helperText="Este código será único para esta inmobiliaria. Puedes escribirlo o generarlo automáticamente."
+                labelClassName={FIELD_LABEL}
+                inputClassName={`${FIELD_INPUT} font-mono`}
+                buttonClassName="inline-flex h-[2.625rem] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                resetKey={codeFieldResetKey}
               />
-              <p className="mt-1.5 text-xs text-slate-500">
-                Este código será único para esta inmobiliaria.
-              </p>
             </section>
 
             <section className={PANEL}>

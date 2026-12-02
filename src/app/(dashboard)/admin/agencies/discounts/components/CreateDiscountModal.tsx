@@ -1,5 +1,6 @@
 'use client';
 
+import { DiscountCodeField } from '@/presentation/components/admin/discounts/components/DiscountCodeField';
 import { NewDiscountForm } from '../types';
 
 interface CreateDiscountModalProps {
@@ -22,6 +23,9 @@ export function CreateDiscountModal({
   onSubmit,
 }: CreateDiscountModalProps) {
   if (!isOpen) return null;
+
+  // Clave para reiniciar el estado de generación de código al reabrir el modal
+  const codeFieldResetKey = isOpen ? `agency-discount-create-${newDiscount.developerId ?? 'new'}` : 'closed';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
@@ -49,17 +53,20 @@ export function CreateDiscountModal({
               {developers.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
             </select>
           </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Código *</label>
-            <input
-              type="text"
-              value={newDiscount.code}
-              onChange={(e) => setNewDiscount(prev => ({ ...prev, code: e.target.value.toUpperCase() }))}
-              required
-              placeholder="DESCUENTO20"
-              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 uppercase"
-            />
-          </div>
+          <DiscountCodeField
+            value={newDiscount.code}
+            onChange={(code) => setNewDiscount(prev => ({ ...prev, code }))}
+            applicability="AGENCY_SPECIFIC"
+            generator="developer"
+            label="Código *"
+            required
+            placeholder="DESCUENTO20 o genera uno automático"
+            helperText="Puedes escribirlo manualmente o generar un código único y seguro."
+            labelClassName="block text-xs font-medium text-slate-700 mb-1"
+            inputClassName="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 uppercase font-mono"
+            buttonClassName="inline-flex h-[38px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+            resetKey={codeFieldResetKey}
+          />
           <div>
             <label className="block text-xs font-medium text-slate-700 mb-1">Descuento % *</label>
             <input
