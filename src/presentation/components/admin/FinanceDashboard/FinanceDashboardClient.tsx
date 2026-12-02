@@ -42,10 +42,13 @@ export function FinanceDashboardClient() {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
-  const [advancedFilters, setAdvancedFilters] = useState(EMPTY_ADVANCED);
+  const [draftAdvancedFilters, setDraftAdvancedFilters] = useState(EMPTY_ADVANCED);
+  const [appliedAdvancedFilters, setAppliedAdvancedFilters] = useState(EMPTY_ADVANCED);
   const [pageSize, setPageSize] = useState(10);
 
-  const hasFilter = Boolean(searchQuery || statusFilter || Object.values(advancedFilters).some(Boolean));
+  const hasFilter = Boolean(
+    searchQuery || statusFilter || Object.values(appliedAdvancedFilters).some(Boolean)
+  );
 
   const handleSearchChange = useCallback((value: string) => {
     setSearchQuery(value);
@@ -66,24 +69,36 @@ export function FinanceDashboardClient() {
   const handleClearFilters = useCallback(() => {
     setSearchQuery('');
     setStatusFilter('');
-    setAdvancedFilters(EMPTY_ADVANCED);
+    setDraftAdvancedFilters(EMPTY_ADVANCED);
+    setAppliedAdvancedFilters(EMPTY_ADVANCED);
     setTxPage(0);
   }, [setTxPage]);
 
+  const handleToggleAdvancedFilters = useCallback(() => {
+    setShowAdvancedFilters((prev) => {
+      const next = !prev;
+      if (next) {
+        setDraftAdvancedFilters(appliedAdvancedFilters);
+      }
+      return next;
+    });
+  }, [appliedAdvancedFilters]);
+
   const handleAdvancedFilterChange = useCallback(
-    (field: keyof typeof advancedFilters, value: string) => {
-      setAdvancedFilters((prev) => ({ ...prev, [field]: value }));
+    (field: keyof typeof EMPTY_ADVANCED, value: string) => {
+      setDraftAdvancedFilters((prev) => ({ ...prev, [field]: value }));
     },
     []
   );
 
   const handleApplyAdvancedFilters = useCallback(() => {
+    setAppliedAdvancedFilters(draftAdvancedFilters);
     setShowAdvancedFilters(false);
     setTxPage(0);
-  }, [setTxPage]);
+  }, [draftAdvancedFilters, setTxPage]);
 
   const handleClearAdvancedFilters = useCallback(() => {
-    setAdvancedFilters(EMPTY_ADVANCED);
+    setDraftAdvancedFilters(EMPTY_ADVANCED);
   }, []);
 
   const handlePageSizeChange = useCallback((size: number) => {
@@ -100,14 +115,14 @@ export function FinanceDashboardClient() {
         if (!matchesEmail && !matchesAmount && !matchesMethod) return false;
       }
       if (statusFilter && t.status !== statusFilter) return false;
-      if (advancedFilters.dateFrom && new Date(t.createdAt) < new Date(advancedFilters.dateFrom)) return false;
-      if (advancedFilters.dateTo && new Date(t.createdAt) > new Date(advancedFilters.dateTo)) return false;
-      if (advancedFilters.minAmount && t.amount < Number(advancedFilters.minAmount)) return false;
-      if (advancedFilters.maxAmount && t.amount > Number(advancedFilters.maxAmount)) return false;
-      if (advancedFilters.paymentMethod && t.paymentMethod !== advancedFilters.paymentMethod) return false;
+      if (appliedAdvancedFilters.dateFrom && new Date(t.createdAt) < new Date(appliedAdvancedFilters.dateFrom)) return false;
+      if (appliedAdvancedFilters.dateTo && new Date(t.createdAt) > new Date(appliedAdvancedFilters.dateTo)) return false;
+      if (appliedAdvancedFilters.minAmount && t.amount < Number(appliedAdvancedFilters.minAmount)) return false;
+      if (appliedAdvancedFilters.maxAmount && t.amount > Number(appliedAdvancedFilters.maxAmount)) return false;
+      if (appliedAdvancedFilters.paymentMethod && t.paymentMethod !== appliedAdvancedFilters.paymentMethod) return false;
       return true;
     });
-  }, [transactions, searchQuery, statusFilter, advancedFilters]);
+  }, [transactions, searchQuery, statusFilter, appliedAdvancedFilters]);
 
   const handleExport = useCallback(() => {
     if (filteredTransactions.length === 0) {
@@ -116,20 +131,20 @@ export function FinanceDashboardClient() {
     }
 
     exportFinanceExcel(filteredTransactions, {
-      Búsqueda: searchQuery,
+      Busqueda: searchQuery,
       Estado: statusFilter,
       Periodo: dateRange,
-      'Desde': advancedFilters.dateFrom,
-      'Hasta': advancedFilters.dateTo,
-      'Monto mín.': advancedFilters.minAmount,
-      'Monto máx.': advancedFilters.maxAmount,
-      'Método': advancedFilters.paymentMethod,
+      'Desde': appliedAdvancedFilters.dateFrom,
+      'Hasta': appliedAdvancedFilters.dateTo,
+      'Monto min.': appliedAdvancedFilters.minAmount,
+      'Monto max.': appliedAdvancedFilters.maxAmount,
+      'Metodo': appliedAdvancedFilters.paymentMethod,
     });
 
     toast.success('Transacciones exportadas', {
       description: `${filteredTransactions.length} transacciones descargadas en Excel`,
     });
-  }, [filteredTransactions, searchQuery, statusFilter, dateRange, advancedFilters]);
+  }, [filteredTransactions, searchQuery, statusFilter, dateRange, appliedAdvancedFilters]);
 
   const pagedTransactions = useMemo(
     () => filteredTransactions.slice(txPage * pageSize, (txPage + 1) * pageSize),
@@ -172,14 +187,14 @@ export function FinanceDashboardClient() {
         onStatusChange={handleStatusChange}
         hasFilter={hasFilter}
         onClearFilters={handleClearFilters}
-        onToggleFilters={() => setShowAdvancedFilters((value) => !value)}
+        onToggleFilters={handleToggleAdvancedFilters}
         onExport={handleExport}
         filtersOpen={showAdvancedFilters}
       />
 
       {showAdvancedFilters && (
         <FinanceAdvancedFilters
-          filters={advancedFilters}
+          filters={draftAdvancedFilters}
           onChange={handleAdvancedFilterChange}
           onApply={handleApplyAdvancedFilters}
           onClear={handleClearAdvancedFilters}
