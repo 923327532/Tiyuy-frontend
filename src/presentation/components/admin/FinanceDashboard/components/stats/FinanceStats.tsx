@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import { AlertCircle, Clock, DollarSign, Percent, TrendingUp, Users } from 'lucide-react';
 import { KpiCard } from '@/presentation/components/ui/Card';
 import {
@@ -24,6 +26,7 @@ interface Props {
 }
 
 export function FinanceStats({ stats, loading, onSelectStatus, onShowAll }: Props) {
+  useCurrency();
   const totalRevenue = stats?.totalRevenue ?? 0;
   const monthlyRevenue = stats?.monthlyRevenue ?? 0;
   const activeSubscriptions = stats?.activeSubscriptions ?? 0;

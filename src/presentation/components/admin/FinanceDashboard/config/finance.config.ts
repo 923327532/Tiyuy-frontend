@@ -1,3 +1,4 @@
+import { formatGlobalMoney } from '@/presentation/context/CurrencyContext';
 /**
  * Finance Dashboard Configuration
  * Mirrors campaigns.config.ts structure
@@ -113,10 +114,8 @@ export function getFinanceHistorySummary(history: FinanceHistoryDto | undefined)
   };
 }
 
-export function formatCurrencyCompact(value: number): string {
-  if (value >= 1_000_000) return `S/ ${(value / 1_000_000).toFixed(1)}M`;
-  if (value >= 1_000) return `S/ ${(value / 1_000).toFixed(1)}K`;
-  return `S/ ${value.toFixed(0)}`;
+export function formatCurrencyCompact(amount: number, baseCurrency: 'PEN' | 'USD' = 'PEN'): string {
+  return formatGlobalMoney(amount, baseCurrency, { compact: true });
 }
 
 export function formatCurrencyExact(value: number): string {

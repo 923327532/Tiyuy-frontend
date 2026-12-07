@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import type { PromotionCampaign } from '@/core/domain/entities/Admin';
 import { Badge } from '@/presentation/components/ui/Badge';
 import { DataTable, type Column } from '@/presentation/components/ui/DataTable';
@@ -50,6 +52,7 @@ export function CampaignsTable({
   onAction,
   canModerate = false,
 }: Props) {
+  useCurrency();
   const columns: Column<PromotionCampaign>[] = [
     {
       key: 'title',

@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import {
   Building2,
   FolderKanban,
@@ -43,6 +45,7 @@ export function DashboardKpiStrip({
   canViewMarketing,
   marketingLoading,
 }: DashboardKpiStripProps) {
+  useCurrency();
   const kpis: Kpi[] = [
     {
       id: 'listings',

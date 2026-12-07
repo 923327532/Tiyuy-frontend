@@ -1,7 +1,6 @@
-'use client';
+﻿'use client';
 
 import { useQueryClient } from '@tanstack/react-query';
-import { usePermissions } from '@/presentation/hooks/usePermissions';
 import { useUserSearch } from '@/presentation/hooks/useUserSearch';
 import {
   useSendNotification,
@@ -15,32 +14,21 @@ import {
   useDeleteNotificationHistory,
 } from '@/presentation/hooks/useAnalytics';
 import { ToastContainer, showToast } from '@/presentation/components/ui/Toast/Toast';
-import { KpiStats } from './components/KpiStats';
+import { NotificationsHeader } from './components/NotificationsHeader';
 import { NotificationTabs } from './components/NotificationTabs';
 import { SendNotificationForm } from './components/SendNotificationForm';
 import { CreateAlertForm } from './components/CreateAlertForm';
 import { HistorySection } from './components/HistorySection';
+import { useState } from 'react';
 import { DetailModal } from './components/DetailModal';
+import { ConfirmDeleteModal } from './components/ConfirmDeleteModal';
 import { useNotifications } from './hooks/useNotifications';
 import { useFilteredHistory } from './hooks/useFilteredHistory';
-import {
-  AlertCircle,
-  CheckCircle,
-  XCircle,
-  AlertTriangle,
-  Settings,
-  Megaphone,
-  TrendingUp,
-  Shield,
-  Bell,
-} from 'lucide-react';
+import { AlertTriangle, Bell, Megaphone, Settings, Shield, TrendingUp } from 'lucide-react';
 
-export default function NotificationsPage() {
+export default function AdminNotificationsPage() {
   const queryClient = useQueryClient();
   const sendNotification = useSendNotification();
-  const { isSuperAdmin, isRegularAdmin } = usePermissions();
-
-  // Server-side search hooks for users and agents
   const userSearch = useUserSearch(300);
   const agentSearch = useUserSearch(300);
 
@@ -50,160 +38,116 @@ export default function NotificationsPage() {
   const createAdminAlert = useCreateAdminAlert();
   useSendAdminAlertNow();
   const deleteAdminAlert = useDeleteAdminAlert();
-
-  // Notification history delete hook
   const deleteNotificationHistory = useDeleteNotificationHistory();
 
-  // Custom hooks
-  const {
-    newNotification,
-    setNewNotification,
-    newAlert,
-    setNewAlert,
-    historyFilters,
-    setHistoryFilters,
-    activeTab,
-    setActiveTab,
-    openActionMenu,
-    setOpenActionMenu,
-    showHistoryFilter,
-    setShowHistoryFilter,
-    detailItem,
-    setDetailItem,
-    handleSendNotification,
-    toggleUserSelection,
-    toggleRoleSelection,
-    toggleAgencySelection,
-    getAlertTypeLabel,
-    getDeliveryStatus,
-    getChannels,
-  } = useNotifications();
+  const state = useNotifications();
+  const [deleteTarget, setDeleteTarget] = useState<{ type: 'notification' | 'alert'; id: number | string; title?: string } | null>(null);
 
-  // History pagination controls drive the server-side page/size. A separate
-  // unpaginated query keeps KPI totals independent of the visible page.
-  const { data: notificationHistory, isLoading: isLoadingHistory } = useNotificationHistory(
-    30,
-    '',
-    historyFilters.page,
-    historyFilters.size
+  const { data: notificationHistory, isLoading: isLoadingHistory, refetch: refetchHistory } = useNotificationHistory(
+    30, '', state.historyFilters.page, state.historyFilters.size
   );
-  const { data: notificationHistoryAll } = useNotificationHistory(30, '', 0, 1000);
-
-  const { data: adminAlerts, isLoading: isLoadingAdminAlerts } = useAdminAlerts({
-    page: historyFilters.page,
-    size: historyFilters.size,
+  const { data: notificationHistoryAll, refetch: refetchAll } = useNotificationHistory(30, '', 0, 1000);
+  const { data: adminAlerts, isLoading: isLoadingAdminAlerts, refetch: refetchAlerts } = useAdminAlerts({
+    page: state.historyFilters.page, size: state.historyFilters.size,
   });
-  const { data: adminAlertsAll } = useAdminAlerts({ page: 0, size: 1000 });
+  const { data: adminAlertsAll, refetch: refetchAlertsAll } = useAdminAlerts({ page: 0, size: 1000 });
 
   const { filteredNotifications, filteredAlerts } = useFilteredHistory(
-    notificationHistory,
-    adminAlerts,
-    historyFilters
+    notificationHistory, adminAlerts, state.historyFilters
   );
 
-  // Helper for alert type icon
-  const getAlertTypeIconComponent = (type: string) => {
-    switch (type) {
-      case 'EMERGENCY': return <AlertTriangle className="w-5 h-5" />;
-      case 'SYSTEM': return <Settings className="w-5 h-5" />;
-      case 'ANNOUNCEMENT': return <Megaphone className="w-5 h-5" />;
-      case 'MARKETING': return <TrendingUp className="w-5 h-5" />;
-      case 'SECURITY': return <Shield className="w-5 h-5" />;
-      default: return <Bell className="w-5 h-5" />;
-    }
+  const handleRefresh = () => {
+    refetchHistory();
+    refetchAll();
+    refetchAlerts();
+    refetchAlertsAll();
   };
 
-  // Handler for sending alert
+  const getAlertTypeIconComponent = (type: string) => {
+    const icons: Record<string, React.ReactNode> = {
+      EMERGENCY: <AlertTriangle className="h-5 w-5" />,
+      SYSTEM: <Settings className="h-5 w-5" />,
+      ANNOUNCEMENT: <Megaphone className="h-5 w-5" />,
+      MARKETING: <TrendingUp className="h-5 w-5" />,
+      SECURITY: <Shield className="h-5 w-5" />,
+    };
+    return icons[type] || <Bell className="h-5 w-5" />;
+  };
+
   const handleSendAlert = () => {
-    if (!newAlert.subject || !newAlert.message) {
-      alert('Completa el asunto y mensaje');
+    if (!state.newAlert.subject || !state.newAlert.message) {
+      showToast('error', 'Campos incompletos', 'Completa el asunto y mensaje');
       return;
     }
     const payload = {
-      ...newAlert,
-      alertType: (newAlert.alertType === 'SECURITY' ? 'SYSTEM' : newAlert.alertType) as any,
+      ...state.newAlert,
+      alertType: (state.newAlert.alertType === 'SECURITY' ? 'SYSTEM' : state.newAlert.alertType) as any,
     };
     createAdminAlert.mutate(payload, {
       onSuccess: () => {
-        showToast('success', 'Alerta enviada exitosamente', 'La alerta se ha enviado a los destinatarios seleccionados');
-        setNewAlert({
-          subject: '',
-          message: '',
-          alertType: 'EMERGENCY',
-          status: 'SENDING',
-          userIds: [],
-          roles: [],
-          sendToAll: true,
-          sendEmail: true,
-          sendInApp: true,
-          sendPush: false,
-          scheduledFor: undefined,
+        showToast('success', 'Alerta enviada', 'La alerta se envió a los destinatarios seleccionados');
+        state.setNewAlert({
+          subject: '', message: '', alertType: 'EMERGENCY', status: 'SENDING',
+          userIds: [], roles: [], sendToAll: true, sendEmail: true, sendInApp: true, sendPush: false,
         });
         queryClient.invalidateQueries({ queryKey: ['admin', 'alerts'] });
       },
-      onError: (error: any) => {
-        showToast('error', 'Error al enviar alerta', error?.message || 'Ocurrió un error al enviar la alerta');
-      },
+      onError: (err: any) => showToast('error', 'Error al enviar alerta', err?.message || 'Error inesperado'),
     });
   };
 
-  // Handler for viewing detail
-  const handleViewDetail = (type: 'notification' | 'alert', data: any) => {
-    setDetailItem({ type, data });
-  };
-
-  // Handler for delete
   const handleDelete = (type: 'notification' | 'alert', id: number | string) => {
-    if (type === 'alert') {
-      deleteAdminAlert.mutate(Number(id));
-    } else {
-      deleteNotificationHistory.mutate(Number(id));
-    }
+    const callbacks = {
+      onSuccess: () => {
+        showToast('success', 'Eliminado', `${type === 'alert' ? 'Alerta' : 'Notificación'} eliminada del historial`);
+        handleRefresh();
+      },
+      onError: (err: any) => {
+        const msg = err?.response?.data?.message || err?.message || 'No se pudo eliminar el registro';
+        showToast('error', 'No se pudo eliminar', msg);
+      },
+    };
+    if (type === 'alert') deleteAdminAlert.mutate(Number(id), callbacks);
+    else deleteNotificationHistory.mutate(Number(id), callbacks);
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <div className="w-full space-y-4 px-2.5 py-3 pb-16 sm:space-y-5 sm:px-4 sm:py-4 sm:pb-6">
       <ToastContainer />
 
-      {/* KPI Cards - Siempre visibles */}
-      <KpiStats
+      <NotificationsHeader
         notificationHistoryAll={notificationHistoryAll ?? null}
         adminAlerts={adminAlertsAll ?? null}
+        loading={isLoadingHistory || isLoadingAdminAlerts}
+        onRefresh={handleRefresh}
       />
 
-      {/* Tabs - Responsive */}
-      <NotificationTabs
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-      />
+      <NotificationTabs activeTab={state.activeTab} onTabChange={state.setActiveTab} />
 
-      {/* Send Notification Section */}
-      {activeTab === 'send' && (
+      {state.activeTab === 'send' && (
         <SendNotificationForm
-          newNotification={newNotification}
-          setNewNotification={setNewNotification}
+          newNotification={state.newNotification}
+          setNewNotification={state.setNewNotification}
           sendNotification={sendNotification}
           userSearch={userSearch}
           agentSearch={agentSearch}
-          onSend={() => handleSendNotification(sendNotification, queryClient)}
-          toggleUserSelection={toggleUserSelection}
-          toggleRoleSelection={toggleRoleSelection}
-          toggleAgencySelection={toggleAgencySelection}
+          onSend={() => state.handleSendNotification(sendNotification)}
+          toggleUserSelection={state.toggleUserSelection}
+          toggleRoleSelection={state.toggleRoleSelection}
+          toggleAgencySelection={state.toggleAgencySelection}
         />
       )}
 
-      {/* Alerts Section */}
-      {activeTab === 'alerts' && (
+      {state.activeTab === 'alerts' && (
         <CreateAlertForm
-          newAlert={newAlert}
-          setNewAlert={setNewAlert}
+          newAlert={state.newAlert}
+          setNewAlert={state.setNewAlert}
           createAdminAlert={createAdminAlert}
           onSend={handleSendAlert}
         />
       )}
 
-      {/* History Section - Independent */}
-      {activeTab === 'history' && (
+      {state.activeTab === 'history' && (
         <HistorySection
           filteredNotifications={filteredNotifications}
           filteredAlerts={filteredAlerts}
@@ -211,33 +155,42 @@ export default function NotificationsPage() {
           isLoadingAdminAlerts={isLoadingAdminAlerts}
           notificationHistory={notificationHistory ?? null}
           adminAlerts={adminAlerts ?? null}
-          historyFilters={historyFilters}
-          onSearchChange={(query) => setHistoryFilters(prev => ({ ...prev, searchQuery: query, page: 0 }))}
-          onTypeFilterChange={(filter) => setHistoryFilters(prev => ({ ...prev, typeFilter: filter, page: 0 }))}
-          onPageChange={(page) => setHistoryFilters(prev => ({ ...prev, page }))}
-          onPageSizeChange={(size) => setHistoryFilters(prev => ({ ...prev, size, page: 0 }))}
-          onShowFilterChange={setShowHistoryFilter}
-          showFilter={showHistoryFilter}
-          getDeliveryStatus={getDeliveryStatus}
-          getChannels={getChannels}
+          historyFilters={state.historyFilters}
+          onSearchChange={(q: string) => state.setHistoryFilters((p) => ({ ...p, searchQuery: q, page: 0 }))}
+          onTypeFilterChange={(f: string) => state.setHistoryFilters((p) => ({ ...p, typeFilter: f, page: 0 }))}
+          onPageChange={(page: number) => state.setHistoryFilters((p) => ({ ...p, page }))}
+          onPageSizeChange={(size: number) => state.setHistoryFilters((p) => ({ ...p, size, page: 0 }))}
+          onShowFilterChange={state.setShowHistoryFilter}
+          showFilter={state.showHistoryFilter}
+          getDeliveryStatus={state.getDeliveryStatus}
+          getChannels={state.getChannels}
           getAlertTypeIcon={getAlertTypeIconComponent}
-          getAlertTypeLabel={getAlertTypeLabel}
-          onViewDetail={handleViewDetail}
-          onDelete={handleDelete}
-          openActionMenu={openActionMenu}
-          setOpenActionMenu={(id) => setOpenActionMenu(id === null ? null : Number(id))}
+          getAlertTypeLabel={state.getAlertTypeLabel}
+          onViewDetail={(type: 'notification' | 'alert', data: any) => state.setDetailItem({ type, data })}
+          onRequestDelete={setDeleteTarget}
+          openActionMenu={state.openActionMenu}
+          setOpenActionMenu={(id: any) => state.setOpenActionMenu(id === null ? null : Number(id))}
         />
       )}
 
-      {/* Detail Modal */}
       <DetailModal
-        detailItem={detailItem}
-        onClose={() => setDetailItem(null)}
-        onDelete={handleDelete}
-        getDeliveryStatus={getDeliveryStatus}
-        getChannels={getChannels}
-        getAlertTypeLabel={getAlertTypeLabel}
+        detailItem={state.detailItem}
+        onClose={() => state.setDetailItem(null)}
+        onRequestDelete={setDeleteTarget}
+        getDeliveryStatus={state.getDeliveryStatus}
+        getChannels={state.getChannels}
+        getAlertTypeLabel={state.getAlertTypeLabel}
+      />
+
+      <ConfirmDeleteModal
+        target={deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={() => {
+          if (deleteTarget) handleDelete(deleteTarget.type, deleteTarget.id);
+        }}
       />
     </div>
   );
 }
+
+

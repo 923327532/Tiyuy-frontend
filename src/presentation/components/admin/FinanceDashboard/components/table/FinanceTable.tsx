@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import type { Transaction } from '@/core/domain/entities/admin/finance';
 import { Badge } from '@/presentation/components/ui/Badge';
 import { DataTable, type Column } from '@/presentation/components/ui/DataTable';
@@ -48,6 +50,7 @@ function formatDate(value: string): string {
 }
 
 export function FinanceTable({ transactions, isLoading }: Props) {
+  useCurrency();
   const columns: Column<Transaction>[] = [
     {
       key: 'userEmail',

@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import { Building2, DollarSign, FolderOpen, Home, Package, TrendingUp } from 'lucide-react';
 import type { ProjectStats } from '@/core/domain/entities/Admin';
 import { KpiCard } from '@/presentation/components/ui/Card';
@@ -29,6 +31,7 @@ function formatCompactCurrency(n: number): string {
 }
 
 export function ProjectsStats({ stats, loading, onSelectStatus, onShowAll }: Props) {
+  useCurrency();
   const s = stats;
   const totalProjects = s?.totalProjects ?? 0;
   const totalUnits = s?.totalUnits ?? 0;

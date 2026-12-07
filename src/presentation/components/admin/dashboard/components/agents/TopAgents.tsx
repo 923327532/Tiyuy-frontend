@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import { Crown } from 'lucide-react';
 import { formatCurrency } from '@/presentation/components/admin/dashboard/utils/dashboard.utils';
 
@@ -15,6 +17,7 @@ interface TopAgentsProps {
 }
 
 export function TopAgents({ topAgents }: TopAgentsProps) {
+  useCurrency();
   if (topAgents.length === 0) return null;
 
   return (

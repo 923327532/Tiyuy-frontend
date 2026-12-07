@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import { Eye, MapPin, Star } from 'lucide-react';
 
 import type { PropertyModerationItem } from '@/core/domain/entities/Admin';
@@ -15,6 +17,7 @@ interface PropertiesCardViewProps {
 }
 
 export function PropertiesCardView({ properties, onViewDetail }: PropertiesCardViewProps) {
+  useCurrency();
   return (
     <ul className="properties-card-grid">
       {properties.map((property) => (

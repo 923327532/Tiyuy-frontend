@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import { useMemo } from 'react';
 import { ArrowRight, BarChart2 } from 'lucide-react';
 import { Doughnut, Line } from 'react-chartjs-2';
@@ -78,6 +80,7 @@ export function FinanceCharts({
   onPeriodChange,
   onViewTransactions,
 }: Props) {
+  useCurrency();
   const totalRevenue = stats?.totalRevenue ?? 0;
   const totalSubscriptions = stats?.totalSubscriptions ?? 0;
 

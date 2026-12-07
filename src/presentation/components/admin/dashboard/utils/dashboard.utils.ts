@@ -1,3 +1,4 @@
+import { formatGlobalMoney } from '@/presentation/context/CurrencyContext';
 /**
  * Dashboard utilities - Funciones de utilidad para el dashboard
  * Separadas para reutilización y testing
@@ -31,13 +32,15 @@ export function formatNumber(value: number | null | undefined): string {
 }
 
 /** Formatea una moneda en PEN */
-export function formatCurrency(value: number | null | undefined): string {
-  return isMissing(value) ? EMPTY_VALUE : currencyFormatter.format(value);
+export function formatCurrency(amount?: number | null, baseCurrency: 'PEN' | 'USD' = 'PEN'): string {
+  if (amount === undefined || amount === null || Number.isNaN(amount)) return '—';
+  return formatGlobalMoney(amount, baseCurrency);
 }
 
 /** Formatea una moneda en formato compacto (ej: S/ 1.2M) */
-export function formatCompactCurrency(value: number | null | undefined): string {
-  return isMissing(value) ? EMPTY_VALUE : compactCurrencyFormatter.format(value);
+export function formatCompactCurrency(amount?: number | null, baseCurrency: 'PEN' | 'USD' = 'PEN'): string {
+  if (amount === undefined || amount === null || Number.isNaN(amount)) return '—';
+  return formatGlobalMoney(amount, baseCurrency, { compact: true });
 }
 
 /** Calcula el porcentaje de crecimiento */
