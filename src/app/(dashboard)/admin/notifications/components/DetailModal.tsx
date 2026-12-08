@@ -1,180 +1,127 @@
-'use client';
+﻿'use client';
 
-import { AlertTriangle, Bell, Calendar, Users, XCircle, Trash2, CheckCircle, Clock, Shield, Megaphone, TrendingUp, Settings } from 'lucide-react';
+import { AlertTriangle, Bell, Calendar, Megaphone, Settings, Shield, Trash2, TrendingUp, Users, X } from 'lucide-react';
 import { format } from 'date-fns';
 
 interface DetailModalProps {
   detailItem: { type: 'notification' | 'alert'; data: any } | null;
   onClose: () => void;
-  onDelete: (type: 'notification' | 'alert', id: number | string) => void;
+  onRequestDelete: (target: { type: 'notification' | 'alert'; id: number | string; title?: string }) => void;
   getDeliveryStatus: (item: any) => { label: string; color: string; dot: string };
   getChannels: (item: any) => { label: string; active: boolean }[];
   getAlertTypeLabel: (type: string) => string;
 }
 
-const alertTypeStyles = {
-  EMERGENCY: { bg: 'bg-red-100', text: 'text-red-700', icon: AlertTriangle, iconBg: 'bg-red-500' },
-  SYSTEM: { bg: 'bg-blue-100', text: 'text-blue-700', icon: Settings, iconBg: 'bg-blue-500' },
-  ANNOUNCEMENT: { bg: 'bg-teal-100', text: 'text-teal-700', icon: Megaphone, iconBg: 'bg-teal-500' },
-  MARKETING: { bg: 'bg-cyan-100', text: 'text-cyan-700', icon: TrendingUp, iconBg: 'bg-cyan-500' },
-  SECURITY: { bg: 'bg-purple-100', text: 'text-purple-700', icon: Shield, iconBg: 'bg-purple-500' },
+const alertIcons: Record<string, any> = {
+  EMERGENCY: AlertTriangle,
+  SYSTEM: Settings,
+  ANNOUNCEMENT: Megaphone,
+  MARKETING: TrendingUp,
+  SECURITY: Shield,
 };
 
-export function DetailModal({
-  detailItem,
-  onClose,
-  onDelete,
-  getDeliveryStatus,
-  getChannels,
-  getAlertTypeLabel,
-}: DetailModalProps) {
+export function DetailModal({ detailItem, onClose, onRequestDelete, getDeliveryStatus, getChannels, getAlertTypeLabel }: DetailModalProps) {
   if (!detailItem) return null;
 
   const isAlert = detailItem.type === 'alert';
   const data = detailItem.data;
   const status = getDeliveryStatus(data);
   const channels = getChannels(data);
-  const alertStyle = isAlert ? alertTypeStyles[data.alertType as keyof typeof alertTypeStyles] || alertTypeStyles.EMERGENCY : null;
-  const AlertIcon = isAlert && alertStyle ? alertStyle.icon : Bell;
+  const Icon = isAlert ? (alertIcons[data.alertType] || AlertTriangle) : Bell;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={onClose}>
-      <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-        {/* Modal Header */}
-        <div className={`p-6 border-b ${isAlert ? 'border-red-100 bg-gradient-to-r from-red-50 to-red-100/50' : 'border-teal-100 bg-gradient-to-r from-teal-50 to-teal-100/50'}`}>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className={`p-2 rounded-lg ${isAlert ? alertStyle?.iconBg : 'bg-teal-500'}`}>
-                <AlertIcon className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-gray-900">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm" onClick={onClose}>
+      <div className="max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-teal-100 bg-gradient-to-r from-teal-50 to-cyan-50/60 px-5 py-4">
+          <div className="flex items-center gap-3">
+            <div className={`rounded-xl p-2 text-white ${isAlert ? 'bg-rose-600' : 'bg-[#0f2e3a]'}`}>
+              <Icon className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="text-base font-extrabold text-slate-900">
                   {isAlert ? 'Detalle de Alerta' : 'Detalle de Notificación'}
                 </h3>
-                <p className="text-sm text-gray-500">Información completa del envío</p>
+                <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${status.color}`}>
+                  <span className={`h-1.5 w-1.5 rounded-full ${status.dot}`} />
+                  {status.label}
+                </span>
               </div>
+              <p className="text-xs text-slate-500">ID #{data.id} • {isAlert ? getAlertTypeLabel(data.alertType) : 'Comunicado'}</p>
             </div>
+          </div>
+          <button type="button" onClick={onClose} className="rounded-lg p-1 text-slate-400 hover:bg-white/70">
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <div className="space-y-4 p-5 text-xs">
+          <div className="grid grid-cols-1 gap-2 rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 sm:grid-cols-2">
+            <div className="flex items-center gap-1.5 text-slate-600">
+              <Calendar className="h-3.5 w-3.5 text-teal-700" />
+              <span>Fecha:</span>
+              <strong className="text-slate-900">{format(new Date(data.createdAt), 'dd MMM yyyy, HH:mm')}</strong>
+            </div>
+            <div className="flex items-center gap-1.5 text-slate-600">
+              <Users className="h-3.5 w-3.5 text-teal-700" />
+              <span>Alcance:</span>
+              <strong className="text-slate-900">
+                {isAlert ? `${data.targetUserCount || 0} usuarios` : `${data.recipientCount || 1} usuarios`}
+              </strong>
+            </div>
+            <div className="sm:col-span-2 flex flex-wrap items-center gap-1.5 pt-1">
+              <span className="text-slate-500">Canales:</span>
+              {channels.map((ch, i) => (
+                <span key={i} className="rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-200/80">
+                  {ch.label}
+                </span>
+              ))}
+              {data.sendToAll && (
+                <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800 ring-1 ring-teal-200/70">
+                  Todos los usuarios
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div>
+            <p className="mb-1 font-bold text-slate-700">Asunto</p>
+            <p className="rounded-xl border border-slate-100 bg-white p-3 font-semibold text-slate-900">{data.title || data.subject}</p>
+          </div>
+
+          <div>
+            <p className="mb-1 font-bold text-slate-700">Mensaje</p>
+            <p className="rounded-xl border border-slate-100 bg-slate-50 p-3 leading-relaxed text-slate-700">{data.message}</p>
+          </div>
+
+          {data.roles?.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="font-bold text-slate-700">Roles:</span>
+              {data.roles.map((r: string) => (
+                <span key={r} className="rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700 ring-1 ring-sky-200/70">
+                  {r}
+                </span>
+              ))}
+            </div>
+          )}
+
+          <div className="flex justify-end gap-2 border-t border-slate-100 pt-4">
+            <button type="button" onClick={onClose} className="rounded-xl border border-slate-200 px-3.5 py-2 font-semibold text-slate-600 hover:bg-slate-50">
+              Cerrar
+            </button>
             <button
-              onClick={onClose}
-              className="p-2 rounded-lg hover:bg-white/50 transition-colors"
+              type="button"
+              onClick={() => {
+                onRequestDelete({ type: isAlert ? 'alert' : 'notification', id: data.id, title: data.title || data.subject }); onClose();
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 font-semibold text-white hover:bg-rose-700"
             >
-              <XCircle className="w-5 h-5 text-gray-400" />
+              <Trash2 className="h-3.5 w-3.5" /> Eliminar
             </button>
           </div>
-        </div>
-
-        {/* Modal Body */}
-        <div className="p-6 space-y-6">
-          {/* Status Badge */}
-          <div className="flex items-center gap-3">
-            <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${status.color}`}>
-              <span className={`w-2 h-2 rounded-full ${status.dot} mr-2`}></span>
-              {status.label}
-            </span>
-            {isAlert && alertStyle && (
-              <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${alertStyle.bg} ${alertStyle.text}`}>
-                {getAlertTypeLabel(data.alertType)}
-              </span>
-            )}
-            {!isAlert && (
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-teal-100 text-teal-700">
-                NOTIFICACIÓN
-              </span>
-            )}
-          </div>
-
-          {/* Subject */}
-          <div>
-            <label className="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Asunto</label>
-            <p className="text-lg font-semibold text-gray-900">{data.title || data.subject}</p>
-          </div>
-
-          {/* Message */}
-          <div>
-            <label className="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Mensaje</label>
-            <p className="text-sm text-gray-700 bg-gray-50 rounded-lg p-4 border border-gray-100">{data.message}</p>
-          </div>
-
-          {/* Details Grid - Responsive */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-gray-50 rounded-lg p-3 border border-gray-100">
-              <label className="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Fecha de Envío</label>
-              <p className="text-sm font-medium text-gray-900 flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-gray-400" />
-                {format(new Date(data.createdAt), 'dd MMM yyyy, HH:mm')}
-              </p>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-3 border border-gray-100">
-              <label className="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Destinatarios</label>
-              <p className="text-sm font-medium text-gray-900 flex items-center gap-1.5">
-                <Users className="w-4 h-4 text-gray-400" />
-                {isAlert
-                  ? `${data.targetUserCount || 0} usuarios`
-                  : `${data.recipientCount || 1} ${data.recipientCount === 1 ? 'usuario' : 'usuarios'}`}
-              </p>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-3 border border-gray-100">
-              <label className="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Canales</label>
-              <div className="flex flex-wrap gap-1.5 mt-1">
-                {channels.map((ch, i) => (
-                  <span key={i} className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
-                    ch.active ? 'bg-gray-100 text-gray-600' : 'bg-gray-50 text-gray-400'
-                  }`}>
-                    {ch.label}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-3 border border-gray-100">
-              <label className="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">ID</label>
-              <p className="text-sm font-mono text-gray-900">#{data.id}</p>
-            </div>
-          </div>
-
-          {/* Roles / Targets */}
-          {data.roles && data.roles.length > 0 && (
-            <div>
-              <label className="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Roles Destinatarios</label>
-              <div className="flex flex-wrap gap-2">
-                {data.roles.map((role: string) => (
-                  <span key={role} className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">
-                    {role}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Send to All */}
-          {data.sendToAll && (
-            <div className="p-3 bg-teal-50 rounded-lg border border-teal-100">
-              <p className="text-sm text-teal-800 font-medium">Enviado a todos los usuarios</p>
-            </div>
-          )}
-        </div>
-
-        {/* Modal Footer */}
-        <div className="p-4 border-t border-gray-100 bg-gray-50/50 flex justify-end gap-3">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-          >
-            Cerrar
-          </button>
-          <button
-            onClick={() => {
-              if (confirm(`¿Eliminar esta ${isAlert ? 'alerta' : 'notificación'} del historial?`)) {
-                onDelete(isAlert ? 'alert' : 'notification', data.id);
-                onClose();
-              }
-            }}
-            className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 transition-colors flex items-center gap-2"
-          >
-            <Trash2 className="w-4 h-4" />
-            Eliminar
-          </button>
         </div>
       </div>
     </div>
   );
 }
+

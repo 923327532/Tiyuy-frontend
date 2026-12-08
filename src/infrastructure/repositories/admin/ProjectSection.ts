@@ -62,9 +62,7 @@ export abstract class ProjectSection extends PropertySection {
 
   async getProjectStats(): Promise<any> {
     const url = `${this.basePath}/projects/project-stats`;
-    console.log('[AdminRepository] Fetching project stats from:', url);
     const response = await axiosClient.get(url);
-    console.log('[AdminRepository] Project stats response:', response.data);
     return response.data;
   }
 

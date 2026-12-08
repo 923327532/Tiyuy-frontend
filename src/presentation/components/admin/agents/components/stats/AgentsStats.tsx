@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import { BarChart3, Calendar, DollarSign, TrendingUp, UserCheck, Users } from 'lucide-react';
 import type { AgentDashboardStats } from '@/core/domain/entities/Admin';
 import { KpiCard } from '@/presentation/components/ui/Card';
@@ -23,6 +25,7 @@ function growth(current: number, previous: number): number | undefined {
 }
 
 export function AgentsStats({ stats, loading, onSelectStatus, onSelectPlan }: Props) {
+  useCurrency();
   const s = stats;
 
   const kpis = [

@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import {
   BadgeCheck,
   CircleDollarSign,
@@ -25,6 +27,7 @@ interface Props {
 }
 
 export function CampaignsStats({ stats, loading, onSelectStatus, onShowAll }: Props) {
+  useCurrency();
   const totalCampaigns = stats?.totalCampaigns ?? 0;
   const exactInvestment = formatExactCurrency(stats?.totalRevenue ?? 0);
   const conversions = stats?.totalConversions ?? 0;

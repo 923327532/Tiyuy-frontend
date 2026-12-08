@@ -1,322 +1,127 @@
-'use client';
+﻿'use client';
 
-import { Card } from '@/presentation/components/ui/Card';
-import { CheckCircle, XCircle, Building, Users, Mail, Smartphone, Search } from 'lucide-react';
+import { FileText, Mail, Send, Smartphone } from 'lucide-react';
+import { TargetSelection } from './TargetSelection';
+import { NotificationSummary } from './NotificationSummary';
 
 interface SendNotificationFormProps {
-  newNotification: {
-    subject: string;
-    message: string;
-    userIds: number[];
-    roles: string[];
-    agencyIds: string[];
-    sendToAll: boolean;
-    sendEmail: boolean;
-    sendInApp: boolean;
-  };
+  newNotification: any;
   setNewNotification: React.Dispatch<React.SetStateAction<any>>;
   sendNotification: { mutate: (data: any) => void; isPending: boolean };
-  userSearch: {
-    searchQuery: string;
-    setSearchQuery: (query: string) => void;
-    users: any[];
-    isLoading: boolean;
-    hasSearched: boolean;
-  };
-  agentSearch: {
-    searchQuery: string;
-    setSearchQuery: (query: string) => void;
-    users: any[];
-    isLoading: boolean;
-    hasSearched: boolean;
-  };
+  userSearch: any;
+  agentSearch: any;
   onSend: () => void;
   toggleUserSelection: (userId: number) => void;
   toggleRoleSelection: (role: string) => void;
   toggleAgencySelection: (agencyRuc: string) => void;
 }
 
-export function SendNotificationForm({
-  newNotification,
-  setNewNotification,
-  sendNotification,
-  userSearch,
-  agentSearch,
-  onSend,
-  toggleUserSelection,
-  toggleRoleSelection,
-  toggleAgencySelection,
-}: SendNotificationFormProps) {
+export function SendNotificationForm(p: SendNotificationFormProps) {
   return (
-    <Card className="p-4 sm:p-6">
-      <h2 className="text-lg font-semibold text-gray-900 mb-4">Enviar Notificación</h2>
-
-      <div className="space-y-4">
-        {/* Subject */}
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">Asunto</label>
-          <input
-            type="text"
-            value={newNotification.subject}
-            onChange={(e) => setNewNotification((prev: any) => ({ ...prev, subject: e.target.value }))}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all text-sm"
-            placeholder="Ingresa el asunto del email"
-          />
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start lg:gap-5">
+      {/* Columna Izquierda: Redacción */}
+      <section className="rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] lg:col-span-7">
+        <div className="flex items-center gap-2.5 border-b border-slate-100 bg-slate-50/50 px-4 py-3.5 sm:px-6">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-200/60">
+            <FileText className="h-4 w-4" />
+          </div>
+          <div>
+            <h2 className="text-sm font-bold text-slate-800">Contenido del Comunicado</h2>
+            <p className="text-[11px] text-slate-500">Redacta el asunto y cuerpo del mensaje para tus usuarios</p>
+          </div>
         </div>
 
-        {/* Message */}
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
-          <textarea
-            value={newNotification.message}
-            onChange={(e) => setNewNotification((prev: any) => ({ ...prev, message: e.target.value }))}
-            rows={4}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all text-sm"
-            placeholder="Ingresa el mensaje de la notificación"
-          />
-        </div>
-
-        {/* Target Selection */}
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">Destinatarios</label>
-
-          {/* Send to All Option */}
-          <div className="mb-4 p-3 border rounded-lg bg-gray-50">
-            <label className="flex items-center cursor-pointer">
-              <input
-                type="checkbox"
-                checked={newNotification.sendToAll}
-                onChange={(e) => setNewNotification((prev: any) => ({
-                  ...prev,
-                  sendToAll: e.target.checked,
-                  roles: e.target.checked ? [] : prev.roles,
-                  userIds: e.target.checked ? [] : prev.userIds
-                }))}
-                className="mr-3 h-4 w-4 shrink-0"
-              />
-              <span className="font-medium text-gray-900 text-sm">Enviar a todos los usuarios</span>
-            </label>
+        <div className="space-y-4 p-4 sm:p-6">
+          <div>
+            <div className="mb-1.5 flex items-center justify-between">
+              <label className="text-xs font-semibold text-slate-700">Asunto *</label>
+              <span className="text-[11px] text-slate-400">{p.newNotification.subject.length}/120</span>
+            </div>
+            <input
+              type="text"
+              maxLength={120}
+              value={p.newNotification.subject}
+              onChange={(e) => p.setNewNotification((prev: any) => ({ ...prev, subject: e.target.value }))}
+              placeholder="Ej: Nuevas propiedades verificadas en tu zona"
+              className="h-10 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-xs text-slate-800 shadow-2xs placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/15 focus:outline-none"
+            />
           </div>
 
-          {/* By Roles */}
-          {!newNotification.sendToAll && (
-            <div className="mb-4">
-              <p className="text-sm font-medium text-gray-700 mb-2">Por Rol:</p>
-              <div className="flex flex-wrap gap-2">
-                {['USER', 'AGENT', 'DEVELOPER', 'ADMIN'].map((role) => (
-                  <button
-                    key={role}
-                    onClick={() => toggleRoleSelection(role)}
-                    className={`px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
-                      newNotification.roles.includes(role)
-                        ? 'bg-gradient-to-r from-teal-600 to-teal-700 text-white shadow-lg shadow-teal-500/30'
-                        : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                    }`}
-                  >
-                    {role}
-                  </button>
-                ))}
-              </div>
+          <div>
+            <div className="mb-1.5 flex items-center justify-between">
+              <label className="text-xs font-semibold text-slate-700">Mensaje *</label>
+              <span className="text-[11px] text-slate-400">{p.newNotification.message.length} caracteres</span>
             </div>
-          )}
+            <textarea
+              rows={8}
+              value={p.newNotification.message}
+              onChange={(e) => p.setNewNotification((prev: any) => ({ ...prev, message: e.target.value }))}
+              placeholder="Escribe aquí el contenido detallado de la notificación..."
+              className="w-full rounded-xl border border-slate-200/90 bg-white p-3.5 text-xs leading-relaxed text-slate-800 shadow-2xs placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/15 focus:outline-none"
+            />
+          </div>
 
-          {/* By Specific Users */}
-          {!newNotification.sendToAll && (
-            <div className="mb-4">
-              <p className="text-sm font-medium text-gray-700 mb-2">Usuarios específicos:</p>
-              <div className="mb-2">
+          <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+            <p className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">Canales de entrega</p>
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200/80 bg-white px-3 py-2.5 text-xs font-medium text-slate-700 transition hover:border-teal-300">
                 <input
-                  type="text"
-                  value={userSearch.searchQuery}
-                  onChange={(e) => userSearch.setSearchQuery(e.target.value)}
-                  placeholder="Buscar por nombre, email o DNI..."
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 text-sm transition-all"
+                  type="checkbox"
+                  checked={p.newNotification.sendEmail}
+                  onChange={(e) => p.setNewNotification((prev: any) => ({ ...prev, sendEmail: e.target.checked }))}
+                  className="h-4 w-4 rounded border-slate-300 text-[#0f2e3a] focus:ring-teal-600"
                 />
-              </div>
-              {userSearch.isLoading && (
-                <p className="text-sm text-gray-500 mb-2">Buscando usuarios...</p>
-              )}
-              {!userSearch.hasSearched && (
-                <p className="text-xs text-gray-500 mb-2">
-                  Escribe al menos 2 caracteres para buscar usuarios.
-                </p>
-              )}
-              <div className="max-h-48 overflow-y-auto border rounded-lg p-2">
-                {userSearch.users.map((user: any) => (
-                  <label key={user.id} className="flex items-start p-2 hover:bg-gray-50 cursor-pointer gap-2">
-                    <input
-                      type="checkbox"
-                      checked={newNotification.userIds.includes(user.id)}
-                      onChange={() => toggleUserSelection(user.id)}
-                      className="mt-0.5 shrink-0"
-                    />
-                    <span className="text-xs sm:text-sm text-gray-700 break-words min-w-0">
-                      {user.firstName} {user.lastName} ({user.email}) - {user.role}
-                    </span>
-                  </label>
-                ))}
-                {userSearch.hasSearched && userSearch.users.length === 0 && !userSearch.isLoading && (
-                  <p className="text-sm text-gray-500 p-2">No se encontraron usuarios</p>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* By Agency */}
-          {!newNotification.sendToAll && (
-            <div className="mb-4">
-              <p className="text-sm font-medium text-gray-700 mb-2">Por Inmobiliaria (RUC):</p>
-              <div className="flex flex-col sm:flex-row gap-2 mb-2">
-                <input
-                  type="text"
-                  id="agencyRuc"
-                  placeholder="Ingresa RUC de inmobiliaria"
-                  className="w-full sm:flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                      e.preventDefault();
-                      const input = e.target as HTMLInputElement;
-                      if (input.value.trim()) {
-                        toggleAgencySelection(input.value.trim());
-                        input.value = '';
-                      }
-                    }
-                  }}
-                />
-                <button
-                  onClick={() => {
-                    const input = document.getElementById('agencyRuc') as HTMLInputElement;
-                    if (input?.value.trim()) {
-                      toggleAgencySelection(input.value.trim());
-                      input.value = '';
-                    }
-                  }}
-                  className="w-full sm:w-auto px-4 py-2 bg-gradient-to-r from-teal-600 to-teal-700 text-white rounded-lg hover:from-teal-700 hover:to-teal-800 transition-all shadow-lg shadow-teal-500/30 text-sm"
-                >
-                  Agregar
-                </button>
-              </div>
-              {newNotification.agencyIds.length > 0 && (
-                <div className="flex flex-wrap gap-2">
-                  {newNotification.agencyIds.map((ruc) => (
-                    <span
-                      key={ruc}
-                      className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm bg-teal-100 text-teal-800"
-                    >
-                      RUC: {ruc}
-                      <button
-                        onClick={() => toggleAgencySelection(ruc)}
-                        className="ml-2 text-teal-600 hover:text-teal-900"
-                      >
-                        ×
-                      </button>
-                    </span>
-                  ))}
+                <Mail className="h-4 w-4 text-teal-700" />
+                <div>
+                  <p className="font-semibold text-slate-800">Correo Electrónico</p>
+                  <p className="text-[10px] text-slate-400">Envío transaccional Brevo</p>
                 </div>
-              )}
-            </div>
-          )}
+              </label>
 
-          {/* By Agent */}
-          {!newNotification.sendToAll && (
-            <div>
-              <p className="text-sm font-medium text-gray-700 mb-2">Agentes específicos:</p>
-              <div className="mb-2">
+              <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200/80 bg-white px-3 py-2.5 text-xs font-medium text-slate-700 transition hover:border-teal-300">
                 <input
-                  type="text"
-                  value={agentSearch.searchQuery}
-                  onChange={(e) => agentSearch.setSearchQuery(e.target.value)}
-                  placeholder="Buscar agente por nombre, email o DNI..."
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 text-sm transition-all"
+                  type="checkbox"
+                  checked={p.newNotification.sendInApp}
+                  onChange={(e) => p.setNewNotification((prev: any) => ({ ...prev, sendInApp: e.target.checked }))}
+                  className="h-4 w-4 rounded border-slate-300 text-[#0f2e3a] focus:ring-teal-600"
                 />
-              </div>
-              {agentSearch.isLoading && (
-                <p className="text-sm text-gray-500 mb-2">Buscando agentes...</p>
-              )}
-              {!agentSearch.hasSearched && (
-                <p className="text-xs text-gray-500 mb-2">
-                  Escribe al menos 2 caracteres para buscar agentes.
-                </p>
-              )}
-              <div className="max-h-48 overflow-y-auto border rounded-lg p-2">
-                {agentSearch.users
-                  .filter((agent: any) => agent.role === 'AGENT')
-                  .map((agent: any) => (
-                    <label key={agent.id} className="flex items-start p-2 hover:bg-gray-50 cursor-pointer gap-2">
-                      <input
-                        type="checkbox"
-                        checked={newNotification.userIds.includes(agent.id)}
-                        onChange={() => toggleUserSelection(agent.id)}
-                        className="mt-0.5 shrink-0"
-                      />
-                      <span className="text-xs sm:text-sm text-gray-700 break-words min-w-0">
-                        {agent.firstName} {agent.lastName} ({agent.email})
-                      </span>
-                    </label>
-                  ))}
-                {agentSearch.hasSearched && agentSearch.users.filter((agent: any) => agent.role === 'AGENT').length === 0 && !agentSearch.isLoading && (
-                  <p className="text-sm text-gray-500 p-2">No se encontraron agentes</p>
-                )}
-                <p className="text-xs text-gray-400 mt-2">Los agentes seleccionados se agregarán como usuarios específicos</p>
-              </div>
+                <Smartphone className="h-4 w-4 text-teal-700" />
+                <div>
+                  <p className="font-semibold text-slate-800">Notificación en App</p>
+                  <p className="text-[10px] text-slate-400">Bandeja interna en tiempo real</p>
+                </div>
+              </label>
             </div>
-          )}
-        </div>
-
-        {/* Channels */}
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">Canales</label>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-            <label className="flex items-center cursor-pointer">
-              <input
-                type="checkbox"
-                checked={newNotification.sendEmail}
-                onChange={(e) => setNewNotification((prev: any) => ({ ...prev, sendEmail: e.target.checked }))}
-                className="mr-2 shrink-0"
-              />
-              <span className="text-sm text-gray-700">Email (Brevo)</span>
-            </label>
-            <label className="flex items-center cursor-pointer">
-              <input
-                type="checkbox"
-                checked={newNotification.sendInApp}
-                onChange={(e) => setNewNotification((prev: any) => ({ ...prev, sendInApp: e.target.checked }))}
-                className="mr-2 shrink-0"
-              />
-              <span className="text-sm text-gray-700">Notificación en App</span>
-            </label>
           </div>
         </div>
+      </section>
 
-        {/* Summary */}
-        <div className="p-3 bg-teal-50 rounded-lg border border-teal-100">
-          <p className="text-xs sm:text-sm text-teal-800 break-words">
-            <strong>Resumen:</strong>
-            {newNotification.sendToAll
-              ? ' Enviar a todos los usuarios'
-              : newNotification.roles.length > 0
-                ? ` Roles: ${newNotification.roles.join(', ')}`
-                : newNotification.userIds.length > 0
-                  ? ` ${newNotification.userIds.length} usuarios seleccionados`
-                  : newNotification.agencyIds.length > 0
-                    ? ` ${newNotification.agencyIds.length} inmobiliarias`
-                      : ' Selecciona destinatarios'}
-            {newNotification.sendEmail && ' via Email'}
-            {newNotification.sendInApp && ' + In-App'}
-          </p>
-        </div>
+      {/* Columna Derecha: Segmentación y Acción */}
+      <aside className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] sm:p-5 lg:col-span-5">
+        <TargetSelection
+          newNotification={p.newNotification}
+          setNewNotification={p.setNewNotification}
+          userSearch={p.userSearch}
+          agentSearch={p.agentSearch}
+          toggleUserSelection={p.toggleUserSelection}
+          toggleRoleSelection={p.toggleRoleSelection}
+          toggleAgencySelection={p.toggleAgencySelection}
+        />
 
-        {/* Send Button */}
-        <div className="flex justify-end">
+        <NotificationSummary newNotification={p.newNotification} />
+
+        <div className="border-t border-slate-100 pt-3">
           <button
-            onClick={onSend}
-            disabled={!newNotification.subject || !newNotification.message || sendNotification.isPending}
-            className="w-full sm:w-auto px-4 py-2.5 bg-gradient-to-r from-teal-600 to-teal-700 text-white rounded-lg hover:from-teal-700 hover:to-teal-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-teal-500/30 text-sm"
+            type="button"
+            onClick={p.onSend}
+            disabled={!p.newNotification.subject || !p.newNotification.message || p.sendNotification.isPending}
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#0f2e3a] px-5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#164e63] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {sendNotification.isPending ? 'Enviando...' : 'Enviar Notificación'}
+            <Send className="h-3.5 w-3.5" />
+            {p.sendNotification.isPending ? 'Enviando notificación...' : 'Enviar Notificación'}
           </button>
         </div>
-      </div>
-    </Card>
+      </aside>
+    </div>
   );
 }

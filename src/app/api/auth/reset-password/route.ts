@@ -50,7 +50,6 @@ export async function POST(request: NextRequest) {
         }),
       });
 
-      console.log(`Backend response: ${response.status}`);
 
       // ✅ Si el backend responde 200 sin cuerpo (Void), retornar éxito directo
       if (response.ok) {

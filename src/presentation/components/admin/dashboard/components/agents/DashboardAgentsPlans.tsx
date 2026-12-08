@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import Link from 'next/link';
 import { ChevronRight, UserCheck, UserRoundX, TrendingUp, AlertCircle } from 'lucide-react';
 
@@ -14,6 +16,7 @@ import { PlanDistribution } from './PlanDistribution';
 import { TopAgents } from './TopAgents';
 
 export function DashboardAgentsPlans({ stats, loading, unavailable }: DashboardAgentsPlansProps) {
+  useCurrency();
   const topAgents = (stats?.topAgents.slice(0, 3) ?? []).map((agent) => ({
     ...agent,
     agentId: String(agent.agentId),
@@ -47,7 +50,7 @@ export function DashboardAgentsPlans({ stats, loading, unavailable }: DashboardA
       {stats && (
         <div className="animate-agents-entry">
           {/* Métricas principales */}
-          <dl className="grid grid-cols-1 gap-3 px-6 pt-4 pb-4">
+          <dl className="grid grid-cols-1 gap-3 px-3 pt-3 pb-3 sm:px-6 sm:pt-4 sm:pb-4">
             <SummaryMetric
               label="Con plan activo"
               value={formatNumber(stats.activeAgents)}
@@ -98,7 +101,7 @@ export function DashboardAgentsPlans({ stats, loading, unavailable }: DashboardA
           </dl>
 
           {/* Divider */}
-          <div className="mx-6 h-px bg-[#E2EAF0]" />
+          <div className="mx-3 h-px bg-[#E2EAF0] sm:mx-6" />
 
           {/* Distribución de planes */}
           <PlanDistribution stats={stats} />

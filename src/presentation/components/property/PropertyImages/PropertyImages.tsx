@@ -39,7 +39,6 @@ export function PropertyImages({ propertyId, onImagesUploaded }: PropertyImagesP
       // Actualizar el contador de propiedades del usuario
       if (user) {
         // Esto debería actualizar el publishedPropertiesCount en el backend
-        console.log('Imágenes subidas exitosamente');
       }
 
       setFiles([]);

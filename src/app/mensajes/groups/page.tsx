@@ -61,7 +61,6 @@ export default function GruposPage() {
 
   const handleCreatePost = () => {
     if (selectedGrupo) {
-      console.log('Crear post en grupo:', selectedGrupo.id);
     } else {
       toast.error('Por favor selecciona un grupo primero');
     }

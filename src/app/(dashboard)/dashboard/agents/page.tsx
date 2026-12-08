@@ -63,16 +63,13 @@ export default function DeveloperAgentsPage() {
 
   const handleApprove = async (associationId: number) => {
     try {
-      console.log('Approving association:', associationId);
       await approveMutation.mutateAsync({
         associationId,
         data: {}
       });
-      console.log('Association approved, refreshing data...');
       await refetch();
       await refetchPending();
       // Switch to active tab to show the newly approved agent
-      console.log('Switching to active tab...');
       setActiveTab('active');
     } catch (error) {
       console.error('Error approving association:', error);

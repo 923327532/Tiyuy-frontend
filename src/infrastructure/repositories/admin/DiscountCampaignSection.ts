@@ -36,6 +36,13 @@ export abstract class DiscountCampaignSection extends UsersSection {
     return response.data;
   }
 
+  async generateDiscountCode(applicability?: string): Promise<{ code: string }> {
+    const response = await axiosClient.post(`${this.basePath}/discounts/generate-code`, null, {
+      params: applicability ? { applicability } : undefined,
+    });
+    return response.data;
+  }
+
   async createDiscountCode(request: CreateDiscountCodeRequest): Promise<DiscountCode> {
     const response = await axiosClient.post(`${this.basePath}/discounts`, request);
     return response.data;

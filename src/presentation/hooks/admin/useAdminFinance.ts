@@ -32,6 +32,16 @@ export const usePaymentsSummary = () => {
   });
 };
 
+export const useFinanceTransactions = (limit: number = 200) => {
+  return useQuery({
+    queryKey: [ADMIN_QUERY_KEY, 'finance', 'transactions', limit],
+    queryFn: () => adminRepository.getRecentPaymentTransactions(limit),
+    staleTime: 0,
+    refetchOnWindowFocus: true,
+    refetchOnReconnect: true,
+  });
+};
+
 export const useFailedPaymentsList = () => {
   return useQuery({
     queryKey: [ADMIN_QUERY_KEY, 'finance', 'failed-payments'],

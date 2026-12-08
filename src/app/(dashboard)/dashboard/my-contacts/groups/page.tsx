@@ -66,7 +66,6 @@ export default function GruposPage() {
   const handleCreatePost = () => {
     if (selectedGrupo) {
       // El formulario está integrado en GrupoPostsPanel
-      console.log('Crear post en grupo:', selectedGrupo.id);
     } else {
       toast.error('Por favor selecciona un grupo primero');
     }

@@ -17,8 +17,6 @@ export const brevoService = {
 
       if (!brevoApiKey) {
         console.warn('BREVO_API_KEY no configurada. Usando modo simulación.');
-        console.log('Email de recuperación enviado a:', email);
-        console.log('URL de reset:', resetUrl);
         return { success: true, message: 'Email de recuperación enviado (simulado)' };
       }
 
@@ -47,7 +45,6 @@ export const brevoService = {
       }
 
       const result: BrevoResponse = await response.json();
-      console.log('Email enviado con éxito a:', email, 'ID:', result.messageId);
 
       return { success: true, message: 'Email de recuperación enviado exitosamente' };
 
@@ -75,7 +72,6 @@ export const brevoService = {
 
       if (!brevoApiKey) {
         console.warn('BREVO_API_KEY no configurada. Usando modo simulación.');
-        console.log('Email de bienvenida enviado a:', email);
         return { success: true, message: 'Email de bienvenida enviado (simulado)' };
       }
 
@@ -104,7 +100,6 @@ export const brevoService = {
       }
 
       const result = await response.json();
-      console.log('Email de bienvenida enviado con éxito a:', email, 'ID:', result.messageId);
 
       return { success: true, message: 'Email de bienvenida enviado exitosamente' };
 

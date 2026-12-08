@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import { useId } from 'react';
 import { TrendingUp } from 'lucide-react';
 import type { RevenueSeriesPoint } from '@/presentation/components/admin/dashboard/types/dashboard.types';
@@ -23,6 +25,7 @@ interface RevenueTrendProps {
 }
 
 export function RevenueTrend({ series }: RevenueTrendProps) {
+  useCurrency();
   const gradientId = `revenue-${useId().replace(/:/g, '')}`;
 
   const total = series?.reduce((sum, point) => sum + point.value, 0) ?? 0;

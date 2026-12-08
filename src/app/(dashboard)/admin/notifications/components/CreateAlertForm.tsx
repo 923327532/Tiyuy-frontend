@@ -1,206 +1,164 @@
-'use client';
+﻿'use client';
 
-import { Card } from '@/presentation/components/ui/Card';
-import { AlertTriangle, BellRing, Calendar, Clock, Loader, Mail, Megaphone, Settings, Smartphone, TrendingUp, TriangleAlert } from 'lucide-react';
+import { AlertTriangle, BellRing, Calendar, Clock, Loader2, Mail, Megaphone, Settings, Shield, Smartphone, TrendingUp } from 'lucide-react';
 
 interface CreateAlertFormProps {
-  newAlert: {
-    subject: string;
-    message: string;
-    alertType: 'EMERGENCY' | 'SYSTEM' | 'ANNOUNCEMENT' | 'MARKETING' | 'SECURITY';
-    status: 'DRAFT' | 'SCHEDULED' | 'SENDING' | 'SENT' | 'FAILED' | 'CANCELLED';
-    sendInApp: boolean;
-    sendEmail: boolean;
-    sendPush: boolean;
-    scheduledFor?: string;
-  };
+  newAlert: any;
   setNewAlert: React.Dispatch<React.SetStateAction<any>>;
   createAdminAlert: { mutate: (data: any) => void; isPending: boolean };
   onSend: () => void;
 }
 
+const ALERT_TYPES = [
+  { id: 'EMERGENCY', label: 'Emergencia', active: 'bg-rose-50 text-rose-700 ring-1 ring-rose-300', Icon: AlertTriangle },
+  { id: 'SYSTEM', label: 'Sistema', active: 'bg-sky-50 text-sky-700 ring-1 ring-sky-300', Icon: Settings },
+  { id: 'ANNOUNCEMENT', label: 'Anuncio', active: 'bg-teal-50 text-teal-800 ring-1 ring-teal-300', Icon: Megaphone },
+  { id: 'MARKETING', label: 'Marketing', active: 'bg-cyan-50 text-cyan-700 ring-1 ring-cyan-300', Icon: TrendingUp },
+  { id: 'SECURITY', label: 'Seguridad', active: 'bg-amber-50 text-amber-700 ring-1 ring-amber-300', Icon: Shield },
+];
+
 export function CreateAlertForm({ newAlert, setNewAlert, createAdminAlert, onSend }: CreateAlertFormProps) {
   return (
-    <Card className="overflow-hidden border-red-200">
-      <div className="bg-gradient-to-r from-red-50 to-red-100/50 p-4 sm:p-6 border-b border-red-100">
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-red-500 rounded-lg shrink-0">
-            <TriangleAlert className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-          </div>
-          <div className="min-w-0">
-            <h2 className="text-lg sm:text-xl font-bold text-red-900">Crear Alerta</h2>
-            <p className="text-xs sm:text-sm text-red-700">Envía alertas urgentes por múltiples canales (in-app, email, push)</p>
-          </div>
-        </div>
-      </div>
-
-      <div className="p-4 sm:p-6 space-y-6">
-        {/* Alert Type */}
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-3">Tipo de Alerta</label>
-          <div className="flex flex-wrap gap-2">
-            {[
-              { id: 'EMERGENCY', label: 'Emergencia', color: 'red', Icon: AlertTriangle },
-              { id: 'SYSTEM', label: 'Sistema', color: 'blue', Icon: Settings },
-              { id: 'ANNOUNCEMENT', label: 'Anuncio', color: 'teal', Icon: Megaphone },
-              { id: 'MARKETING', label: 'Marketing', color: 'cyan', Icon: TrendingUp },
-              { id: 'SECURITY', label: 'Seguridad', color: 'purple', Icon: TriangleAlert },
-            ].map((type) => (
-              <button
-                key={type.id}
-                onClick={() => setNewAlert((prev: any) => ({ ...prev, alertType: type.id }))}
-                className={`flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg font-medium text-xs sm:text-sm transition-all ${
-                  newAlert.alertType === type.id
-                    ? type.color === 'red' ? 'bg-red-100 text-red-700 border-2 border-red-300' :
-                      type.color === 'blue' ? 'bg-blue-100 text-blue-700 border-2 border-blue-300' :
-                      type.color === 'teal' ? 'bg-teal-100 text-teal-700 border-2 border-teal-300' :
-                      type.color === 'cyan' ? 'bg-cyan-100 text-cyan-700 border-2 border-cyan-300' :
-                      'bg-purple-100 text-purple-700 border-2 border-purple-300'
-                    : 'bg-gray-50 text-gray-600 border-2 border-transparent hover:bg-gray-100'
-                }`}
-              >
-                <type.Icon className="w-4 h-4 sm:w-5 sm:h-5" />
-                {type.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Subject and Message */}
-        <div className="space-y-4">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start lg:gap-5">
+      {/* Columna Izquierda: Contenido */}
+      <section className="rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] lg:col-span-7">
+        <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/50 px-4 py-3.5 sm:px-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Asunto</label>
+            <h2 className="text-sm font-bold text-slate-800">Contenido de la Alerta</h2>
+            <p className="text-[11px] text-slate-500">Define la categoría, título y mensaje prioritario</p>
+          </div>
+          <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1 text-[10px] font-semibold text-rose-700 ring-1 ring-rose-200/70">
+            <AlertTriangle className="h-3 w-3" /> Prioritario
+          </span>
+        </div>
+
+        <div className="space-y-4 p-4 sm:p-6">
+          <div>
+            <label className="mb-2 block text-xs font-semibold text-slate-700">Categoría de Alerta</label>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {ALERT_TYPES.map(({ id, label, active, Icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setNewAlert((prev: any) => ({ ...prev, alertType: id }))}
+                  className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-all ${
+                    newAlert.alertType === id
+                      ? `${active} shadow-2xs`
+                      : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">Asunto *</label>
             <input
               type="text"
               value={newAlert.subject}
               onChange={(e) => setNewAlert((prev: any) => ({ ...prev, subject: e.target.value }))}
               placeholder="Ej: Mantenimiento programado del sistema"
-              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 text-sm"
+              className="h-10 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-xs text-slate-800 shadow-2xs placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/15 focus:outline-none"
             />
           </div>
+
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Mensaje</label>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">Mensaje *</label>
             <textarea
+              rows={6}
               value={newAlert.message}
               onChange={(e) => setNewAlert((prev: any) => ({ ...prev, message: e.target.value }))}
-              placeholder="Describe la alerta o emergencia..."
-              rows={4}
-              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 text-sm"
+              placeholder="Describe los detalles de la alerta o comunicado..."
+              className="w-full rounded-xl border border-slate-200/90 bg-white p-3.5 text-xs leading-relaxed text-slate-800 shadow-2xs placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/15 focus:outline-none"
             />
           </div>
         </div>
+      </section>
 
-        {/* Scheduling */}
-        <div className="p-3 sm:p-4 bg-gray-50 rounded-lg border border-gray-200">
-          <div className="flex items-start sm:items-center gap-3 mb-3">
+      {/* Columna Derecha: Canales, Programación y Envío */}
+      <aside className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] sm:p-5 lg:col-span-5">
+        <div>
+          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Canales de Difusión</p>
+          <div className="space-y-2">
+            {[
+              { key: 'sendInApp', label: 'Notificación In-App', sub: 'Banner y campana interna', Icon: Smartphone, color: 'text-teal-700' },
+              { key: 'sendEmail', label: 'Correo Electrónico', sub: 'Envío masivo vía Brevo', Icon: Mail, color: 'text-sky-600' },
+              { key: 'sendPush', label: 'Notificación Push', sub: 'Alerta directa al navegador/móvil', Icon: BellRing, color: 'text-amber-600' },
+            ].map(({ key, label, sub, Icon, color }) => (
+              <label key={key} className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200/80 bg-slate-50/50 px-3.5 py-2.5 transition hover:bg-white">
+                <div className="flex items-center gap-2.5">
+                  <Icon className={`h-4 w-4 ${color}`} />
+                  <div>
+                    <p className="text-xs font-semibold text-slate-800">{label}</p>
+                    <p className="text-[10px] text-slate-400">{sub}</p>
+                  </div>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={newAlert[key]}
+                  onChange={(e) => setNewAlert((prev: any) => ({ ...prev, [key]: e.target.checked }))}
+                  className="h-4 w-4 rounded border-slate-300 text-[#0f2e3a]"
+                />
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+          <label className="flex cursor-pointer items-center justify-between text-xs font-semibold text-slate-700">
+            <span className="inline-flex items-center gap-2">
+              <Calendar className="h-4 w-4 text-teal-700" /> Programar envío
+            </span>
             <input
               type="checkbox"
-              id="scheduleAlert"
               checked={!!newAlert.scheduledFor}
               onChange={(e) => {
                 if (e.target.checked) {
-                  const oneHourFromNow = new Date(Date.now() + 60 * 60 * 1000).toISOString().slice(0, 16);
-                  setNewAlert((prev: any) => ({ ...prev, scheduledFor: oneHourFromNow, status: 'SCHEDULED' }));
+                  const d = new Date(Date.now() + 60 * 60 * 1000 - new Date().getTimezoneOffset() * 60000); const oneHour = d.toISOString().slice(0, 16);
+                  setNewAlert((prev: any) => ({ ...prev, scheduledFor: oneHour, status: 'SCHEDULED' }));
                 } else {
                   setNewAlert((prev: any) => ({ ...prev, scheduledFor: undefined, status: 'SENDING' }));
                 }
               }}
-              className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500 mt-0.5 sm:mt-0"
+              className="h-4 w-4 rounded border-slate-300 text-[#0f2e3a]"
             />
-            <label htmlFor="scheduleAlert" className="text-sm font-medium text-gray-700 cursor-pointer flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-gray-500 shrink-0" />
-              Programar envío para más tarde
-            </label>
-          </div>
+          </label>
 
           {newAlert.scheduledFor && (
-            <div className="ml-0 sm:ml-7">
-              <label className="block text-xs text-gray-500 mb-1">Fecha y hora de envío</label>
+            <div className="mt-3">
+              <label className="mb-1 block text-[11px] text-slate-500">Fecha y hora programada</label>
               <input
                 type="datetime-local"
                 value={newAlert.scheduledFor}
-                onChange={(e) => {
-                  const localDate = new Date(e.target.value);
-                  const utcISO = localDate.toISOString();
-                  setNewAlert((prev: any) => ({ ...prev, scheduledFor: utcISO }));
-                }}
                 min={new Date().toISOString().slice(0, 16)}
-                className="w-full sm:w-auto px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                onChange={(e) => setNewAlert((prev: any) => ({ ...prev, scheduledFor: e.target.value.length === 16 ? `${e.target.value}:00` : e.target.value }))}
+                className="h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-700 focus:border-teal-600 focus:outline-none"
               />
-              <p className="text-xs text-gray-500 mt-1">
-                La alerta se enviará automáticamente en la fecha seleccionada
-              </p>
             </div>
           )}
         </div>
 
-        {/* Channels */}
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">Canales de Envío</label>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={newAlert.sendInApp}
-                onChange={(e) => setNewAlert((prev: any) => ({ ...prev, sendInApp: e.target.checked }))}
-                className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500 shrink-0"
-              />
-              <Smartphone className="w-4 h-4 text-teal-500 shrink-0" />
-              <span className="text-sm text-gray-700">In-App</span>
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={newAlert.sendEmail}
-                onChange={(e) => setNewAlert((prev: any) => ({ ...prev, sendEmail: e.target.checked }))}
-                className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500 shrink-0"
-              />
-              <Mail className="w-4 h-4 text-blue-500 shrink-0" />
-              <span className="text-sm text-gray-700">Email</span>
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={newAlert.sendPush}
-                onChange={(e) => setNewAlert((prev: any) => ({ ...prev, sendPush: e.target.checked }))}
-                className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500 shrink-0"
-              />
-              <BellRing className="w-4 h-4 text-cyan-500 shrink-0" />
-              <span className="text-sm text-gray-700">Push</span>
-            </label>
-          </div>
-        </div>
-
-        {/* Send Button */}
-        <div className="flex justify-end">
+        <div className="border-t border-slate-100 pt-3">
           <button
+            type="button"
             onClick={onSend}
             disabled={createAdminAlert.isPending}
-            className="w-full sm:w-auto px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 text-sm"
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-5 text-xs font-semibold text-white shadow-sm transition hover:bg-rose-700 disabled:opacity-50"
           >
             {createAdminAlert.isPending ? (
-              <>
-                <Loader className="animate-spin w-5 h-5" />
-                {newAlert.scheduledFor ? 'Programando...' : 'Enviando...'}
-              </>
+              <><Loader2 className="h-3.5 w-3.5 animate-spin" /> {newAlert.scheduledFor ? 'Programando...' : 'Enviando...'}</>
+            ) : newAlert.scheduledFor ? (
+              <><Clock className="h-3.5 w-3.5" /> Programar Alerta</>
             ) : (
-              <>
-                {newAlert.scheduledFor ? (
-                  <>
-                    <Clock className="w-5 h-5" />
-                    Programar Alerta
-                  </>
-                ) : (
-                  <>
-                    <AlertTriangle className="w-5 h-5" />
-                    Enviar Alerta
-                  </>
-                )}
-              </>
+              <><AlertTriangle className="h-3.5 w-3.5" /> Emitir Alerta Ahora</>
             )}
           </button>
         </div>
-      </div>
-    </Card>
+      </aside>
+    </div>
   );
 }
+

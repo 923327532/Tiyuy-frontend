@@ -25,7 +25,6 @@ export const useProjectStats = () => {
     queryFn: async () => {
       try {
         const data = await adminRepository.getProjectStats();
-        console.log('[useProjectStats] Data received:', data);
         return data;
       } catch (error) {
         console.error('[useProjectStats] Error fetching stats:', error);

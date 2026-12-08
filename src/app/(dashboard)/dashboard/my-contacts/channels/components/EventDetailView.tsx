@@ -54,7 +54,6 @@ export default function EventDetailView({
   
   // Check if user is already a subscriber
   const isSubscribed = subscribers?.some((sub: any) => sub.userId === currentUserId) ?? false;
-  console.log('🔍 Debug - isSubscribed:', isSubscribed, 'subscribers:', subscribers, 'currentUserId:', currentUserId);
 
   const handleInvite = (userId: number, userName: string) => {
     setInvitedUsers(prev => new Set(prev).add(userId));
@@ -83,7 +82,6 @@ export default function EventDetailView({
     const organizerName = event.creatorName || event.channelName || 'Organizador';
     const organizerId = event.creatorId;
     
-    console.log('📱 Redirigiendo a mensajes:', { organizerPhone, organizerName, organizerId });
     
     if (organizerPhone && organizerId) {
       // Store data in localStorage for reliable passing
@@ -103,19 +101,14 @@ export default function EventDetailView({
 
   const handleRsvp = async () => {
     const doRsvp = async () => {
-      console.log('📝 Intentando RSVP...', event.id);
       await rsvpMutation.mutateAsync(event.id);
-      console.log('✅ RSVP exitoso');
     };
 
     const doSubscribe = async () => {
-      console.log('🔄 Suscribiendo al canal...', channelId);
       try {
         await axiosClient.post(`/contacts/extended/channels/${channelId}/subscribe`);
-        console.log('✅ Suscripción exitosa');
       } catch (subError: any) {
         // If already subscribed, that's fine
-        console.log('ℹ️ Subscribe result:', subError.response?.data?.message || 'Unknown');
       }
     };
 
@@ -123,12 +116,10 @@ export default function EventDetailView({
       // Try RSVP first - might work if already subscribed
       await doRsvp();
     } catch (rsvpError: any) {
-      console.log('RSVP failed:', rsvpError.response?.data?.message || rsvpError.message);
       
       // If not subscribed error, subscribe and retry
       if (rsvpError.response?.data?.message?.includes('must be subscribed') || 
           rsvpError.response?.status === 403) {
-        console.log('Suscripción necesaria, intentando...');
         
         try {
           await doSubscribe();
@@ -157,18 +148,13 @@ export default function EventDetailView({
 
   const handleInterested = async () => {
     const doInterested = async () => {
-      console.log('📝 Intentando registrar interés...', event.id);
       await interestedMutation.mutateAsync(event.id);
-      console.log('✅ Interés registrado');
     };
 
     const doSubscribe = async () => {
-      console.log('🔄 Suscribiendo al canal...', channelId);
       try {
         await axiosClient.post(`/contacts/extended/channels/${channelId}/subscribe`);
-        console.log('✅ Suscripción exitosa');
       } catch (subError: any) {
-        console.log('ℹ️ Subscribe result:', subError.response?.data?.message || 'Unknown');
       }
     };
 
@@ -176,12 +162,10 @@ export default function EventDetailView({
       // Try interested first - might work if already subscribed
       await doInterested();
     } catch (interestedError: any) {
-      console.log('Interested failed:', interestedError.response?.data?.message || interestedError.message);
       
       // If not subscribed error, subscribe and retry
       if (interestedError.response?.data?.message?.includes('must be subscribed') || 
           interestedError.response?.status === 403) {
-        console.log('Suscripción necesaria, intentando...');
         
         try {
           await doSubscribe();

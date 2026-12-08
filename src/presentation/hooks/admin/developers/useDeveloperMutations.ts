@@ -92,6 +92,12 @@ export function useCreateDeveloperDiscountCode() {
   });
 }
 
+export function useGenerateDeveloperDiscountCode() {
+  return useMutation({
+    mutationFn: () => adminRepository.generateDeveloperDiscountCode(),
+  });
+}
+
 export function useToggleDeveloperDiscountCodeStatus() {
   const queryClient = useQueryClient();
 

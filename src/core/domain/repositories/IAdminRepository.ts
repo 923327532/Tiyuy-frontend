@@ -93,6 +93,7 @@ export interface IAdminRepository {
   getAllDiscountCodes(params: PaginationParams): Promise<PaginatedResponse<DiscountCode>>;
   getDiscountCodeById(codeId: number): Promise<DiscountCode>;
   getDiscountCodeByCode(code: string): Promise<DiscountCode>;
+  generateDiscountCode(applicability?: string): Promise<{ code: string }>;
   createDiscountCode(request: CreateDiscountCodeRequest): Promise<DiscountCode>;
   updateDiscountCode(codeId: number, request: UpdateDiscountCodeRequest): Promise<DiscountCode>;
   deleteDiscountCode(codeId: number): Promise<void>;

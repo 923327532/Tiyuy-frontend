@@ -50,7 +50,6 @@ export function useWebSocket(options: UseWebSocketOptions = {}) {
   const connect = () => {
     // SINGLETON: Solo una conexión global por usuario
     if (globalWebSocket && globalWebSocket.readyState === WebSocket.OPEN) {
-      console.log(`WebSocket global ya existe (Usuario ${globalUserId}), reutilizando...`);
       setIsConnected(true);
       setConnectionError(null);
       options.onConnectionChange?.(true);
@@ -59,21 +58,17 @@ export function useWebSocket(options: UseWebSocketOptions = {}) {
 
     // Evitar múltiples conexiones simultáneas
     if (isConnectingRef.current) {
-      console.log('Conexión ya en progreso, ignorando...');
       return;
     }
     
     if (globalWebSocket) {
       if (globalWebSocket.readyState === WebSocket.CONNECTING) {
-        console.log('WebSocket global conectando, esperando...');
-        console.log('WebSocket global conectando, esperando...');
         return;
       }
       // Cerrar conexión anterior si está cerrada o en error
       try {
         globalWebSocket.close();
       } catch (e) {
-        console.log('Error cerrando WebSocket anterior:', e);
       }
       globalWebSocket = null;
     }
@@ -86,7 +81,6 @@ export function useWebSocket(options: UseWebSocketOptions = {}) {
 
       // Si no hay token, no intentar conectar (usuario no autenticado)
       if (!token) {
-        console.log('🔌 No hay token de autenticación, omitiendo conexión WebSocket');
         isConnectingRef.current = false;
         return;
       }
@@ -163,7 +157,6 @@ export function useWebSocket(options: UseWebSocketOptions = {}) {
               break;
 
             default:
-              console.log('❓ Tipo de mensaje no manejado:', data.type);
           }
         } catch (error) {
           console.error('Error parsing WebSocket message:', error);
@@ -268,7 +261,6 @@ export function useWebSocket(options: UseWebSocketOptions = {}) {
 
     return () => {
       globalConnectionCount--;
-      console.log(`🔌 useWebSocket cleanup, quedan ${globalConnectionCount} instancias`);
       
       if (globalConnectionCount === 0) {
         disconnect();

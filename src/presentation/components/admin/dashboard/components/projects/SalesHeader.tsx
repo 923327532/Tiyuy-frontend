@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import { Building2, Wallet } from 'lucide-react';
 
 import { formatCurrency, formatNumber } from '@/presentation/components/admin/dashboard/utils/dashboard.utils';
@@ -15,6 +17,7 @@ interface SalesHeaderProps {
 }
 
 export function SalesHeader({ stats }: SalesHeaderProps) {
+  useCurrency();
   const soldUnits = safeNumber(stats.soldUnits ?? stats.totalSoldUnits);
   const soldRevenue = safeNumber(stats.totalSalesValue);
   const conversionRate = safeNumber(stats.conversionRate);

@@ -41,7 +41,6 @@ function AgentRow({ agent, onClick }: AgentRowProps) {
 export function AgentsTab({ agents, onViewAgentDetail }: DetailTabProps) {
   const handleViewAgent = (agent: InmobiliariaAgent) => {
     // TODO: Implement agent detail view
-    console.log('View agent:', agent);
   };
 
   return (

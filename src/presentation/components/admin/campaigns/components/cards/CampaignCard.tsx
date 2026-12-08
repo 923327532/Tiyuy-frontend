@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import type { KeyboardEvent, MouseEvent } from 'react';
 import {
   Calendar,
@@ -43,6 +45,7 @@ function statusVariant(status: string): BadgeVariant {
 }
 
 export function CampaignCard({ campaign, canModerate, onView, onAction }: Props) {
+  useCurrency();
   const open = () => onView(campaign);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {

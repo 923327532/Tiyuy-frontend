@@ -1,6 +1,7 @@
 'use client';
 
 import type { AgentListItem } from '@/core/domain/entities/Admin';
+import { DiscountCodeField } from '@/presentation/components/admin/discounts/components/DiscountCodeField';
 import {
   DiscountFormFooter,
   DiscountFormModalShell,
@@ -36,6 +37,9 @@ export default function CreateDiscountModal({
   const agentName = [selectedAgent?.firstName, selectedAgent?.lastName]
     .filter(Boolean).join(' ').trim();
 
+  // Clave para reiniciar el estado de generación de código al reabrir el modal
+  const codeFieldResetKey = isOpen ? `agent-discount-${selectedAgent?.id ?? 'new'}` : 'closed';
+
   return (
     <DiscountFormModalShell
       isOpen={isOpen}
@@ -56,17 +60,18 @@ export default function CreateDiscountModal({
       }
     >
       <div className="space-y-4">
-        <div>
-          <label className={labelClass}>Código de Descuento</label>
-          <input
-            type="text"
-            value={newDiscount.code}
-            onChange={(e) => setNewDiscount({ ...newDiscount, code: e.target.value.toUpperCase() })}
-            placeholder="Ej: AGENTE20OFF"
-            className={`${inputClass} font-mono`}
-          />
-          <p className={helpClass}>Este código será único para este agente</p>
-        </div>
+        <DiscountCodeField
+          value={newDiscount.code}
+          onChange={(code) => setNewDiscount({ ...newDiscount, code })}
+          applicability="USER_SPECIFIC"
+          label="Código de Descuento"
+          placeholder="Ej: AGENTE20OFF o genera uno automático"
+          helperText="Este código será único para este agente. Puedes escribirlo o generarlo automáticamente."
+          labelClassName={labelClass}
+          inputClassName={`${inputClass} font-mono`}
+          buttonClassName="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+          resetKey={codeFieldResetKey}
+        />
 
         <div>
           <label className={labelClass}>Porcentaje de Descuento (%)</label>

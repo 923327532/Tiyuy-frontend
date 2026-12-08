@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import { Building2, CreditCard, DollarSign, Tag, Users } from 'lucide-react';
 import type { InmobiliariaWithStats } from '@/core/domain/entities/Admin';
 import './styles/AgenciesStats.css';
@@ -65,6 +67,7 @@ const metrics = [
 ] as const;
 
 export function AgenciesStats({ agencies, loading }: Props) {
+  useCurrency();
   if (loading) {
     return (
       <section className="users-overview" aria-label="Indicadores de inmobiliarias">

@@ -13,7 +13,6 @@ export const ConfigScreen: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // Guardar preferencias
-    console.log('Preferencias guardadas:', formData);
   };
 
   return (

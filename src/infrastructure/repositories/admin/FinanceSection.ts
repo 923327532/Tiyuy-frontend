@@ -85,6 +85,13 @@ export abstract class FinanceSection extends AgentSection {
     return response.data;
   }
 
+  async getRecentPaymentTransactions(limit: number = 200): Promise<any[]> {
+    const response = await axiosClient.get(`${this.basePath}/reports/payments`, {
+      params: { limit },
+    });
+    return Array.isArray(response.data) ? response.data : [];
+  }
+
   async getFailedPaymentsList(): Promise<any[]> {
     const response = await axiosClient.get(`${this.basePath}/reports/payments/failed`);
     return response.data;

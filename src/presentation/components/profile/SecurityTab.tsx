@@ -71,7 +71,6 @@ export const SecurityTab: React.FC<SecurityTabProps> = ({ user }) => {
 
     try {
       // TODO: Conectar con backend para cambiar contraseña
-      console.log('Cambiando contraseña');
       
       // Simulación
       await new Promise(resolve => setTimeout(resolve, 1500));

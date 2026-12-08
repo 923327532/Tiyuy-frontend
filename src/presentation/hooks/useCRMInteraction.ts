@@ -49,7 +49,6 @@ export function useCRMInteraction() {
       return response.data;
     },
     onSuccess: () => {
-      console.log('[CRM] Lead registrado exitosamente');
     },
     onError: (error: any) => {
       console.error('[CRM] Error registrando lead:', error);
@@ -89,7 +88,6 @@ export function useCRMInteraction() {
       };
     },
     onSuccess: (data) => {
-      console.log('[CRM] WhatsApp click trackeado, leadId:', data.leadId);
 
       const formattedPhone = data.ownerPhone.replace(/\D/g, '');
       const phoneWithCountry = formattedPhone.startsWith('51') ? formattedPhone : `51${formattedPhone}`;

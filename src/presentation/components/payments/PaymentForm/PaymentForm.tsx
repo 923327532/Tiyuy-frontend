@@ -62,7 +62,6 @@ export function PaymentForm({
       // security.js (cargado desde layout.tsx) ya generó MP_DEVICE_SESSION_ID
       // Este ID es el device fingerprint que MP necesita para evaluar riesgo
       const deviceSessionId = getDeviceSessionId();
-      console.log('MP Device Session ID:', deviceSessionId);
       
       const response = await apiClient.post('/finance/mercadopago/create-preference', {
         subscriptionId: null,
@@ -139,7 +138,6 @@ export function PaymentForm({
         callback: {
           onReady: () => {
             setCardFormReady(true);
-            console.log('MercadoPago card form ready');
           },
           onSubmit: async (cardData: any) => {
             setIsProcessing(true);
@@ -150,7 +148,6 @@ export function PaymentForm({
 
               const sessionId = mp.getSessionId();
               const deviceSessionId = getDeviceSessionId();
-              console.log('MP Session ID (cardForm):', sessionId, 'Device:', deviceSessionId);
 
               const result = await processPaymentMutation.mutateAsync({
                 token: cardData.token,

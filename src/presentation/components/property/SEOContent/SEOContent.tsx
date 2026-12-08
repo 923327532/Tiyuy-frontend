@@ -13,7 +13,6 @@ interface SEOContentProps {
 }
 
 export function SEOContent({ propertyType, propertyTypeLabel, district, transactionType, properties }: SEOContentProps) {
-  console.log('SEOContent renderizado:', { propertyType, propertyTypeLabel, district, transactionType, propertiesCount: properties.length });
   
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 

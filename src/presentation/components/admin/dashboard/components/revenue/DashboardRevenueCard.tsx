@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useCurrency } from '@/presentation/context/CurrencyContext';
 import Link from 'next/link';
 import { ChevronRight, Wallet, CreditCard, Receipt, Users } from 'lucide-react';
 
@@ -20,6 +22,7 @@ export function DashboardRevenueCard({
   series,
   growthPct,
 }: DashboardRevenueCardProps) {
+  useCurrency();
   return (
     <ChartCard
       title="Facturación de la plataforma"

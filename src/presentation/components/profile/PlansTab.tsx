@@ -24,8 +24,6 @@ export const PlansTab: React.FC<PlansTabProps> = ({ user }) => {
   const subscribeMutation = useSubscribeToPlan();
 
   // Debug: Ver qué descuentos está recibiendo el agente
-  console.log('Agente ID:', user.id);
-  console.log('Descuentos del agente:', agentDiscounts);
 
   // Calculate published properties count
   const publishedCount = (propertiesData?.properties || []).filter(
@@ -100,8 +98,6 @@ export const PlansTab: React.FC<PlansTabProps> = ({ user }) => {
       (!discount.validUntil || new Date(discount.validUntil) > new Date())
     );
 
-    console.log('Mejor descuento encontrado:', bestDiscount);
-    console.log('Código de descuento a usar:', bestDiscount?.code);
 
     subscribeMutation.mutate({
       planId: selectedPlan.id,
@@ -110,13 +106,10 @@ export const PlansTab: React.FC<PlansTabProps> = ({ user }) => {
     }, {
       onSuccess: async (subscription) => {
         try {
-          console.log('Suscripcion creada exitosamente:', subscription);
           const token = authStorage.getToken();
-          console.log('Token obtenido:', token ? 'Presente' : 'Ausente');
           
           // 🔴 CRÍTICO: Obtener deviceSessionId para antifraude
           const deviceSessionId = await getDeviceSessionId();
-          console.log('MP Device Session ID (PlansTab):', deviceSessionId || '(no disponible)');
           
           const response = await fetch(
             `/api/finance/mercadopago/create-preference`,
@@ -136,7 +129,6 @@ export const PlansTab: React.FC<PlansTabProps> = ({ user }) => {
             }
           );
 
-          console.log('Respuesta de create-preference:', response.status, response.statusText);
 
           if (!response.ok) {
             const errorText = await response.text();
@@ -146,12 +138,10 @@ export const PlansTab: React.FC<PlansTabProps> = ({ user }) => {
           }
 
           const data = await response.json();
-          console.log('Datos de preferencia:', data);
           // Usar init_point (producción) primero. sandbox_init_point solo para pruebas.
           const url = data.init_point || data.initPoint ||
                       data.sandbox_init_point || data.sandboxInitPoint;
 
-          console.log('URL de pago:', url);
 
           if (url) {
             window.location.href = url;

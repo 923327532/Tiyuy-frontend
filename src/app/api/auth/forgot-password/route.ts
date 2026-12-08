@@ -4,7 +4,6 @@ import { serverEnv } from '@/config/env';
 export async function POST(request: NextRequest) {
   try {
     const { email } = await request.json();
-    console.log('Forgot password - Email:', email);
 
     if (!email) {
       return NextResponse.json(
@@ -35,7 +34,6 @@ export async function POST(request: NextRequest) {
       });
 
 
-      console.log(`Backend response: ${response.status}`);
 
       // ✅ Si el backend responde 200 sin cuerpo (Void), retornar éxito directo
       if (response.ok) {

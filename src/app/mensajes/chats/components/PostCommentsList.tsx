@@ -31,8 +31,6 @@ export function PostCommentsList({ postId, groupId, currentUserId, currentUserNa
     useEffect(() => {
         const fetchComments = async () => {
             try {
-                console.log(' Fetching comments for postId:', postId, 'groupId:', groupId);
-                console.log(' Full URL should be: /contacts/extended/groups/' + groupId + '/posts/' + postId + '/comments');
 
                 const groupUseCases = new GroupUseCases(new GroupRepositoryImpl());
 
@@ -58,13 +56,6 @@ export function PostCommentsList({ postId, groupId, currentUserId, currentUserNa
                     }
                 }
 
-                console.log(' Comments response:', response);
-                console.log(' Comments response type:', typeof response);
-                console.log(' Comments response keys:', Object.keys(response || {}));
-                console.log(' Comments content:', response?.content);
-                console.log(' Comments content type:', typeof response?.content);
-                console.log(' Comments array:', response?.content || []);
-                console.log(' Comments length:', (response?.content || []).length);
 
                 // Try different possible response structures
                 let commentsArray = [];
@@ -80,8 +71,6 @@ export function PostCommentsList({ postId, groupId, currentUserId, currentUserNa
                     console.warn(' Unknown response structure:', response);
                 }
 
-                console.log(' Final comments array:', commentsArray);
-                console.log(' Final comments length:', commentsArray.length);
 
                 if (commentsArray.length === 0) {
                     console.warn('️ No comments found - Check backend logs for this postId:', postId);
@@ -98,7 +87,6 @@ export function PostCommentsList({ postId, groupId, currentUserId, currentUserNa
 
                     // Show user-friendly message for mobile
                     if (typeof window !== 'undefined' && window.innerWidth <= 768) {
-                        console.log(' Mobile detected - showing mobile-friendly message');
                     }
                 } else {
                     console.error(' Different error type:', error.message);

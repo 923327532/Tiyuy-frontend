@@ -151,7 +151,7 @@ export default function MisEventosView({ user, onEventSelect, onCreateEvent }: M
           <h2 className="text-xl font-bold text-gray-900">Mis Eventos Creados</h2>
           {/* Botón de prueba */}
           <button
-            onClick={() => console.log('Botón de prueba clicked')}
+            onClick={() => {}}
             className="px-4 py-2 bg-red-500 text-white rounded-lg font-medium"
           >
             BOTÓN PRUEBA

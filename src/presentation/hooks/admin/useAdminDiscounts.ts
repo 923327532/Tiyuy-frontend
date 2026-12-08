@@ -123,6 +123,12 @@ export const useCreateDiscountCode = () => {
   });
 };
 
+export const useGenerateDiscountCode = () => {
+  return useMutation({
+    mutationFn: (applicability?: string) => adminRepository.generateDiscountCode(applicability),
+  });
+};
+
 export const useUpdateDiscountCode = () => {
   const queryClient = useQueryClient();
   return useMutation({
