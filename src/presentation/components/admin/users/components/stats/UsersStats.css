@@ -1,0 +1,96 @@
+/* Use the shared admin palette in the user summary. */
+.admin-users-overview.users-overview {
+  --uo-brand: var(--admin-metric-total-accent);
+  --uo-brand-soft: var(--bg-secondary);
+  --uo-bg: var(--bg-card);
+  --uo-bg-subtle: var(--bg-secondary);
+  --uo-bg-muted: var(--bg-tertiary);
+  --uo-border: var(--border-color);
+  --uo-border-hover: var(--input-border);
+  --uo-text-primary: var(--text-primary);
+  --uo-text-secondary: var(--text-secondary);
+  --uo-text-tertiary: var(--text-secondary);
+  --uo-text-muted: var(--text-secondary);
+  --uo-shadow-sm: var(--shadow-card);
+  --uo-shadow-md: var(--shadow-card-hover);
+  --uo-shadow-lg: var(--shadow-card-hover);
+}
+
+.admin-users-overview .users-overview__metrics,
+.admin-users-overview .users-overview-metric {
+  padding: var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .admin-users-overview .users-overview__metrics {
+    padding: var(--space-5) var(--space-6) var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .admin-users-overview .users-overview__metrics {
+    padding: var(--space-6);
+  }
+}
+
+.admin-users-overview .users-overview-metric__value {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+.admin-users-overview .users-overview-metric__progress-meta strong {
+  background-color: var(--metric-soft);
+  border-radius: var(--radius-sm);
+  padding-inline: var(--space-1);
+}
+
+.admin-users-overview .users-overview__card {
+  border-color: var(--uo-border);
+}
+
+.admin-users-overview .users-overview__header {
+  background: var(--uo-bg);
+}
+
+.admin-users-overview .users-overview__badge-dot {
+  background: var(--admin-metric-active-accent);
+  box-shadow: 0 0 0 3px var(--admin-metric-active-soft);
+}
+
+.admin-users-overview .users-overview__roles-icon,
+.admin-users-overview .users-overview-role {
+  background: var(--uo-bg);
+}
+
+.admin-users-overview .users-overview__roles-icon {
+  color: var(--uo-text-primary);
+}
+
+.admin-users-overview .users-overview-role:hover {
+  box-shadow: var(--uo-shadow-md);
+}
+
+.admin-users-overview .users-overview-role {
+  --role-accent: var(--uo-text-secondary);
+  --role-soft: var(--uo-bg-muted);
+}
+
+.admin-users-overview .users-overview-role[data-role-tone='admin'] {
+  --role-accent: var(--admin-metric-danger-text);
+  --role-soft: var(--admin-metric-danger-soft);
+}
+
+.admin-users-overview .users-overview-role[data-role-tone='agent'] {
+  --role-accent: var(--admin-metric-total-text);
+  --role-soft: var(--admin-metric-total-soft);
+}
+
+.admin-users-overview .users-overview-role[data-role-tone='developer'] {
+  --role-accent: var(--text-admin-sidebar);
+  --role-soft: var(--bg-admin-sidebar);
+}
+
+.admin-users-overview .users-overview-role[data-role-tone='user'] {
+  --role-accent: var(--admin-metric-active-text);
+  --role-soft: var(--admin-metric-active-soft);
+}

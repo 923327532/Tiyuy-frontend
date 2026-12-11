@@ -43,10 +43,10 @@ export function UserActions<T extends UserActionUser = UserActionUser>({
   const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ') || user.email;
 
   return (
-    <div className="flex items-center gap-2 border-t border-slate-100 bg-white px-3 py-2.5 sm:px-4 sm:py-3">
+    <div className="flex items-center gap-2 border-t border-border bg-surface-card px-4 py-3">
       <button
         type="button"
-        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#164E63] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F3D50] transition-colors"
+        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[var(--admin-metric-total-text)] px-4 py-2 text-sm font-medium text-[color:var(--text-on-brand)] hover:bg-[var(--bg-admin-sidebar-hover)] transition-colors"
         onClick={() => onViewDetail(user)}
       >
         Ver detalle
@@ -57,7 +57,7 @@ export function UserActions<T extends UserActionUser = UserActionUser>({
           {canManage && onToggleStatus && (
             <button
               type="button"
-              className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center justify-center rounded-lg border border-border bg-surface-card p-2 text-content-secondary hover:bg-surface-secondary transition-colors"
               aria-label={user.enabled ? `Suspender a ${fullName}` : `Reactivar a ${fullName}`}
               title={user.enabled ? 'Suspender' : 'Reactivar'}
               onClick={() => onToggleStatus(user)}
@@ -77,7 +77,7 @@ export function UserActions<T extends UserActionUser = UserActionUser>({
           {canDelete && onDelete && !hasActiveAssets && (
             <button
               type="button"
-              className="inline-flex items-center justify-center rounded-lg border border-rose-200 bg-rose-50 p-2 text-rose-600 hover:bg-rose-100 transition-colors"
+              className="inline-flex items-center justify-center rounded-lg border border-[color:var(--admin-metric-danger-accent)] bg-[var(--admin-metric-danger-soft)] p-2 text-[color:var(--admin-metric-danger-text)] hover:bg-[var(--admin-metric-danger-soft)] transition-colors"
               aria-label={`Eliminar a ${fullName}`}
               title="Eliminar"
               onClick={() => onDelete(user)}

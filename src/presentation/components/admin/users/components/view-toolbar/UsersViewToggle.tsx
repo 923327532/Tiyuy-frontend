@@ -10,15 +10,15 @@ interface UsersViewToggleProps {
 
 export function UsersViewToggle({ value, onChange }: UsersViewToggleProps) {
   return (
-    <div className="flex items-center justify-end px-3 sm:px-6 py-2 border-b border-slate-100 bg-slate-50/30">
-      <div className="flex items-center bg-white rounded-lg border border-slate-200 p-0.5 shadow-sm">
+    <div className="flex items-center justify-end px-3 sm:px-6 py-2 border-b border-border bg-surface-secondary">
+      <div className="flex items-center bg-surface-card rounded-lg border border-border p-0.5 shadow-sm">
         <button
           type="button"
           onClick={() => onChange('table')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
             value === 'table'
-              ? 'bg-[#0f2e3a] text-white shadow-sm'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'bg-[var(--admin-metric-total-text)] text-[color:var(--text-on-brand)] shadow-sm'
+              : 'text-content-secondary hover:text-content'
           }`}
           aria-pressed={value === 'table'}
         >
@@ -30,8 +30,8 @@ export function UsersViewToggle({ value, onChange }: UsersViewToggleProps) {
           onClick={() => onChange('cards')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
             value === 'cards'
-              ? 'bg-[#0f2e3a] text-white shadow-sm'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'bg-[var(--admin-metric-total-text)] text-[color:var(--text-on-brand)] shadow-sm'
+              : 'text-content-secondary hover:text-content'
           }`}
           aria-pressed={value === 'cards'}
         >

@@ -41,7 +41,7 @@ export function SupportTab({ extras, goToTab, onResolveCancellation, isResolving
                 key={claim.id}
                 title={
                   <span className="flex items-center gap-2">
-                    <span className="font-mono text-xs text-slate-500">{claim.code}</span>
+                    <span className="font-mono text-xs text-content-secondary">{claim.code}</span>
                     {CLAIM_TYPE_LABEL[claim.type]}
                   </span>
                 }

@@ -21,7 +21,7 @@ export function KpiItem({
 
   return (
     <motion.article
-      className="users-overview-metric users-kpi-card rounded-xl border border-slate-100 bg-white shadow-sm !p-3 sm:!p-5"
+      className="users-overview-metric users-kpi-card rounded-xl border border-border bg-surface-card shadow-sm"
       data-tone={tone}
       initial={reducedMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}

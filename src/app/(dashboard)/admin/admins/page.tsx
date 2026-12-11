@@ -64,25 +64,25 @@ const DEPARTMENT_OPTIONS: DepartmentType[] = [
 const ROLE_CONFIG = {
   SUPER_ADMIN: {
     label: 'Super Admin',
-    badge: 'bg-purple-100 text-purple-800',
-    iconBg: 'bg-purple-100',
-    iconColor: 'text-purple-600',
+    badge: 'bg-[var(--bg-admin-sidebar)] text-[color:var(--text-admin-sidebar)]',
+    iconBg: 'bg-[var(--bg-admin-sidebar)]',
+    iconColor: 'text-[color:var(--text-admin-sidebar)]',
     title: 'Acceso Total',
     description: 'Tiene acceso completo a todas las secciones y configuraciones del sistema.',
   },
   ADMIN: {
     label: 'Administrador',
-    badge: 'bg-blue-100 text-blue-800',
-    iconBg: 'bg-blue-100',
-    iconColor: 'text-blue-600',
+    badge: 'bg-[var(--admin-metric-total-soft)] text-[color:var(--admin-metric-total-text)]',
+    iconBg: 'bg-[var(--admin-metric-total-soft)]',
+    iconColor: 'text-[color:var(--admin-metric-total-text)]',
     title: 'Acceso por Departamentos',
     description: 'Gestiona operaciones internas, usuarios, propiedades y reportes según sus permisos.',
   },
   SUPPORT: {
     label: 'Soporte',
-    badge: 'bg-amber-100 text-amber-800',
-    iconBg: 'bg-amber-100',
-    iconColor: 'text-amber-600',
+    badge: 'bg-[var(--admin-metric-pending-soft)] text-[color:var(--admin-metric-pending-text)]',
+    iconBg: 'bg-[var(--admin-metric-pending-soft)]',
+    iconColor: 'text-[color:var(--admin-metric-pending-text)]',
     title: 'Acceso Limitado',
     description: 'Gestiona incidencias y soporte operativo con acceso restringido a funcionalidades.',
   },
@@ -210,7 +210,6 @@ export default function AdminUsersPage() {
       setCurrentStep('permissions');
       setErrors({});
     } catch (error: any) {
-      console.error('Error creating account:', error);
       // Manejar errores específicos del backend
       const status = error?.response?.status;
       const message = error?.response?.data?.message || error?.message || '';
@@ -245,8 +244,7 @@ export default function AdminUsersPage() {
 
       setIsCreateModalOpen(false);
       resetForms();
-    } catch (error) {
-      console.error('Error assigning permissions:', error);
+    } catch {
       setErrors({ submit: 'Error al asignar permisos. Intente nuevamente.' });
     }
   };
@@ -258,8 +256,7 @@ export default function AdminUsersPage() {
     if (!confirm(`¿Estás seguro de ${action} este admin?`)) return;
     try {
       await toggleAdminStatus.mutateAsync({ adminId, active });
-    } catch (error) {
-      console.error('Error toggling admin status:', error);
+    } catch {
       alert('Error al cambiar el estado del admin');
     }
   };
@@ -308,8 +305,7 @@ export default function AdminUsersPage() {
       });
       setIsEditModalOpen(false);
       setEditingAdmin(null);
-    } catch (error) {
-      console.error('Error updating admin:', error);
+    } catch {
       setErrors({ submit: 'Error al actualizar el admin. Intente nuevamente.' });
     }
   };
@@ -346,19 +342,19 @@ export default function AdminUsersPage() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
+      <div className="admin-page flex min-h-[60vh] items-center justify-center">
         <Spinner size="lg" />
       </div>
     );
   }
 
   return (
-    <div className="max-w-none space-y-6">
+    <div className="admin-page space-y-4 sm:space-y-6">
       {/* ── Header ── */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-gray-900">Administradores</h1>
-          <p className="text-sm sm:text-base text-gray-600 mt-1">
+          <h1 className="text-xl sm:text-2xl font-bold text-content">Administradores</h1>
+          <p className="text-sm sm:text-base text-content-secondary mt-1">
             Gestiona los administradores del sistema y sus permisos
           </p>
         </div>
@@ -373,34 +369,34 @@ export default function AdminUsersPage() {
             {showCreateDropdown && (
               <>
                 <div className="fixed inset-0 z-10" onClick={() => setShowCreateDropdown(false)} />
-                <div className="absolute right-0 mt-2 w-56 bg-white border border-slate-200 rounded-2xl shadow-lg z-20 overflow-hidden">
+                <div className="absolute right-0 mt-2 w-56 bg-surface-card border border-border rounded-2xl shadow-lg z-20 overflow-hidden">
                   <button
                     onClick={() => handleOpenCreate('ADMIN')}
-                    className="w-full px-4 py-3 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-3 transition-colors"
+                    className="w-full px-4 py-3 text-left text-sm text-content hover:bg-surface-secondary flex items-center gap-3 transition-colors"
                   >
-                    <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
-                      <svg className="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <div className="w-8 h-8 rounded-full bg-[var(--admin-metric-total-soft)] flex items-center justify-center">
+                      <svg className="w-4 h-4 text-[color:var(--admin-metric-total-text)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
                       </svg>
                     </div>
                     <div>
                       <div className="font-medium">Create Admin</div>
-                      <div className="text-xs text-gray-500">Acceso por departamentos</div>
+                      <div className="text-xs text-content-secondary">Acceso por departamentos</div>
                     </div>
                   </button>
-                  <div className="border-t border-slate-100" />
+                  <div className="border-t border-border" />
                   <button
                     onClick={() => handleOpenCreate('SUPPORT')}
-                    className="w-full px-4 py-3 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-3 transition-colors"
+                    className="w-full px-4 py-3 text-left text-sm text-content hover:bg-surface-secondary flex items-center gap-3 transition-colors"
                   >
-                    <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center">
-                      <svg className="w-4 h-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <div className="w-8 h-8 rounded-full bg-[var(--admin-metric-pending-soft)] flex items-center justify-center">
+                      <svg className="w-4 h-4 text-[color:var(--admin-metric-pending-text)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
                       </svg>
                     </div>
                     <div>
                       <div className="font-medium">Create Support</div>
-                      <div className="text-xs text-gray-500">Soporte operativo</div>
+                      <div className="text-xs text-content-secondary">Soporte operativo</div>
                     </div>
                   </button>
                 </div>
@@ -411,7 +407,7 @@ export default function AdminUsersPage() {
       </div>
 
       {/* ── Hero Card ── */}
-      <Card className="rounded-2xl shadow-sm border border-slate-200 bg-white overflow-hidden">
+      <Card padding="none" className="rounded-2xl shadow-sm border !border-border !bg-surface-card overflow-hidden">
         <div className="p-4 sm:p-6 lg:p-8">
           <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6 lg:gap-8">
             {/* Columna 1: Avatar */}
@@ -426,26 +422,26 @@ export default function AdminUsersPage() {
             {/* Columna 2: Info personal */}
             <div className="flex-1 space-y-2 sm:space-y-3 text-center sm:text-left">
               <div className="flex flex-col sm:flex-row items-center sm:items-center gap-2 sm:gap-3">
-                <h2 className="text-lg sm:text-xl font-bold text-gray-900">
+                <h2 className="text-lg sm:text-xl font-bold text-content">
                   {previewRole ? 'Nuevo Usuario' : 'Super Administrador'}
                 </h2>
                 <span className={`px-2 sm:px-3 py-1 rounded-full text-xs font-semibold ${heroConfig.badge}`}>
                   {heroConfig.label}
                 </span>
               </div>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-content-secondary">
                 {previewRole ? 'admin@ejemplo.com' : 'admin@tiyuy.com'}
               </p>
               <div className="flex items-center justify-center sm:justify-start gap-2">
-                <span className="w-2 h-2 rounded-full bg-green-500" />
-                <span className="text-sm text-green-700 font-medium">Activo</span>
+                <span className="w-2 h-2 rounded-full bg-[var(--admin-metric-active-accent)]" />
+                <span className="text-sm text-[color:var(--admin-metric-active-text)] font-medium">Activo</span>
               </div>
             </div>
 
             {/* Columna 3: Descripción de acceso */}
-            <div className="sm:border-l border-slate-200 sm:pl-4 lg:pl-8 sm:max-w-[200px] lg:max-w-[280px]">
-              <h3 className="text-base sm:text-lg font-semibold text-gray-900">{heroConfig.title}</h3>
-              <p className="text-xs sm:text-sm text-gray-600 mt-1 sm:mt-2 leading-relaxed">
+            <div className="sm:border-l border-border sm:pl-4 lg:pl-8 sm:max-w-[200px] lg:max-w-[280px]">
+              <h3 className="text-base sm:text-lg font-semibold text-content">{heroConfig.title}</h3>
+              <p className="text-xs sm:text-sm text-content-secondary mt-1 sm:mt-2 leading-relaxed">
                 {heroConfig.description}
               </p>
             </div>
@@ -460,12 +456,12 @@ export default function AdminUsersPage() {
           {/* Barra de acciones */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-medium text-gray-700">
+              <span className="text-sm font-medium text-content">
                 {filteredAdmins.length} administradores
               </span>
             </div>
             <div className="relative w-full sm:w-auto">
-              <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-content-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
               </svg>
               <input
@@ -473,26 +469,26 @@ export default function AdminUsersPage() {
                 placeholder="Buscar administrador..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full sm:w-72 h-11 pl-10 pr-4 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                className="w-full sm:w-72 h-11 pl-10 pr-4 text-sm border border-border rounded-xl bg-surface-card focus:ring-2 focus:ring-[color:var(--admin-metric-total-accent)] focus:border-[color:var(--admin-metric-total-accent)] outline-none"
               />
             </div>
           </div>
 
           {/* Bloque: Administradores */}
           <div>
-            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">
+            <h3 className="text-sm font-semibold text-content-secondary uppercase tracking-wider mb-3">
               Administradores
             </h3>
             <div className="space-y-3">
               {administrators.length === 0 && (
-                <Card className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
-                  <p className="text-sm text-gray-500">No hay administradores</p>
+                <Card padding="none" className="rounded-2xl border !border-border !bg-surface-card p-8 text-center">
+                  <p className="text-sm text-content-secondary">No hay administradores</p>
                 </Card>
               )}
               {administrators.map((admin) => {
                 const cfg = ROLE_CONFIG[admin.roleType as keyof typeof ROLE_CONFIG] || ROLE_CONFIG.ADMIN;
                 return (
-                  <Card key={admin.id} className="rounded-2xl shadow-sm border border-slate-200 bg-white p-5 hover:shadow-md transition-shadow">
+                  <Card key={admin.id} padding="none" className="rounded-2xl shadow-sm border !border-border !bg-surface-card p-5 hover:shadow-md transition-shadow">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
                       {/* Avatar */}
                       <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full ${cfg.iconBg} flex items-center justify-center flex-shrink-0`}>
@@ -503,20 +499,20 @@ export default function AdminUsersPage() {
                       {/* Info */}
                       <div className="flex-1 min-w-0 w-full sm:w-auto">
                         <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
-                          <span className="font-semibold text-gray-900 truncate text-sm sm:text-base">
+                          <span className="font-semibold text-content truncate text-sm sm:text-base">
                             {admin.firstName} {admin.lastName}
                           </span>
                           <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${cfg.badge} w-fit`}>
                             {cfg.label}
                           </span>
                         </div>
-                        <p className="text-xs sm:text-sm text-gray-500 truncate">{admin.email}</p>
+                        <p className="text-xs sm:text-sm text-content-secondary truncate">{admin.email}</p>
                         <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-1">
                           <div className="flex items-center gap-1">
-                            <span className={`w-1.5 h-1.5 rounded-full ${admin.active ? 'bg-green-500' : 'bg-red-500'}`} />
-                            <span className="text-xs text-gray-500">{admin.active ? 'Activo' : 'Inactivo'}</span>
+                            <span className={`w-1.5 h-1.5 rounded-full ${admin.active ? 'bg-[var(--admin-metric-active-accent)]' : 'bg-[var(--admin-metric-danger-accent)]'}`} />
+                            <span className="text-xs text-content-secondary">{admin.active ? 'Activo' : 'Inactivo'}</span>
                           </div>
-                          <span className="text-xs text-gray-400">
+                          <span className="text-xs text-content-secondary">
                             Último acceso: {admin.lastLoginAt ? new Date(admin.lastLoginAt).toLocaleDateString() : 'Nunca'}
                           </span>
                         </div>
@@ -524,7 +520,7 @@ export default function AdminUsersPage() {
                         {admin.departments && admin.departments.length > 0 && (
                           <div className="flex flex-wrap gap-1 mt-2">
                             {admin.departments.map((dept: string) => (
-                              <span key={dept} className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-md">
+                              <span key={dept} className="px-2 py-0.5 bg-surface-tertiary text-content-secondary text-xs rounded-md">
                                 {dept.replace('_', ' ')}
                               </span>
                             ))}
@@ -535,7 +531,7 @@ export default function AdminUsersPage() {
                       <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0 w-full sm:w-auto justify-end sm:justify-start">
                         <button
                           onClick={() => handleEdit(admin)}
-                          className="px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm text-blue-600 hover:bg-blue-50 rounded-lg transition-colors font-medium"
+                          className="px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm text-[color:var(--admin-metric-total-text)] hover:bg-[var(--admin-metric-total-soft)] dark:text-content dark:hover:text-[color:var(--admin-metric-total-text)] rounded-lg transition-colors font-medium"
                         >
                           Editar
                         </button>
@@ -543,7 +539,7 @@ export default function AdminUsersPage() {
                           <>
                             <button
                               onClick={() => handleDelete(admin.id)}
-                              className="px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors font-medium"
+                              className="px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm text-[color:var(--admin-metric-danger-text)] hover:bg-[var(--admin-metric-danger-soft)] dark:text-content dark:hover:text-[color:var(--admin-metric-danger-text)] rounded-lg transition-colors font-medium"
                             >
                               Eliminar
                             </button>
@@ -551,8 +547,8 @@ export default function AdminUsersPage() {
                               onClick={() => handleToggleStatus(admin.id, !admin.active)}
                               className={`px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm rounded-lg transition-colors font-medium ${
                                 admin.active
-                                  ? 'text-orange-600 hover:bg-orange-50'
-                                  : 'text-green-600 hover:bg-green-50'
+                                  ? 'text-[color:var(--admin-metric-pending-text)] hover:bg-[var(--admin-metric-pending-soft)] dark:text-content dark:hover:text-[color:var(--admin-metric-pending-text)]'
+                                  : 'text-[color:var(--admin-metric-active-text)] hover:bg-[var(--admin-metric-active-soft)] dark:text-content dark:hover:text-[color:var(--admin-metric-active-text)]'
                               }`}
                             >
                               {admin.active ? 'Pausar' : 'Reanudar'}
@@ -569,19 +565,19 @@ export default function AdminUsersPage() {
 
           {/* Bloque: Soporte */}
           <div>
-            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">
+            <h3 className="text-sm font-semibold text-content-secondary uppercase tracking-wider mb-3">
               Soporte
             </h3>
             <div className="space-y-3">
               {supportUsers.length === 0 && (
-                <Card className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
-                  <p className="text-sm text-gray-500">No hay usuarios de soporte</p>
+                <Card padding="none" className="rounded-2xl border !border-border !bg-surface-card p-8 text-center">
+                  <p className="text-sm text-content-secondary">No hay usuarios de soporte</p>
                 </Card>
               )}
               {supportUsers.map((admin) => {
                 const cfg = ROLE_CONFIG.SUPPORT;
                 return (
-                  <Card key={admin.id} className="rounded-2xl shadow-sm border border-slate-200 bg-white p-5 hover:shadow-md transition-shadow">
+                  <Card key={admin.id} padding="none" className="rounded-2xl shadow-sm border !border-border !bg-surface-card p-5 hover:shadow-md transition-shadow">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
                       <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full ${cfg.iconBg} flex items-center justify-center flex-shrink-0`}>
                         <span className={`text-xs sm:text-sm font-bold ${cfg.iconColor}`}>
@@ -590,20 +586,20 @@ export default function AdminUsersPage() {
                       </div>
                       <div className="flex-1 min-w-0 w-full sm:w-auto">
                         <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
-                          <span className="font-semibold text-gray-900 truncate text-sm sm:text-base">
+                          <span className="font-semibold text-content truncate text-sm sm:text-base">
                             {admin.firstName} {admin.lastName}
                           </span>
                           <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${cfg.badge} w-fit`}>
                             {cfg.label}
                           </span>
                         </div>
-                        <p className="text-xs sm:text-sm text-gray-500 truncate">{admin.email}</p>
+                        <p className="text-xs sm:text-sm text-content-secondary truncate">{admin.email}</p>
                         <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-1">
                           <div className="flex items-center gap-1">
-                            <span className={`w-1.5 h-1.5 rounded-full ${admin.active ? 'bg-green-500' : 'bg-red-500'}`} />
-                            <span className="text-xs text-gray-500">{admin.active ? 'Activo' : 'Inactivo'}</span>
+                            <span className={`w-1.5 h-1.5 rounded-full ${admin.active ? 'bg-[var(--admin-metric-active-accent)]' : 'bg-[var(--admin-metric-danger-accent)]'}`} />
+                            <span className="text-xs text-content-secondary">{admin.active ? 'Activo' : 'Inactivo'}</span>
                           </div>
-                          <span className="text-xs text-gray-400">
+                          <span className="text-xs text-content-secondary">
                             Último acceso: {admin.lastLoginAt ? new Date(admin.lastLoginAt).toLocaleDateString() : 'Nunca'}
                           </span>
                         </div>
@@ -611,7 +607,7 @@ export default function AdminUsersPage() {
                       <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0 w-full sm:w-auto justify-end sm:justify-start">
                         <button
                           onClick={() => handleEdit(admin)}
-                          className="px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm text-blue-600 hover:bg-blue-50 rounded-lg transition-colors font-medium"
+                          className="px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm text-[color:var(--admin-metric-total-text)] hover:bg-[var(--admin-metric-total-soft)] dark:text-content dark:hover:text-[color:var(--admin-metric-total-text)] rounded-lg transition-colors font-medium"
                         >
                           Editar
                         </button>
@@ -619,7 +615,7 @@ export default function AdminUsersPage() {
                           <>
                             <button
                               onClick={() => handleDelete(admin.id)}
-                              className="px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors font-medium"
+                              className="px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm text-[color:var(--admin-metric-danger-text)] hover:bg-[var(--admin-metric-danger-soft)] dark:text-content dark:hover:text-[color:var(--admin-metric-danger-text)] rounded-lg transition-colors font-medium"
                             >
                               Eliminar
                             </button>
@@ -627,8 +623,8 @@ export default function AdminUsersPage() {
                               onClick={() => handleToggleStatus(admin.id, !admin.active)}
                               className={`px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm rounded-lg transition-colors font-medium ${
                                 admin.active
-                                  ? 'text-orange-600 hover:bg-orange-50'
-                                  : 'text-green-600 hover:bg-green-50'
+                                  ? 'text-[color:var(--admin-metric-pending-text)] hover:bg-[var(--admin-metric-pending-soft)] dark:text-content dark:hover:text-[color:var(--admin-metric-pending-text)]'
+                                  : 'text-[color:var(--admin-metric-active-text)] hover:bg-[var(--admin-metric-active-soft)] dark:text-content dark:hover:text-[color:var(--admin-metric-active-text)]'
                               }`}
                             >
                               {admin.active ? 'Pausar' : 'Reanudar'}
@@ -647,33 +643,33 @@ export default function AdminUsersPage() {
         {/* Right: Sidebar */}
         <div className="space-y-4">
           {/* Card: Permisos y Roles */}
-          <Card className="rounded-2xl shadow-sm border border-slate-200 bg-white p-6">
+          <Card padding="none" className="rounded-2xl shadow-sm border !border-border !bg-surface-card p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center">
-                <svg className="w-5 h-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <div className="w-10 h-10 rounded-full bg-[var(--bg-admin-sidebar)] flex items-center justify-center">
+                <svg className="w-5 h-5 text-[color:var(--text-admin-sidebar)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                 </svg>
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900">Permisos y Roles</h3>
-                <p className="text-xs text-gray-500">Gestión de accesos</p>
+                <h3 className="font-semibold text-content">Permisos y Roles</h3>
+                <p className="text-xs text-content-secondary">Gestión de accesos</p>
               </div>
             </div>
-            <div className="space-y-3 text-sm text-gray-600">
+            <div className="space-y-3 text-sm text-content-secondary">
               <div className="flex items-start gap-2">
-                <svg className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="w-4 h-4 text-content-secondary mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span><strong>Super Admin</strong> — Acceso total al sistema</span>
               </div>
               <div className="flex items-start gap-2">
-                <svg className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="w-4 h-4 text-[color:var(--admin-metric-total-text)] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span><strong>Admin</strong> — Acceso por departamentos asignados</span>
               </div>
               <div className="flex items-start gap-2">
-                <svg className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="w-4 h-4 text-[color:var(--admin-metric-pending-text)] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span><strong>Support</strong> — Acceso limitado a soporte</span>
@@ -682,23 +678,23 @@ export default function AdminUsersPage() {
           </Card>
 
           {/* Card: Departamentos */}
-          <Card className="rounded-2xl shadow-sm border border-slate-200 bg-white p-6">
+          <Card padding="none" className="rounded-2xl shadow-sm border !border-border !bg-surface-card p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center">
-                <svg className="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <div className="w-10 h-10 rounded-full bg-[var(--admin-metric-active-soft)] flex items-center justify-center">
+                <svg className="w-5 h-5 text-[color:var(--admin-metric-active-text)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008z" />
                 </svg>
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900">Departamentos</h3>
-                <p className="text-xs text-gray-500">Áreas del sistema</p>
+                <h3 className="font-semibold text-content">Departamentos</h3>
+                <p className="text-xs text-content-secondary">Áreas del sistema</p>
               </div>
             </div>
             <div className="space-y-2">
               {DEPARTMENT_OPTIONS.map((dept) => (
-                <div key={dept} className="flex items-center gap-3 px-3 py-2 bg-gray-50 rounded-xl">
-                  <div className="w-2 h-2 rounded-full bg-blue-500" />
-                  <span className="text-sm text-gray-700 font-medium">
+                <div key={dept} className="flex items-center gap-3 px-3 py-2 bg-surface-secondary rounded-xl">
+                  <div className="w-2 h-2 rounded-full bg-[var(--admin-metric-total-accent)]" />
+                  <span className="text-sm text-content font-medium">
                     {dept.replace('_', ' ')}
                   </span>
                 </div>
@@ -720,26 +716,26 @@ export default function AdminUsersPage() {
       >
         {/* Role info card */}
         {currentStep === 'account' && (
-          <div className={`mb-6 p-4 rounded-2xl border ${
+          <div className={`mb-6 p-4 rounded-2xl border bg-surface-secondary ${
             accountForm.role === 'SUPPORT' 
-              ? 'bg-amber-50 border-amber-200' 
-              : 'bg-blue-50 border-blue-200'
+              ? 'border-[color:var(--admin-metric-pending-accent)]'
+              : 'border-[color:var(--admin-metric-total-accent)]'
           }`}>
             <div className="flex items-center gap-3">
               <div className={`w-12 h-12 rounded-full ${
-                accountForm.role === 'SUPPORT' ? 'bg-amber-100' : 'bg-blue-100'
+                accountForm.role === 'SUPPORT' ? 'bg-[var(--admin-metric-pending-soft)]' : 'bg-[var(--admin-metric-total-soft)]'
               } flex items-center justify-center`}>
                 <svg className={`w-6 h-6 ${
-                  accountForm.role === 'SUPPORT' ? 'text-amber-600' : 'text-blue-600'
+                  accountForm.role === 'SUPPORT' ? 'text-[color:var(--admin-metric-pending-text)]' : 'text-[color:var(--admin-metric-total-text)]'
                 }`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                 </svg>
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900">
+                <h3 className="font-semibold text-content">
                   {accountForm.role === 'SUPPORT' ? 'Soporte' : 'Administrador'}
                 </h3>
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-content-secondary">
                   {accountForm.role === 'SUPPORT'
                     ? 'Gestiona incidencias y soporte operativo.'
                     : 'Gestiona operaciones internas, usuarios, propiedades y reportes.'}
@@ -751,18 +747,18 @@ export default function AdminUsersPage() {
 
         {/* Step Indicator */}
         <div className="flex items-center gap-2 mb-6">
-          <div className={`flex items-center gap-2 ${currentStep === 'account' ? 'text-blue-600' : 'text-green-600'}`}>
+          <div className={`flex items-center gap-2 ${currentStep === 'account' ? 'text-[color:var(--admin-metric-total-text)]' : 'text-[color:var(--admin-metric-active-text)]'}`}>
             <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
-              currentStep === 'account' ? 'bg-blue-100 text-blue-600' : 'bg-green-100 text-green-600'
+              currentStep === 'account' ? 'bg-[var(--admin-metric-total-soft)] text-[color:var(--admin-metric-total-text)]' : 'bg-[var(--admin-metric-active-soft)] text-[color:var(--admin-metric-active-text)]'
             }`}>
               {currentStep === 'permissions' ? '✓' : '1'}
             </div>
             <span className="text-sm font-medium">Crear Cuenta</span>
           </div>
-          <div className="flex-1 h-px bg-gray-300 mx-2" />
-          <div className={`flex items-center gap-2 ${currentStep === 'permissions' ? 'text-blue-600' : 'text-gray-400'}`}>
+          <div className="flex-1 h-px bg-surface-tertiary mx-2" />
+          <div className={`flex items-center gap-2 ${currentStep === 'permissions' ? 'text-[color:var(--admin-metric-total-text)]' : 'text-content-secondary'}`}>
             <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
-              currentStep === 'permissions' ? 'bg-blue-100 text-blue-600' : 'bg-gray-100 text-gray-400'
+              currentStep === 'permissions' ? 'bg-[var(--admin-metric-total-soft)] text-[color:var(--admin-metric-total-text)]' : 'bg-surface-tertiary text-content-secondary'
             }`}>
               2
             </div>
@@ -771,8 +767,8 @@ export default function AdminUsersPage() {
         </div>
 
         {errors.submit && (
-          <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
-            <p className="text-sm text-red-600">{errors.submit}</p>
+          <div className="mb-4 p-3 bg-[var(--admin-metric-danger-soft)] border border-[color:var(--admin-metric-danger-accent)] rounded-lg">
+            <p className="text-sm text-[color:var(--admin-metric-danger-text)]">{errors.submit}</p>
           </div>
         )}
 
@@ -781,41 +777,41 @@ export default function AdminUsersPage() {
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+                <label className="block text-sm font-medium text-content mb-1">Nombre</label>
                 <input
                   type="text"
                   value={accountForm.firstName}
                   onChange={(e) => setAccountForm(prev => ({ ...prev, firstName: e.target.value }))}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                  className="w-full px-3 py-2 rounded-xl border border-border bg-surface-card text-sm text-content focus:ring-2 focus:ring-[color:var(--admin-metric-total-accent)] focus:border-[color:var(--admin-metric-total-accent)] outline-none"
                   placeholder="Nombre"
                 />
-                {errors.firstName && <p className="text-xs text-red-500 mt-1">{errors.firstName}</p>}
+                {errors.firstName && <p className="text-xs text-[color:var(--admin-metric-danger-text)] mt-1">{errors.firstName}</p>}
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Apellido</label>
+                <label className="block text-sm font-medium text-content mb-1">Apellido</label>
                 <input
                   type="text"
                   value={accountForm.lastName}
                   onChange={(e) => setAccountForm(prev => ({ ...prev, lastName: e.target.value }))}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                  className="w-full px-3 py-2 rounded-xl border border-border bg-surface-card text-sm text-content focus:ring-2 focus:ring-[color:var(--admin-metric-total-accent)] focus:border-[color:var(--admin-metric-total-accent)] outline-none"
                   placeholder="Apellido"
                 />
-                {errors.lastName && <p className="text-xs text-red-500 mt-1">{errors.lastName}</p>}
+                {errors.lastName && <p className="text-xs text-[color:var(--admin-metric-danger-text)] mt-1">{errors.lastName}</p>}
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <label className="block text-sm font-medium text-content mb-1">Email</label>
               <input
                 type="email"
                 value={accountForm.email}
                 onChange={(e) => setAccountForm(prev => ({ ...prev, email: e.target.value }))}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                className="w-full px-3 py-2 rounded-xl border border-border bg-surface-card text-sm text-content focus:ring-2 focus:ring-[color:var(--admin-metric-total-accent)] focus:border-[color:var(--admin-metric-total-accent)] outline-none"
                 placeholder="correo@ejemplo.com"
               />
-              {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email}</p>}
+              {errors.email && <p className="text-xs text-[color:var(--admin-metric-danger-text)] mt-1">{errors.email}</p>}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Teléfono</label>
+              <label className="block text-sm font-medium text-content mb-1">Teléfono</label>
               <input
                 type="text"
                 value={accountForm.phone}
@@ -824,21 +820,21 @@ export default function AdminUsersPage() {
                   setAccountForm(prev => ({ ...prev, phone: value }));
                 }}
                 maxLength={9}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                className="w-full px-3 py-2 rounded-xl border border-border bg-surface-card text-sm text-content focus:ring-2 focus:ring-[color:var(--admin-metric-total-accent)] focus:border-[color:var(--admin-metric-total-accent)] outline-none"
                 placeholder="999 999 999"
               />
-              {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone}</p>}
+              {errors.phone && <p className="text-xs text-[color:var(--admin-metric-danger-text)] mt-1">{errors.phone}</p>}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Contraseña</label>
+              <label className="block text-sm font-medium text-content mb-1">Contraseña</label>
               <input
                 type="password"
                 value={accountForm.password}
                 onChange={(e) => setAccountForm(prev => ({ ...prev, password: e.target.value }))}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                className="w-full px-3 py-2 rounded-xl border border-border bg-surface-card text-sm text-content focus:ring-2 focus:ring-[color:var(--admin-metric-total-accent)] focus:border-[color:var(--admin-metric-total-accent)] outline-none"
                 placeholder="Mínimo 8 caracteres"
               />
-              {errors.password && <p className="text-xs text-red-500 mt-1">{errors.password}</p>}
+              {errors.password && <p className="text-xs text-[color:var(--admin-metric-danger-text)] mt-1">{errors.password}</p>}
             </div>
             <div className="flex justify-end gap-3 pt-4 border-t">
               <Button
@@ -862,8 +858,8 @@ export default function AdminUsersPage() {
         ) : (
           /* ── Step 2: Permissions Form ── */
           <div className="space-y-4">
-            <div className="p-3 bg-green-50 border border-green-200 rounded-xl">
-              <p className="text-sm text-green-700">
+            <div className="p-3 bg-[var(--admin-metric-active-soft)] border border-[color:var(--admin-metric-active-accent)] rounded-xl">
+              <p className="text-sm text-[color:var(--admin-metric-active-text)]">
                 Cuenta creada exitosamente para <strong>{createdUserEmail}</strong>. 
                 Ahora asigna los permisos y departamentos.
               </p>
@@ -871,30 +867,30 @@ export default function AdminUsersPage() {
 
             {/* Departments */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Departamentos</label>
+              <label className="block text-sm font-medium text-content mb-2">Departamentos</label>
               <div className="grid grid-cols-2 gap-2">
                 {DEPARTMENT_OPTIONS.map((dept) => (
-                  <label key={dept} className="flex items-center gap-2 p-2 border rounded-lg cursor-pointer hover:bg-gray-50">
+                  <label key={dept} className="flex items-center gap-2 p-2 border rounded-lg cursor-pointer hover:bg-surface-secondary">
                     <input
                       type="checkbox"
                       checked={permForm.departments.includes(dept)}
                       onChange={() => toggleDepartment(dept)}
-                      className="w-4 h-4 text-blue-600 rounded"
+                      className="w-4 h-4 text-[color:var(--admin-metric-total-text)] rounded"
                     />
                     <span className="text-sm">{dept.replace('_', ' ')}</span>
                   </label>
                 ))}
               </div>
-              {errors.departments && <p className="text-xs text-red-500 mt-1">{errors.departments}</p>}
+              {errors.departments && <p className="text-xs text-[color:var(--admin-metric-danger-text)] mt-1">{errors.departments}</p>}
             </div>
 
             {/* Permissions */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Permisos Adicionales</label>
+              <label className="block text-sm font-medium text-content mb-2">Permisos Adicionales</label>
               <div className="space-y-3 max-h-48 overflow-y-auto border rounded-lg p-3">
                 {Object.entries(PERMISSIONS_BY_DEPT).map(([deptName, permissions]) => (
                   <div key={deptName}>
-                    <h4 className="text-xs font-semibold text-gray-500 uppercase mb-2">{deptName}</h4>
+                    <h4 className="text-xs font-semibold text-content-secondary uppercase mb-2">{deptName}</h4>
                     <div className="grid grid-cols-2 gap-2">
                       {permissions.map((perm) => (
                         <label key={perm} className="flex items-center gap-2">
@@ -902,9 +898,9 @@ export default function AdminUsersPage() {
                             type="checkbox"
                             checked={permForm.permissions.includes(perm)}
                             onChange={() => togglePermission(perm)}
-                            className="w-4 h-4 text-blue-600 rounded"
+                            className="w-4 h-4 text-[color:var(--admin-metric-total-text)] rounded"
                           />
-                          <span className="text-xs text-gray-600">{perm.replace(/_/g, ' ')}</span>
+                          <span className="text-xs text-content-secondary">{perm.replace(/_/g, ' ')}</span>
                         </label>
                       ))}
                     </div>
@@ -947,20 +943,20 @@ export default function AdminUsersPage() {
         size="lg"
       >
         {errors.submit && (
-          <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
-            <p className="text-sm text-red-600">{errors.submit}</p>
+          <div className="mb-4 p-3 bg-[var(--admin-metric-danger-soft)] border border-[color:var(--admin-metric-danger-accent)] rounded-lg">
+            <p className="text-sm text-[color:var(--admin-metric-danger-text)]">{errors.submit}</p>
           </div>
         )}
 
         <div className="space-y-4">
           {/* Departments */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-content mb-2">
               Departamentos
             </label>
             <div className="grid grid-cols-2 gap-2">
               {DEPARTMENT_OPTIONS.map((dept) => (
-                <label key={dept} className="flex items-center gap-2 p-2 border rounded-lg cursor-pointer hover:bg-gray-50">
+                <label key={dept} className="flex items-center gap-2 p-2 border rounded-lg cursor-pointer hover:bg-surface-secondary">
                   <input
                     type="checkbox"
                     checked={editForm.departments.includes(dept)}
@@ -972,7 +968,7 @@ export default function AdminUsersPage() {
                           : [...prev.departments, dept]
                       }));
                     }}
-                    className="w-4 h-4 text-blue-600 rounded"
+                    className="w-4 h-4 text-[color:var(--admin-metric-total-text)] rounded"
                   />
                   <span className="text-sm">{dept.replace('_', ' ')}</span>
                 </label>
@@ -982,13 +978,13 @@ export default function AdminUsersPage() {
 
           {/* Permissions */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-content mb-2">
               Permisos Adicionales
             </label>
             <div className="space-y-3 max-h-48 overflow-y-auto border rounded-lg p-3">
               {Object.entries(PERMISSIONS_BY_DEPT).map(([deptName, permissions]) => (
                 <div key={deptName}>
-                  <h4 className="text-xs font-semibold text-gray-500 uppercase mb-2">{deptName}</h4>
+                  <h4 className="text-xs font-semibold text-content-secondary uppercase mb-2">{deptName}</h4>
                   <div className="grid grid-cols-2 gap-2">
                     {permissions.map((perm) => (
                       <label key={perm} className="flex items-center gap-2">
@@ -1003,9 +999,9 @@ export default function AdminUsersPage() {
                                 : [...prev.permissions, perm]
                             }));
                           }}
-                          className="w-4 h-4 text-blue-600 rounded"
+                          className="w-4 h-4 text-[color:var(--admin-metric-total-text)] rounded"
                         />
-                        <span className="text-xs text-gray-600">{perm.replace(/_/g, ' ')}</span>
+                        <span className="text-xs text-content-secondary">{perm.replace(/_/g, ' ')}</span>
                       </label>
                     ))}
                   </div>

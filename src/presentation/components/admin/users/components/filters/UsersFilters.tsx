@@ -41,7 +41,7 @@ export function UsersFilters({
           <SearchField value={draftSearch} onChange={setDraftSearch} />
           <button
             type="submit"
-            className="inline-flex h-[2.625rem] min-w-24 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#164e63] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#0f3d50]"
+            className="inline-flex h-[2.625rem] min-w-24 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[var(--admin-metric-total-text)] px-4 text-xs font-semibold text-[color:var(--text-on-brand)] transition-colors hover:bg-[var(--bg-admin-sidebar-hover)]"
           >
             Buscar
           </button>

@@ -3,7 +3,6 @@
 import { AlertTriangle, Check, Loader } from 'lucide-react';
 import { formatDateTime, formatRelative } from '../../../utils/users.utils';
 import {
-  EmptyNote,
   IDENTITY_META,
   Panel,
   Row,
@@ -28,10 +27,10 @@ function ToggleRow({
 }) {
   return (
     <li className="flex items-center justify-between gap-4 py-3">
-      <div className="flex items-center gap-2 text-sm text-[#0f2e3a]">
+      <div className="flex items-center gap-2 text-sm text-content">
         <span
           className={`flex h-5 w-5 items-center justify-center rounded-full ${
-            done ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'
+            done ? 'bg-[var(--admin-metric-active-soft)] text-[color:var(--admin-metric-active-text)]' : 'bg-surface-tertiary text-content-secondary'
           }`}
         >
           {done ? (
@@ -75,12 +74,12 @@ export function SecurityTab({
       {hasConflict ? (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-2xl border border-amber-200/80 bg-amber-50 p-4 text-sm text-amber-900"
+          className="flex items-start gap-3 rounded-2xl border border-[color:color-mix(in_srgb,var(--admin-metric-pending-accent)_80%,transparent)] bg-[var(--admin-metric-pending-soft)] p-4 text-sm text-[color:var(--admin-metric-pending-text)]"
         >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <div>
             <p className="font-medium">Contacto no verificado con avisos publicados</p>
-            <p className="mt-0.5 text-amber-800/90">
+            <p className="mt-0.5 text-[color:var(--admin-metric-pending-text)]">
               Conviene confirmar correo o teléfono antes de que reciba consultas de esos avisos.
             </p>
           </div>
@@ -88,7 +87,7 @@ export function SecurityTab({
       ) : null}
 
       <Panel title="Verificacion y acceso">
-        <ul className="divide-y divide-slate-100 -my-2.5">
+        <ul className="divide-y divide-[color:var(--border-color)] -my-2.5">
           <ToggleRow
             label="Correo electronico"
             done={user.emailVerified}
@@ -104,7 +103,7 @@ export function SecurityTab({
             loading={isPhoneVerifying}
           />
           <li className="flex items-center justify-between gap-4 py-3">
-            <span className="text-sm text-[#0f2e3a]">Identidad (DNI / CE / RUC)</span>
+            <span className="text-sm text-content">Identidad (DNI / CE / RUC)</span>
             {extras?.identityStatus ? (
               <StatusChip tone={IDENTITY_META[extras.identityStatus].tone}>
                 {IDENTITY_META[extras.identityStatus].label}
@@ -155,7 +154,7 @@ export function SecurityTab({
             label="Alertas abiertas"
             value={
               extras?.openAlerts?.length ? (
-                <span className="font-medium text-rose-700">{extras.openAlerts.length}</span>
+                <span className="rounded bg-[var(--admin-metric-danger-soft)] px-1.5 font-medium text-[color:var(--admin-metric-danger-text)]">{extras.openAlerts.length}</span>
               ) : hasExtras ? (
                 'Ninguna'
               ) : (

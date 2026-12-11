@@ -1,6 +1,6 @@
 'use client';
 
-import { Users } from 'lucide-react';
+import './UsersStats.css';
 
 import type { KPIsProps } from '../kpis/Config';
 import { KpiGrid } from '../kpis';
@@ -22,7 +22,7 @@ export function UsersStats({
   );
 
   return (
-    <section className="users-overview" aria-label="Resumen de usuarios">
+    <section className="users-overview admin-users-overview" aria-label="Resumen de usuarios">
       <div className="users-overview__card">
         <header className="users-overview__header">
           <div>

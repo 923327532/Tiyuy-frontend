@@ -8,7 +8,6 @@ import { formatRegistered } from '@/presentation/components/admin/users/utils/us
 import { UserIdentityCell } from './components/UserIdentityCell';
 import { RoleBadge, StatusBadge, VerificationBadges } from './components/UserBadges';
 import { RowActions } from './components/RowActions';
-import './styles/UsersTable.css';
 
 export function UsersTable({
   users,
@@ -105,7 +104,7 @@ export function UsersTable({
       striped
       hoverable
       emptyMessage="No se encontraron usuarios"
-      className="users-table__container w-full min-w-0 overflow-x-auto rounded-xl border border-slate-100 bg-white shadow-lg"
+      className="users-table__container w-full min-w-0 bg-surface-card"
       tableClassName="min-w-[960px]"
     />
   );

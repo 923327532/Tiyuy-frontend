@@ -44,14 +44,14 @@ export function OverviewTab({ user, extras, goToTab, onViewProperties, onViewPro
       <Panel title="Lectura rapida">
         <ul className="space-y-2">
           {insights.map((insight) => (
-            <li key={insight.id} className="flex items-start gap-2 text-sm text-slate-700">
+            <li key={insight.id} className="flex items-start gap-2 text-sm text-content">
               <span
                 className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
                   insight.tone === 'danger'
-                    ? 'bg-rose-500'
+                    ? 'bg-[var(--admin-metric-danger-accent)]'
                     : insight.tone === 'warning'
-                      ? 'bg-amber-500'
-                      : 'bg-[#0f2e3a]'
+                      ? 'bg-[var(--admin-metric-pending-accent)]'
+                      : 'bg-[var(--admin-metric-total-text)]'
                 }`}
                 aria-hidden="true"
               />
@@ -64,10 +64,10 @@ export function OverviewTab({ user, extras, goToTab, onViewProperties, onViewPro
       <Panel title="Actividad en la plataforma">
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
-              <dt className="text-xs text-slate-500">{stat.label}</dt>
+            <div key={stat.label} className="rounded-xl border border-border bg-surface-secondary p-3">
+              <dt className="text-xs text-content-secondary">{stat.label}</dt>
               <dd className="mt-1 flex items-baseline justify-between gap-2">
-                <span className="text-lg font-semibold tabular-nums text-[#0f2e3a]">
+                <span className="text-lg font-semibold tabular-nums text-content">
                   {stat.value}
                 </span>
                 {stat.action ? (
@@ -102,7 +102,7 @@ export function OverviewTab({ user, extras, goToTab, onViewProperties, onViewPro
                 meta={`${formatDate(payment.date)} · ${METHOD_LABEL[payment.method]}`}
                 right={
                   <>
-                    <p className="text-sm font-medium tabular-nums text-[#0f2e3a]">
+                    <p className="text-sm font-medium tabular-nums text-content">
                       {formatMoney(payment.amount, payment.currency)}
                     </p>
                     <StatusChip tone={PAYMENT_META[payment.status].tone}>
