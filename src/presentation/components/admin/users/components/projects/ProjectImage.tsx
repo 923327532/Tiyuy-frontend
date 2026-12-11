@@ -10,9 +10,9 @@ interface ProjectImageProps {
 export function ProjectImage({ src, name }: ProjectImageProps) {
   if (!src) {
     return (
-      <div className="flex h-14 w-16 shrink-0 items-center justify-center rounded-xl bg-[#E8F0F3]">
+      <div className="flex h-14 w-16 shrink-0 items-center justify-center rounded-xl bg-[var(--admin-metric-total-soft)]">
         <ImageOff
-          className="h-5 w-5 text-slate-400"
+          className="h-5 w-5 text-content-secondary"
           aria-hidden="true"
         />
       </div>
@@ -25,7 +25,7 @@ export function ProjectImage({ src, name }: ProjectImageProps) {
       alt={`Imagen del proyecto ${name}`}
       loading="lazy"
       decoding="async"
-      className="h-14 w-16 shrink-0 rounded-xl bg-slate-100 object-cover"
+      className="h-14 w-16 shrink-0 rounded-xl bg-surface-tertiary object-cover"
       onError={(event) => {
         event.currentTarget.style.display = 'none';
       }}

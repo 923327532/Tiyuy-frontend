@@ -10,7 +10,6 @@ import { useState } from 'react';
 import { usePermissions } from '@/presentation/hooks/usePermissions';
 import { Button } from '@/presentation/components/ui/Button';
 import { Modal } from '@/presentation/components/ui/Modal';
-import { Input } from '@/presentation/components/ui/Input';
 import { UserListItem } from '@/core/domain/entities/Admin';
 
 interface AdminBulkOperationsProps {
@@ -62,10 +61,6 @@ export function AdminBulkOperations({
 
   const executeBulkOperation = async () => {
     // TODO: Implement actual bulk operation calls to backend
-    console.log(`Executing bulk ${operationType} on ${itemType}:`, {
-      items: selectedItems.map(item => item.id),
-      data: operationData
-    });
 
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
@@ -105,16 +100,16 @@ export function AdminBulkOperations({
   return (
     <>
       {/* Bulk Actions Bar */}
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+      <div className="bg-[var(--admin-metric-total-soft)] border border-[color:var(--admin-metric-total-accent)] rounded-lg p-4 mb-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-sm font-medium text-blue-900">
+            <span className="text-sm font-medium text-[color:var(--admin-metric-total-text)]">
               {selectedItems.length} {getItemTypeLabel()} selected
             </span>
             <Button
               variant="outline"
               onClick={onClearSelection}
-              className="text-blue-600 border-blue-200 hover:bg-blue-100"
+              className="text-[color:var(--admin-metric-total-text)] border-[color:var(--admin-metric-total-accent)] hover:bg-[var(--admin-metric-total-soft)]"
             >
               Clear Selection
             </Button>
@@ -129,7 +124,7 @@ export function AdminBulkOperations({
                     setOperationData({ ...operationData, enabled: true });
                     handleBulkOperation('status');
                   }}
-                  className="bg-green-600 hover:bg-green-700 text-white"
+                  className="bg-[var(--admin-metric-active-text)] hover:bg-[var(--color-success-on-light)] text-[color:var(--text-on-brand)]"
                 >
                   Activate
                 </Button>
@@ -139,7 +134,7 @@ export function AdminBulkOperations({
                     setOperationData({ ...operationData, enabled: false });
                     handleBulkOperation('status');
                   }}
-                  className="bg-red-600 hover:bg-red-700 text-white"
+                  className="bg-[var(--admin-metric-danger-text)] hover:bg-[var(--color-danger-on-light)] text-[color:var(--text-on-brand)]"
                 >
                   Deactivate
                 </Button>
@@ -150,7 +145,7 @@ export function AdminBulkOperations({
               <Button
                 size="sm"
                 onClick={() => handleBulkOperation('role')}
-                className="bg-purple-600 hover:bg-purple-700 text-white"
+                className="bg-[var(--bg-admin-sidebar)] hover:bg-[var(--bg-admin-sidebar-hover)] text-[color:var(--text-on-brand)]"
               >
                 Change Role
               </Button>
@@ -160,7 +155,7 @@ export function AdminBulkOperations({
               <Button
                 size="sm"
                 onClick={() => handleBulkOperation('delete')}
-                className="bg-red-600 hover:bg-red-700 text-white"
+                className="bg-[var(--admin-metric-danger-text)] hover:bg-[var(--color-danger-on-light)] text-[color:var(--text-on-brand)]"
               >
                 Delete
               </Button>
@@ -171,26 +166,26 @@ export function AdminBulkOperations({
 
       {/* Bulk Operation Modal */}
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-        <div className="bg-white rounded-lg p-6 max-w-md w-full">
+        <div className="bg-surface-card rounded-lg p-6 max-w-md w-full">
           <h3 className="text-lg font-semibold mb-4">
             {getOperationLabel()} {selectedItems.length} {getItemTypeLabel()}
           </h3>
 
           {operationType === 'status' && (
             <div className="space-y-4">
-              <div className="text-sm text-gray-600">
+              <div className="text-sm text-content-secondary">
                 You are about to {operationData.enabled ? 'activate' : 'deactivate'} {selectedItems.length} {getItemTypeLabel()}.
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-content mb-2">
                   Reason (optional)
                 </label>
                 <textarea
                   value={operationData.reason}
                   onChange={(e) => setOperationData({ ...operationData, reason: e.target.value })}
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-border-input rounded-md bg-surface-card text-content focus:ring-2 focus:ring-[color:var(--admin-metric-total-accent)]"
                   placeholder="Enter reason for this action..."
                 />
               </div>
@@ -199,18 +194,18 @@ export function AdminBulkOperations({
 
           {operationType === 'role' && (
             <div className="space-y-4">
-              <div className="text-sm text-gray-600">
+              <div className="text-sm text-content-secondary">
                 You are about to change the role of {selectedItems.length} {getItemTypeLabel()}.
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-content mb-2">
                   New Role
                 </label>
                 <select
                   value={operationData.newRole}
                   onChange={(e) => setOperationData({ ...operationData, newRole: e.target.value })}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-border-input rounded-md bg-surface-card text-content focus:ring-2 focus:ring-[color:var(--admin-metric-total-accent)]"
                 >
                   <option value="USER">User</option>
                   <option value="AGENT">Agent</option>
@@ -220,14 +215,14 @@ export function AdminBulkOperations({
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-content mb-2">
                   Reason
                 </label>
                 <textarea
                   value={operationData.reason}
                   onChange={(e) => setOperationData({ ...operationData, reason: e.target.value })}
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-border-input rounded-md bg-surface-card text-content focus:ring-2 focus:ring-[color:var(--admin-metric-total-accent)]"
                   placeholder="Enter reason for role change..."
                   required
                 />
@@ -237,20 +232,20 @@ export function AdminBulkOperations({
 
           {operationType === 'delete' && (
             <div className="space-y-4">
-              <div className="text-sm text-red-600">
+              <div className="rounded-lg bg-[var(--admin-metric-danger-soft)] p-3 text-sm text-[color:var(--admin-metric-danger-text)]">
                 <strong>Warning:</strong> You are about to delete {selectedItems.length} {getItemTypeLabel()}.
                 This action cannot be undone.
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-content mb-2">
                   Reason for deletion
                 </label>
                 <textarea
                   value={operationData.reason}
                   onChange={(e) => setOperationData({ ...operationData, reason: e.target.value })}
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500"
+                  className="w-full px-3 py-2 border border-border-input rounded-md bg-surface-card text-content focus:ring-2 focus:ring-[color:var(--admin-metric-danger-accent)]"
                   placeholder="Enter reason for deletion..."
                   required
                 />
@@ -269,10 +264,10 @@ export function AdminBulkOperations({
               onClick={() => executeBulkOperation()}
               className={
                 operationType === 'delete' 
-                  ? 'bg-red-600 hover:bg-red-700 text-white'
+                  ? 'bg-[var(--admin-metric-danger-text)] hover:bg-[var(--color-danger-on-light)] text-[color:var(--text-on-brand)]'
                   : operationType === 'status' && !operationData.enabled
-                  ? 'bg-red-600 hover:bg-red-700 text-white'
-                  : 'bg-blue-600 hover:bg-blue-700 text-white'
+                  ? 'bg-[var(--admin-metric-danger-text)] hover:bg-[var(--color-danger-on-light)] text-[color:var(--text-on-brand)]'
+                  : 'bg-[var(--admin-metric-total-text)] hover:bg-[var(--color-info-on-light)] text-[color:var(--text-on-brand)]'
               }
             >
               {getOperationLabel()} {selectedItems.length} {getItemTypeLabel()}

@@ -20,115 +20,24 @@ export function Banner({ className = '' }: BannerProps) {
 
   return (
     <header
-      className={`
-        users-header-banner
-        relative isolate w-full min-w-0 overflow-hidden
-        rounded-2xl border border-slate-200/80
-        bg-gradient-to-r from-[#F8FAFC] via-[#F0F7FA] to-[#EDF5F5]
-        px-5 py-4 sm:px-7 sm:py-5
-        ${className}
-      `}
+      className={`users-header-banner flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-surface-card px-5 py-4 shadow-card sm:px-7 sm:py-5 ${className}`}
     >
-      {/* Decoración ambiental */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute -right-12 -top-20
-          h-56 w-56 rounded-full
-          bg-cyan-200/30 blur-3xl
-        "
-      />
-
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute -bottom-24 right-1/3
-          h-40 w-40 rounded-full
-          bg-emerald-200/20 blur-3xl
-        "
-      />
-
-      <div className="
-        relative flex min-w-0 flex-col gap-4
-        lg:flex-row lg:items-center lg:justify-between
-      ">
+      <div className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[var(--admin-metric-total-soft)] text-[color:var(--admin-metric-total-text)]">
+          <ShieldCheck className="size-5" aria-hidden="true" />
+        </span>
         <div className="min-w-0">
-          <div className="
-            mb-2 inline-flex items-center gap-2
-            rounded-full border border-cyan-200/70
-            bg-white/70 px-3 py-1
-          ">
-            <span className="h-2 w-2 rounded-full bg-teal-600" />
-
-            <span className="
-              text-[10px] font-bold uppercase
-              tracking-[0.14em] text-teal-800
-            ">
-              Administración TIYUY
-            </span>
-
-            <span className="flex items-center gap-1 border-l border-slate-200 pl-2 text-[10px] font-medium text-slate-500">
-              <CalendarDays className="h-3 w-3 text-teal-700" aria-hidden="true" />
-              <time>{dateLabel}</time>
-            </span>
-          </div>
-
-          <h1 className="
-            text-xl font-bold tracking-tight
-            text-slate-800 sm:text-2xl
-          ">
+          <h1 className="text-xl font-bold tracking-tight text-content sm:text-2xl">
             Gestión de usuarios
-            <span className="text-teal-700">.</span>
           </h1>
-
-          <p className="
-            mt-1 max-w-xl text-xs
-            leading-relaxed text-slate-500
-          ">
-            Administra cuentas, asignación de roles y procesos
-            de verificación de propietarios, corredores e
-            inmobiliarias desde un solo lugar.
+          <p className="mt-1 text-sm text-content-secondary">
+            Administra cuentas, roles y verificaciones de usuarios.
           </p>
-
         </div>
-
-        {/* Estado del módulo */}
-        <div className="
-          relative flex shrink-0 flex-wrap
-          items-center gap-2
-        ">
-          <div className="
-            flex items-center gap-2
-            rounded-lg border border-slate-200/80
-            bg-white/80 px-3 py-2
-            shadow-sm shadow-slate-200/30
-          ">
-            <span className="
-              h-2 w-2 rounded-full
-              bg-emerald-500 ring-2 ring-emerald-100
-            " />
-
-            <div>
-              <p className="text-[11px] font-semibold text-slate-700">
-                Gestión de cuentas
-              </p>
-              <p className="text-[10px] text-slate-400">
-                Control de usuarios y permisos
-              </p>
-            </div>
-          </div>
-
-          <div className="
-            flex items-center gap-1.5 rounded-lg
-            border border-teal-100 bg-white/70
-            px-2.5 py-2
-          ">
-            <ShieldCheck className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
-            <span className="text-[11px] font-semibold text-teal-800">
-              Administración
-            </span>
-          </div>
-        </div>
+      </div>
+      <div className="flex min-h-8 items-center gap-2 rounded-lg border border-border bg-surface-secondary px-3 text-xs font-medium text-content-secondary">
+        <CalendarDays className="size-4" aria-hidden="true" />
+        <time>{dateLabel}</time>
       </div>
     </header>
   );

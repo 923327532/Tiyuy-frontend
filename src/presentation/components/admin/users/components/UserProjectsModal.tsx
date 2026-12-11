@@ -20,7 +20,7 @@ export function UserProjectsModal({
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="xl">
-      <div className="overflow-hidden">
+      <div className="overflow-hidden bg-surface-card">
 
         {/* HEADER + RESUMEN */}
         <ModalHeader totalProjects={totalProjects} />
@@ -38,11 +38,11 @@ export function UserProjectsModal({
               ) : (
                 <div>
                   <div className="mb-3 flex items-center justify-between">
-                    <h4 className="text-sm font-semibold text-slate-800">
+                    <h4 className="text-sm font-semibold text-content">
                       Listado de proyectos
                     </h4>
 
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-content-secondary">
                       {projects.length} registros
                     </span>
                   </div>

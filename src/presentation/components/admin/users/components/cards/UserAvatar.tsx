@@ -24,19 +24,19 @@ export function UserAvatar({ user }: UserAvatarProps) {
           alt={`Fotografía de ${fullName}`}
           loading="lazy"
           decoding="async"
-          className={`h-12 w-12 rounded-xl object-cover ring-1 ring-slate-200 ${!user.enabled ? 'grayscale opacity-60' : ''}`}
+          className={`h-12 w-12 rounded-xl object-cover ring-1 ring-[color:var(--border-color)] ${!user.enabled ? 'grayscale opacity-60' : ''}`}
         />
       ) : (
         <div
           aria-label={`Iniciales de ${fullName}`}
-          className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E8F0F3] text-sm font-bold text-[#164E63] ring-1 ring-slate-200"
+          className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--admin-metric-total-soft)] text-sm font-bold text-[color:var(--admin-metric-total-text)] ring-1 ring-[color:var(--border-color)]"
         >
           {getInitials(user)}
         </div>
       )}
 
       <span
-        className={`absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full border-2 border-white ${user.enabled ? 'bg-emerald-500' : 'bg-slate-400'}`}
+        className={`absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full border-2 border-[color:var(--bg-card)] ${user.enabled ? 'bg-[var(--admin-metric-active-accent)]' : 'bg-surface-tertiary'}`}
         aria-label={user.enabled ? 'Cuenta activa' : 'Cuenta suspendida'}
       />
     </div>

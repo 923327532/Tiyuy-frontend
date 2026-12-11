@@ -32,6 +32,7 @@ interface AdminDetailShellProps<T extends string = string> {
   footerLeft?: ReactNode;
   footerRight?: ReactNode;
   closeLabel?: string;
+  className?: string;
 }
 
 export function AdminDetailShell<T extends string = string>({
@@ -51,6 +52,7 @@ export function AdminDetailShell<T extends string = string>({
   footerLeft,
   footerRight,
   closeLabel = 'Cerrar',
+  className = '',
 }: AdminDetailShellProps<T>) {
   return (
     <Modal
@@ -59,7 +61,7 @@ export function AdminDetailShell<T extends string = string>({
       size={size}
       contentClassName="flex min-h-0 flex-1 flex-col overflow-hidden"
     >
-      <div className="flex h-full min-h-0 flex-col bg-slate-50/80">
+      <div className={`flex h-full min-h-0 flex-col bg-slate-50/80 ${className}`}>
         {/* Header ejecutivo unificado */}
         <header className="relative shrink-0 bg-gradient-to-r from-[#0f2e3a] via-[#133c4b] to-[#164e63] px-5 py-4 text-white sm:py-5">
           <div className="flex items-start justify-between gap-4">

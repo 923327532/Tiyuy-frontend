@@ -62,23 +62,23 @@ export const ACCOUNT_STATE_META: Record<
 > = {
   ACTIVE: {
     label: 'Activo',
-    chip: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
-    dot: 'bg-emerald-500',
+    chip: 'bg-[var(--admin-metric-active-soft)] text-[color:var(--admin-metric-active-text)] ring-[color:color-mix(in_srgb,var(--admin-metric-active-accent)_20%,transparent)]',
+    dot: 'bg-[var(--admin-metric-active-accent)]',
   },
   IN_REVIEW: {
     label: 'En revisión',
-    chip: 'bg-amber-50 text-amber-700 ring-amber-600/20',
-    dot: 'bg-amber-500',
+    chip: 'bg-[var(--admin-metric-pending-soft)] text-[color:var(--admin-metric-pending-text)] ring-[color:color-mix(in_srgb,var(--admin-metric-pending-accent)_20%,transparent)]',
+    dot: 'bg-[var(--admin-metric-pending-accent)]',
   },
   SUSPENDED: {
     label: 'Suspendido',
-    chip: 'bg-rose-50 text-rose-700 ring-rose-600/20',
-    dot: 'bg-rose-500',
+    chip: 'bg-[var(--admin-metric-danger-soft)] text-[color:var(--admin-metric-danger-text)] ring-[color:color-mix(in_srgb,var(--admin-metric-danger-accent)_20%,transparent)]',
+    dot: 'bg-[var(--admin-metric-danger-accent)]',
   },
   CLAIM_PENDING: {
     label: 'Reclamo pendiente',
-    chip: 'bg-orange-50 text-orange-700 ring-orange-600/20',
-    dot: 'bg-orange-500',
+    chip: 'bg-[var(--admin-metric-pending-soft)] text-[color:var(--admin-metric-pending-text)] ring-[color:color-mix(in_srgb,var(--admin-metric-pending-accent)_20%,transparent)]',
+    dot: 'bg-[var(--admin-metric-pending-accent)]',
   },
 };
 

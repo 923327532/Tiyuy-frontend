@@ -5,6 +5,7 @@ import type { UserListItem } from '@/core/domain/entities/Admin';
 import type { UsersFiltersState, UserTableColumn, ViewMode } from '@/presentation/components/admin/users/types/users.types';
 import { UsersFilters } from './filters';
 import { UsersTable } from './table';
+import './table/styles/UsersTable.css';
 import { UsersPagination } from './pagination';
 import { UsersViewToggle } from './view-toolbar';
 import { UsersLoadingState, UsersErrorState, UsersEmptyState } from './page-feedback';
@@ -82,7 +83,7 @@ export function UsersListPanel({
   const effectiveViewMode: ViewMode = isDesktop ? viewMode : 'table';
 
   return (
-    <div className="bg-white rounded-xl shadow-lg border border-slate-100 overflow-hidden">
+    <div className="overflow-hidden rounded-2xl border border-border bg-surface-card shadow-card">
       <UsersFilters
         searchQuery={filters.searchQuery}
         onSearchChange={(value) => setFilters({ searchQuery: value })}

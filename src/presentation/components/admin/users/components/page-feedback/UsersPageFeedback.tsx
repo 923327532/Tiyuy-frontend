@@ -7,8 +7,8 @@ interface LoadingStateProps {
 export function UsersLoadingState({ message = 'Cargando usuarios...' }: LoadingStateProps) {
   return (
     <div className="p-8 flex items-center justify-center">
-      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0f2e3a]" />
-      <span className="ml-3 text-slate-600 text-sm">{message}</span>
+      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[color:var(--admin-metric-total-accent)]" />
+      <span className="ml-3 text-content-secondary text-sm">{message}</span>
     </div>
   );
 }
@@ -22,11 +22,11 @@ export function UsersErrorState({ error, onRetry }: ErrorStateProps) {
   const message = error instanceof Error ? error.message : 'Error desconocido';
   return (
     <div className="p-8 text-center">
-      <div className="text-red-600 mb-3 font-medium text-sm">Error: {message}</div>
+      <div className="mb-3 rounded-lg bg-[var(--admin-metric-danger-soft)] p-3 text-sm font-medium text-[color:var(--admin-metric-danger-text)]">Error: {message}</div>
       <button
         type="button"
         onClick={onRetry}
-        className="px-4 py-2 rounded-lg bg-[#0f2e3a] text-white hover:bg-[#164453] transition-colors text-sm"
+        className="px-4 py-2 rounded-lg bg-[var(--admin-metric-total-text)] text-[color:var(--text-on-brand)] hover:bg-[var(--bg-admin-sidebar-hover)] transition-colors text-sm"
       >
         Reintentar
       </button>
@@ -47,8 +47,8 @@ export function UsersEmptyState({
 }: EmptyStateProps) {
   return (
     <div className="p-8 text-center">
-      <div className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-3">
-        <svg className="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <div className="w-12 h-12 bg-surface-tertiary rounded-full flex items-center justify-center mx-auto mb-3">
+        <svg className="w-6 h-6 text-content-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -57,12 +57,12 @@ export function UsersEmptyState({
           />
         </svg>
       </div>
-      <h4 className="text-base font-medium text-slate-900 mb-2">{title}</h4>
-      <p className="text-slate-500 mb-3 text-sm">{description}</p>
+      <h4 className="text-base font-medium text-content mb-2">{title}</h4>
+      <p className="text-content-secondary mb-3 text-sm">{description}</p>
       <button
         type="button"
         onClick={onClear}
-        className="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors text-sm"
+        className="px-4 py-2 rounded-lg bg-surface-secondary text-content hover:bg-surface-tertiary transition-colors text-sm"
       >
         Limpiar filtros
       </button>

@@ -25,10 +25,10 @@ export function UserContactInfo({ user }: UserContactInfoProps) {
   return (
     <dl className="mt-3 space-y-2">
       <div className="flex min-w-0 items-center gap-2.5">
-        <Mail className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+        <Mail className="h-4 w-4 shrink-0 text-content-secondary" aria-hidden="true" />
         <dt className="sr-only">Correo electrónico</dt>
         <dd className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate text-xs text-slate-600" title={user.email}>
+          <span className="truncate text-xs text-content-secondary" title={user.email}>
             {user.email}
           </span>
           <VerifiedMark verified={Boolean(user.emailVerified)} />
@@ -36,10 +36,10 @@ export function UserContactInfo({ user }: UserContactInfoProps) {
       </div>
 
       <div className="flex min-w-0 items-center gap-2.5">
-        <Phone className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+        <Phone className="h-4 w-4 shrink-0 text-content-secondary" aria-hidden="true" />
         <dt className="sr-only">Teléfono</dt>
         <dd className="flex min-w-0 flex-1 items-center justify-between gap-2">
-          <span className="truncate text-xs text-slate-600">
+          <span className="truncate text-xs text-content-secondary">
             {user.phone || 'Sin teléfono'}
           </span>
           {user.phone && <VerifiedMark verified={Boolean(user.phoneVerified)} />}
@@ -48,9 +48,9 @@ export function UserContactInfo({ user }: UserContactInfoProps) {
 
       {location && (
         <div className="flex min-w-0 items-center gap-2.5">
-          <MapPin className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+          <MapPin className="h-4 w-4 shrink-0 text-content-secondary" aria-hidden="true" />
           <dt className="sr-only">Ubicación</dt>
-          <dd className="truncate text-xs text-slate-600" title={location}>
+          <dd className="truncate text-xs text-content-secondary" title={location}>
             {location}
           </dd>
         </div>

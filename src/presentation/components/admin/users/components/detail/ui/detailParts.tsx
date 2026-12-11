@@ -5,22 +5,22 @@ import type { UserListItem } from '@/core/domain/entities/Admin';
 import type { UserDetailExtras } from '../../../userTypes';
 
 export const CARD =
-  'rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,46,58,0.04)]';
+  'rounded-2xl border border-[color:color-mix(in_srgb,var(--border-color)_80%,transparent)] bg-surface-card shadow-card';
 
 export const LINK =
-  'inline-flex items-center gap-0.5 rounded text-sm font-medium text-[#0f2e3a] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f2e3a]/30';
+  'inline-flex items-center gap-0.5 rounded text-sm font-medium text-content hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--admin-metric-total-accent)]';
 
 export const SECONDARY_BUTTON =
-  'inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-[#0f2e3a] transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f2e3a]/30';
+  'inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-surface-card px-3 text-xs font-medium text-content transition hover:border-border-input hover:bg-surface-secondary disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--admin-metric-total-accent)]';
 
 export type Tone = 'neutral' | 'success' | 'warning' | 'danger' | 'info';
 
 const TONES: Record<Tone, string> = {
-  neutral: 'bg-slate-100 text-slate-700 ring-slate-500/10',
-  success: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
-  warning: 'bg-amber-50 text-amber-700 ring-amber-600/20',
-  danger: 'bg-rose-50 text-rose-700 ring-rose-600/20',
-  info: 'bg-sky-50 text-sky-700 ring-sky-600/20',
+  neutral: 'bg-surface-tertiary text-content ring-[color:color-mix(in_srgb,var(--input-border)_10%,transparent)]',
+  success: 'bg-[var(--admin-metric-active-soft)] text-[color:var(--admin-metric-active-text)] ring-[color:color-mix(in_srgb,var(--admin-metric-active-accent)_20%,transparent)]',
+  warning: 'bg-[var(--admin-metric-pending-soft)] text-[color:var(--admin-metric-pending-text)] ring-[color:color-mix(in_srgb,var(--admin-metric-pending-accent)_20%,transparent)]',
+  danger: 'bg-[var(--admin-metric-danger-soft)] text-[color:var(--admin-metric-danger-text)] ring-[color:color-mix(in_srgb,var(--admin-metric-danger-accent)_20%,transparent)]',
+  info: 'bg-[var(--admin-metric-total-soft)] text-[color:var(--admin-metric-total-text)] ring-[color:color-mix(in_srgb,var(--admin-metric-total-accent)_20%,transparent)]',
 };
 
 export function Chip({
@@ -60,7 +60,7 @@ export function Panel({
       {(title || action) && (
         <div className="mb-4 flex items-center justify-between gap-3">
           {title ? (
-            <h4 className="text-sm font-semibold tracking-tight text-[#0f2e3a]">{title}</h4>
+            <h4 className="text-sm font-semibold tracking-tight text-content">{title}</h4>
           ) : (
             <span />
           )}
@@ -82,9 +82,9 @@ export function Row({
   valueClassName?: string;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 border-b border-slate-100 py-2.5 last:border-0">
-      <span className="text-sm text-slate-500">{label}</span>
-      <span className={`text-right text-sm text-[#0f2e3a] ${valueClassName ?? ''}`}>
+    <div className="flex items-center justify-between gap-4 border-b border-border py-2.5 last:border-0">
+      <span className="text-sm text-content-secondary">{label}</span>
+      <span className={`text-right text-sm text-content ${valueClassName ?? ''}`}>
         {value ?? '—'}
       </span>
     </div>
@@ -96,11 +96,11 @@ export function RowList({ children }: { children: ReactNode }) {
 }
 
 export function EmptyNote({ children }: { children: ReactNode }) {
-  return <p className="text-sm text-slate-500">{children}</p>;
+  return <p className="text-sm text-content-secondary">{children}</p>;
 }
 
 export function ListBody({ children }: { children: ReactNode }) {
-  return <ul className="divide-y divide-slate-100 -my-2.5">{children}</ul>;
+  return <ul className="divide-y divide-[color:var(--border-color)] -my-2.5">{children}</ul>;
 }
 
 export function ItemRow({
@@ -117,8 +117,8 @@ export function ItemRow({
   return (
     <li className="flex items-start justify-between gap-4 py-3">
       <div className="min-w-0">
-        <p className="truncate text-sm font-medium text-[#0f2e3a]">{title}</p>
-        {meta ? <p className="mt-0.5 text-xs text-slate-500">{meta}</p> : null}
+        <p className="truncate text-sm font-medium text-content">{title}</p>
+        {meta ? <p className="mt-0.5 text-xs text-content-secondary">{meta}</p> : null}
         {sub ? <div className="mt-1.5">{sub}</div> : null}
       </div>
       {right ? <div className="shrink-0 text-right">{right}</div> : null}

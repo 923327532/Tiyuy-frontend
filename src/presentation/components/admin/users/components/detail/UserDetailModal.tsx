@@ -90,12 +90,13 @@ export function UserDetailModal({
 
   return (
     <AdminDetailShell
+      className="admin-users-detail"
       isOpen={isOpen}
       onClose={onClose}
       title={getFullName(user)}
       subtitle={
         <>
-          <Mail className="h-3.5 w-3.5 shrink-0 text-teal-300" />
+          <Mail className="h-3.5 w-3.5 shrink-0" />
           <span className="truncate">{user.email}</span>
         </>
       }
@@ -104,11 +105,11 @@ export function UserDetailModal({
       avatarDisabled={!user.enabled}
       badges={
         <>
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-teal-100 ring-1 ring-white/20">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--admin-metric-total-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[color:var(--admin-metric-total-text)]">
             <UserIcon className="h-3 w-3" />
             {ROLE_LABELS[role] ?? role}
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white ring-1 ring-white/20">
+          <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${stateMeta.chip}`}>
             <span className={`h-1.5 w-1.5 rounded-full ${stateMeta.dot}`} />
             {stateMeta.label}
           </span>

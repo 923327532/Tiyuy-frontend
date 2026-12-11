@@ -6,6 +6,7 @@ import { UsersHeader, UsersStats, UsersListPanel, UsersModalsPanel } from './com
 import { getUserConditionalColumns, getUsersSummary } from './config';
 import { useUsers } from './hooks/useUsers';
 import { AdminActionErrorModal } from '@/presentation/components/admin/shared/action-modal/AdminActionErrorModal';
+import './UsersPage.css';
 
 export function UsersPage() {
   const u = useUsers();
@@ -23,7 +24,7 @@ export function UsersPage() {
   const displayUser = u.userDetailData || u.selectedUser;
 
   return (
-    <div className="admin-page space-y-4 sm:space-y-6">
+    <div className="admin-page admin-users-page space-y-4 sm:space-y-6">
       <UsersHeader />
 
       <UsersStats

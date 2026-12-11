@@ -1,0 +1,257 @@
+.admin-users-page .users-table__container thead {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+.admin-users-page .users-table__container th {
+  color: var(--text-secondary);
+}
+
+.admin-users-page .users-table__container th:hover,
+.admin-users-page .users-table__container td {
+  color: var(--text-primary);
+}
+
+.admin-users-page .users-table__container tbody > tr {
+  border-color: var(--border-color);
+}
+
+.admin-users-page .users-table__container tbody > tr:nth-child(even) {
+  background-color: var(--bg-secondary);
+}
+
+.admin-users-page .users-table__container tbody > tr:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.admin-users-page .users-table__container tbody > tr:has(> td:first-child [aria-checked='true']) {
+  background-color: var(--brand-primary-light);
+}
+
+.admin-users-page .users-table__container [role='checkbox'] {
+  background-color: var(--bg-card);
+  border-color: var(--input-border);
+}
+
+.admin-users-page .users-table__container [role='checkbox']:is(:hover, :focus-visible) {
+  border-color: var(--admin-metric-total-accent);
+  --tw-ring-color: var(--admin-metric-total-accent);
+}
+
+.admin-users-page .users-table__container [role='checkbox']:is([aria-checked='true'], [aria-checked='mixed']) {
+  background-color: var(--admin-metric-total-text);
+  border-color: var(--admin-metric-total-text);
+  color: var(--text-on-brand);
+}
+
+.admin-users-detail {
+  background-color: var(--bg-secondary);
+}
+
+.admin-users-detail > header {
+  background-image: linear-gradient(to right, var(--bg-admin-sidebar), var(--admin-metric-total-text));
+  color: var(--text-on-brand);
+}
+
+.admin-users-detail > header :is(h3, button) {
+  color: var(--text-on-brand);
+}
+
+.admin-users-detail > nav,
+.admin-users-detail > footer {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.admin-users-detail > nav [role='tab'] {
+  color: var(--text-secondary);
+}
+
+.admin-users-detail > nav [role='tab']:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.admin-users-detail > nav [role='tab'][aria-selected='true'] {
+  background-color: var(--admin-metric-total-text);
+  color: var(--text-on-brand);
+}
+
+.admin-users-detail > nav [role='tab'] span + span {
+  background-color: var(--admin-metric-pending-soft);
+  color: var(--admin-metric-pending-text);
+}
+
+.admin-users-detail > footer > div:first-child {
+  color: var(--text-secondary);
+}
+
+.admin-users-detail > footer button {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.admin-users-detail > footer button:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.admin-users-page .action-confirm-modal__surface {
+  --acm-brand: var(--admin-metric-total-accent);
+  --acm-bg: var(--bg-card);
+  --acm-bg-subtle: var(--bg-secondary);
+  --acm-bg-muted: var(--bg-tertiary);
+  --acm-border: var(--border-color);
+  --acm-border-strong: var(--input-border);
+  --acm-text-primary: var(--text-primary);
+  --acm-text-secondary: var(--text-secondary);
+  --acm-text-tertiary: var(--text-secondary);
+  --acm-text-muted: var(--text-secondary);
+  --acm-shadow-sm: var(--shadow-card);
+  --acm-shadow-md: var(--shadow-card-hover);
+  --acm-shadow-lg: var(--shadow-lg);
+}
+
+.admin-users-page .action-confirm-modal__surface--success {
+  --acm-accent: var(--admin-metric-active-text);
+  --acm-accent-soft: var(--admin-metric-active-soft);
+  --acm-accent-hover: var(--color-success-on-light);
+  --acm-accent-glow: var(--admin-metric-active-soft);
+}
+
+.admin-users-page .action-confirm-modal__surface--warning {
+  --acm-accent: var(--admin-metric-pending-text);
+  --acm-accent-soft: var(--admin-metric-pending-soft);
+  --acm-accent-hover: var(--color-warning-on-light);
+  --acm-accent-glow: var(--admin-metric-pending-soft);
+}
+
+.admin-users-page .action-confirm-modal__surface--danger {
+  --acm-accent: var(--admin-metric-danger-text);
+  --acm-accent-soft: var(--admin-metric-danger-soft);
+  --acm-accent-hover: var(--color-danger-on-light);
+  --acm-accent-glow: var(--admin-metric-danger-soft);
+}
+
+.admin-users-page .action-confirm-modal__btn--confirm {
+  color: var(--text-on-brand);
+}
+
+
+/* Shared controls also appear in other admin views. */
+.admin-users-page {
+  --uf-brand: var(--admin-metric-total-text);
+  --uf-brand-soft: var(--admin-metric-total-soft);
+  --uf-success: var(--admin-metric-active-text);
+  --uf-success-soft: var(--admin-metric-active-soft);
+  --uf-success-glow: var(--admin-metric-active-soft);
+  --uf-danger: var(--admin-metric-danger-text);
+  --uf-danger-soft: var(--admin-metric-danger-soft);
+  --uf-danger-glow: var(--admin-metric-danger-soft);
+  --uf-bg: var(--bg-card);
+  --uf-bg-subtle: var(--bg-secondary);
+  --uf-bg-muted: var(--bg-tertiary);
+  --uf-border: var(--border-color);
+  --uf-border-hover: var(--input-border);
+  --uf-border-strong: var(--input-border);
+  --uf-text-primary: var(--text-primary);
+  --uf-text-secondary: var(--text-secondary);
+  --uf-text-tertiary: var(--text-secondary);
+  --uf-text-muted: var(--text-secondary);
+  --uf-shadow-sm: var(--shadow-card);
+  --uf-shadow-md: var(--shadow-card-hover);
+  --ut-brand: var(--admin-metric-total-text);
+  --ut-brand-soft: var(--admin-metric-total-soft);
+  --ut-success: var(--admin-metric-active-text);
+  --ut-success-soft: var(--admin-metric-active-soft);
+  --ut-success-glow: var(--admin-metric-active-soft);
+  --ut-warning: var(--admin-metric-pending-text);
+  --ut-warning-soft: var(--admin-metric-pending-soft);
+  --ut-warning-glow: var(--admin-metric-pending-soft);
+  --ut-danger: var(--admin-metric-danger-text);
+  --ut-danger-soft: var(--admin-metric-danger-soft);
+  --ut-danger-glow: var(--admin-metric-danger-soft);
+  --ut-info: var(--admin-metric-total-text);
+  --ut-info-soft: var(--admin-metric-total-soft);
+  --ut-info-glow: var(--admin-metric-total-soft);
+  --ut-neutral: var(--text-secondary);
+  --ut-neutral-soft: var(--bg-tertiary);
+  --ut-bg: var(--bg-card);
+  --ut-bg-subtle: var(--bg-secondary);
+  --ut-bg-hover: var(--bg-secondary);
+  --ut-border: var(--border-color);
+  --ut-border-strong: var(--input-border);
+  --ut-text-primary: var(--text-primary);
+  --ut-text-secondary: var(--text-secondary);
+  --ut-text-tertiary: var(--text-secondary);
+  --ut-text-muted: var(--text-secondary);
+  --ut-shadow-sm: var(--shadow-card);
+  --up-brand: var(--admin-metric-total-text);
+  --up-brand-soft: var(--admin-metric-total-soft);
+  --up-brand-hover: var(--bg-admin-sidebar-hover);
+  --up-bg: var(--bg-card);
+  --up-bg-subtle: var(--bg-secondary);
+  --up-border: var(--border-color);
+  --up-border-strong: var(--input-border);
+  --up-text-primary: var(--text-primary);
+  --up-text-secondary: var(--text-secondary);
+  --up-text-tertiary: var(--text-secondary);
+  --up-text-muted: var(--text-secondary);
+  --up-shadow-sm: var(--shadow-card);
+  --up-shadow-md: var(--shadow-card-hover);
+  --rcm-brand: var(--admin-metric-total-text);
+  --rcm-brand-soft: var(--admin-metric-total-soft);
+  --rcm-brand-hover: var(--bg-admin-sidebar-hover);
+  --rcm-brand-glow: var(--admin-metric-total-soft);
+  --rcm-user: var(--admin-metric-active-text);
+  --rcm-user-soft: var(--admin-metric-active-soft);
+  --rcm-agent: var(--admin-metric-total-text);
+  --rcm-agent-soft: var(--admin-metric-total-soft);
+  --rcm-developer: var(--text-admin-sidebar);
+  --rcm-developer-soft: var(--bg-admin-sidebar);
+  --rcm-admin: var(--admin-metric-danger-text);
+  --rcm-admin-soft: var(--admin-metric-danger-soft);
+  --rcm-bg: var(--bg-card);
+  --rcm-bg-subtle: var(--bg-secondary);
+  --rcm-bg-muted: var(--bg-tertiary);
+  --rcm-border: var(--border-color);
+  --rcm-border-strong: var(--input-border);
+  --rcm-text-primary: var(--text-primary);
+  --rcm-text-secondary: var(--text-secondary);
+  --rcm-text-tertiary: var(--text-secondary);
+  --rcm-text-muted: var(--text-secondary);
+  --rcm-danger: var(--admin-metric-danger-text);
+  --rcm-shadow-sm: var(--shadow-card);
+  --rcm-shadow-md: var(--shadow-card-hover);
+  --rcm-shadow-lg: var(--shadow-lg);
+}
+
+.admin-users-page .users-table__badge--success > span[aria-hidden='true'] {
+  background-color: var(--ut-success);
+  box-shadow: 0 0 0 2px var(--ut-success-soft);
+}
+
+.admin-users-page .users-table__badge--danger > span[aria-hidden='true'] {
+  background-color: var(--ut-danger);
+  box-shadow: 0 0 0 2px var(--ut-danger-soft);
+}
+
+.admin-users-page .users-table__badge--warning > span[aria-hidden='true'] {
+  background-color: var(--ut-warning);
+  box-shadow: 0 0 0 2px var(--ut-warning-soft);
+}
+
+.admin-users-page .users-pagination__size-select:focus {
+  box-shadow: 0 0 0 3px var(--up-brand-soft);
+}
+
+.admin-users-page .users-pagination__page--active {
+  color: var(--text-on-brand);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.admin-users-page .role-change-modal__btn--confirm {
+  color: var(--text-on-brand);
+  box-shadow: var(--shadow-card);
+}
