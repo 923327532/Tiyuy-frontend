@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { ProtectedRoute } from '@/presentation/components/auth/ProtectedRoute';
 import { useAuthStore } from '@/presentation/store/authStore';
-import { usePathname, useRouter } from 'next/navigation';
 import { toast } from '@/presentation/store/toastStore';
 import { axiosClient } from '@/infrastructure/api/axios-client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -14,6 +13,9 @@ import { UserAvatar } from '@/presentation/components/shared/UserAvatar';
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 const ALLOWED_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp'];
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+
+const LOCATION_FIELD_CLASS =
+  'h-12 w-full min-w-0 rounded-xl border border-border-input bg-surface-card px-4 text-sm text-content outline-none transition-colors focus:border-[color:var(--admin-metric-total-accent)] focus:ring-2 focus:ring-[color:var(--admin-metric-total-accent)]';
 
 // Hooks para API - Mismos que usa el perfil de usuario
 function useCurrentUser() {
@@ -78,9 +80,6 @@ function useUploadProfilePhoto() {
       queryClient.invalidateQueries({ queryKey: ['current-user'] });
       queryClient.invalidateQueries({ queryKey: ['user-profile'] });
     },
-    onError: (error: any) => {
-      console.error('Error uploading photo:', error);
-    },
   });
 }
 
@@ -102,9 +101,6 @@ function useUpdateEmail() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['current-user'] });
-    },
-    onError: (error: any) => {
-      console.error('Email update error:', error);
     },
   });
 }
@@ -195,9 +191,7 @@ export default function AdminProfilePage() {
     });
   };
 
-  const themeClasses = theme === 'dark' ? 'dark bg-gray-900 text-white' : 'bg-gray-50 text-gray-900';
   const fontSizeClass = fontSize === 'small' ? 'text-sm' : fontSize === 'large' ? 'text-lg' : 'text-base';
-  const mainContentStyle = { backgroundColor: crmBackground };
   
   const changePassword = useChangePassword();
   const updateEmail = useUpdateEmail();
@@ -257,52 +251,41 @@ export default function AdminProfilePage() {
     { value: 'America/Los_Angeles', label: 'Los Angeles (GMT-8/-7)' },
   ];
 
-  const crmColors = [
-    { name: 'Blanco', value: '#ffffff', class: 'bg-white' },
-    { name: 'Gris Claro', value: '#f8fafc', class: 'bg-slate-50' },
-    { name: 'Verde Menta', value: '#ecfdf5', class: 'bg-emerald-50' },
-    { name: 'Azul Cielo', value: '#eff6ff', class: 'bg-blue-50' },
-    { name: 'Calido', value: '#fff7ed', class: 'bg-orange-50' },
-    { name: 'Personalizado', value: 'custom', class: 'bg-gradient-to-br from-teal-400 to-emerald-500' },
-  ];
-
   return (
     <ProtectedRoute>
-      <div className={`min-h-screen ${themeClasses} ${fontSizeClass}`} style={mainContentStyle}>
-        <main className="overflow-auto">
+      <div className={`admin-page ${theme === 'dark' ? 'dark' : ''} ${fontSizeClass}`}>
+        <div className="space-y-4 sm:space-y-6">
           {isLoadingUser && (
             <div className="flex items-center justify-center h-64">
-              <div className="flex items-center gap-3 text-gray-500">
-                <div className="w-6 h-6 border-2 border-teal-500 border-t-transparent rounded-full animate-spin"></div>
+              <div className="flex items-center gap-3 text-content-secondary">
+                <div className="w-6 h-6 border-2 border-[color:var(--admin-metric-total-accent)] border-t-transparent rounded-full animate-spin"></div>
                 <span>Cargando...</span>
               </div>
             </div>
           )}
           
-          <header className="bg-white border-b border-gray-200 sticky top-0 z-10">
-            <div className="px-4 sm:px-8 py-3 sm:py-4">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div>
-                  <h1 className="text-xl sm:text-2xl font-bold text-gray-900">Mi Perfil</h1>
-                  <p className="text-gray-500 text-xs sm:text-sm mt-0.5">Gestiona tu cuenta y preferencias</p>
-                </div>
-                <button
-                  onClick={handleSavePreferences}
-                  disabled={updatePreferences.isPending}
-                  className="w-full sm:w-auto px-4 sm:px-6 py-2.5 sm:py-2 bg-teal-600 text-white rounded-xl font-medium hover:bg-teal-700 transition-colors disabled:opacity-50 text-sm"
-                >
-                  { updatePreferences.isPending ? 'Guardando...' : 'Guardar Cambios' }
-                </button>
+          <header className="sticky top-0 z-10 rounded-2xl border border-border bg-surface-card px-5 py-4 shadow-card sm:px-7 sm:py-5">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h1 className="text-xl sm:text-2xl font-bold text-content">Mi Perfil</h1>
+                <p className="text-content-secondary text-xs sm:text-sm mt-0.5">Gestiona tu cuenta y preferencias</p>
               </div>
+              <button
+                onClick={handleSavePreferences}
+                disabled={updatePreferences.isPending}
+                className="w-full sm:w-auto px-4 sm:px-6 py-2.5 sm:py-2 bg-[var(--admin-metric-total-text)] text-[color:var(--text-on-brand)] rounded-xl font-medium hover:bg-[var(--bg-admin-sidebar-hover)] transition-colors disabled:opacity-50 text-sm"
+              >
+                { updatePreferences.isPending ? 'Guardando...' : 'Guardar Cambios' }
+              </button>
             </div>
           </header>
 
-          <div className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-4 sm:space-y-6 lg:space-y-8">
+          <div className="space-y-4 sm:space-y-6">
             {/* Profile Photo and Identity */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2"><User className="w-5 h-5" /> Identidad</h2>
+            <div className="rounded-2xl border border-border bg-surface-card p-4 shadow-card sm:p-6">
+              <h2 className="text-lg font-bold text-content mb-6 flex items-center gap-2"><User className="w-5 h-5" /> Identidad</h2>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 {/* Profile Photo */}
                 <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6">
                   <div className="relative shrink-0">
@@ -314,26 +297,26 @@ export default function AdminProfilePage() {
                       <UserAvatar size="xl" />
                     )}
                     {uploadPhoto.isPending && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-black/30 rounded-full">
-                        <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                      <div className="absolute inset-0 flex items-center justify-center bg-[var(--overlay-light)] rounded-full">
+                        <div className="w-6 h-6 border-2 border-[color:var(--text-on-brand)] border-t-transparent rounded-full animate-spin"></div>
                       </div>
                     )}
                     <button
                       onClick={() => fileInputRef.current?.click()}
                       disabled={uploadPhoto.isPending}
-                      className="absolute -bottom-1 -right-1 w-7 h-7 sm:w-8 sm:h-8 bg-white rounded-full shadow-lg flex items-center justify-center text-teal-600 hover:bg-teal-50 transition-colors border border-gray-200 disabled:opacity-50"
+                      className="absolute -bottom-1 -right-1 w-7 h-7 sm:w-8 sm:h-8 bg-surface-card rounded-full shadow-lg flex items-center justify-center text-content hover:bg-surface-tertiary transition-colors border border-border disabled:opacity-50"
                     >
                       <Camera className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </button>
                     <input ref={fileInputRef} type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" className="hidden" onChange={handlePhotoUpload}/>
                   </div>
                   <div className="text-center sm:text-left">
-                    <h3 className="font-semibold text-gray-900">Foto de Perfil</h3>
-                    <p className="text-sm text-gray-500 mb-3">JPG, PNG. Maximo 2MB.</p>
+                    <h3 className="font-semibold text-content">Foto de Perfil</h3>
+                    <p className="text-sm text-content-secondary mb-3">JPG, PNG. Maximo 2MB.</p>
                     <button
                       onClick={() => fileInputRef.current?.click()}
                       disabled={uploadPhoto.isPending}
-                      className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors disabled:opacity-50"
+                      className="px-4 py-2 bg-surface-tertiary text-content rounded-lg text-sm font-medium hover:bg-surface-secondary transition-colors disabled:opacity-50"
                     >
                       {uploadPhoto.isPending ? 'Subiendo...' : 'Cambiar Foto'}
                     </button>
@@ -342,100 +325,115 @@ export default function AdminProfilePage() {
 
                 {/* Verificacion de Identidad */}
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                  <h3 className="font-semibold text-content mb-4 flex items-center gap-2">
                     <CheckCircle className="w-4 h-4" /> Verificacion
                     {user?.isVerified && (
-                      <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full font-medium">Verificado</span>
+                      <span className="px-2 py-0.5 bg-[var(--admin-metric-active-soft)] text-[color:var(--admin-metric-active-text)] text-xs rounded-full font-medium">Verificado</span>
                     )}
                   </h3>
                   
                   <div className="space-y-3">
-                    <div className="bg-gray-50 px-4 py-3 rounded-xl border border-gray-200">
-                      <label className="block text-xs text-gray-500 mb-1">Numero de Documento</label>
+                    <div className="bg-surface-secondary px-4 py-3 rounded-xl border border-border">
+                      <label className="block text-xs text-content-secondary mb-1">Numero de Documento</label>
                       <div className="flex items-center gap-2">
-                        <span className="shrink-0 px-2 py-0.5 bg-teal-100 text-teal-700 text-xs font-medium rounded">DNI</span>
-                        <span className="font-semibold text-gray-900 truncate">{user?.dni || 'No disponible'}</span>
+                        <span className="shrink-0 px-2 py-0.5 bg-[var(--admin-metric-total-soft)] text-[color:var(--admin-metric-total-text)] text-xs font-medium rounded">DNI</span>
+                        <span className="font-semibold text-content truncate">{user?.dni || 'No disponible'}</span>
                       </div>
-                      <p className="text-xs text-gray-400 mt-2">Tu DNI esta vinculado a tu cuenta</p>
+                      <p className="text-xs text-content-secondary mt-2">Tu DNI esta vinculado a tu cuenta</p>
                     </div>
                     
-                    <p className="text-xs text-gray-500">La verificacion de identidad mejora la confianza en tu cuenta.</p>
+                    <p className="text-xs text-content-secondary">La verificacion de identidad mejora la confianza en tu cuenta.</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Localizacion */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2"><Globe className="w-5 h-5" /> Ubicacion</h2>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {/* Zona Horaria */}
-                <div>
-                  <h3 className="font-semibold text-gray-900 mb-4">Zona Horaria</h3>
+            <section aria-labelledby="profile-location-title" className="rounded-2xl border border-border bg-surface-card p-4 shadow-card sm:p-6">
+              <h2 id="profile-location-title" className="mb-6 flex items-center gap-2 text-lg font-bold text-content">
+                <Globe className="h-5 w-5" aria-hidden="true" />
+                Ubicación
+              </h2>
+
+              <div className="grid gap-6 lg:grid-cols-2">
+                <div className="min-w-0 space-y-2">
+                  <label htmlFor="profile-timezone" className="block text-sm font-medium text-content">
+                    Zona horaria
+                  </label>
                   <select
+                    id="profile-timezone"
                     value={timezone}
                     onChange={(e) => setTimezone(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition-all"
+                    className={LOCATION_FIELD_CLASS}
+                    aria-describedby="profile-timezone-help"
                   >
                     {timezones.map((tz) => (
                       <option key={tz.value} value={tz.value}>{tz.label}</option>
                     ))}
                   </select>
-                  <p className="text-xs text-gray-500 mt-2">Se usara para mostrar fechas y horas correctamente.</p>
+                  <p id="profile-timezone-help" className="text-xs text-content-secondary">
+                    Se usará para mostrar fechas y horas correctamente.
+                  </p>
                 </div>
 
-                {/* Pais y Ciudad */}
-                <div>
-                  <h3 className="font-semibold text-gray-900 mb-4">Ubicacion</h3>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-sm text-gray-600 mb-1 block">Pais</label>
+                <div className="min-w-0 space-y-2">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="min-w-0 space-y-2">
+                      <label htmlFor="profile-country" className="block text-sm font-medium text-content">
+                        País
+                      </label>
                       <input
+                        id="profile-country"
                         type="text"
                         value={country}
                         onChange={(e) => setCountry(e.target.value)}
-                        placeholder="Ej: Peru"
-                        className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition-all"
+                        placeholder="Ej. Perú"
+                        className={LOCATION_FIELD_CLASS}
+                        aria-describedby="profile-location-help"
                       />
                     </div>
-                    <div>
-                      <label className="text-sm text-gray-600 mb-1 block">Ciudad</label>
+                    <div className="min-w-0 space-y-2">
+                      <label htmlFor="profile-city" className="block text-sm font-medium text-content">
+                        Ciudad
+                      </label>
                       <input
+                        id="profile-city"
                         type="text"
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        placeholder="Ej: Lima"
-                        className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition-all"
+                        placeholder="Ej. Lima"
+                        className={LOCATION_FIELD_CLASS}
+                        aria-describedby="profile-location-help"
                       />
                     </div>
                   </div>
-                  <p className="text-xs text-gray-500 mt-3">Tu ubicacion ayuda a personalizar la experiencia.</p>
+                  <p id="profile-location-help" className="text-xs text-content-secondary">
+                    Tu ubicación ayuda a personalizar la experiencia.
+                  </p>
                 </div>
               </div>
-            </div>
+            </section>
 
             {/* Seguridad */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2"><Lock className="w-5 h-5" /> Seguridad</h2>
+            <div className="rounded-2xl border border-border bg-surface-card p-4 shadow-card sm:p-6">
+              <h2 className="text-lg font-bold text-content mb-6 flex items-center gap-2"><Lock className="w-5 h-5" /> Seguridad</h2>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 {/* Datos de la Cuenta */}
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-gray-900 mb-4">Datos de la Cuenta</h3>
+                  <h3 className="font-semibold text-content mb-4">Datos de la Cuenta</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-sm text-gray-600 mb-1 block">Nombre</label>
-                      <input type="text" value={user?.firstName || ''} readOnly className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-600"/>
+                      <label className="text-sm text-content-secondary mb-1 block">Nombre</label>
+                      <input type="text" value={user?.firstName || ''} readOnly className="w-full px-4 py-3 rounded-xl border border-border bg-surface-secondary text-content-secondary"/>
                     </div>
                     <div>
-                      <label className="text-sm text-gray-600 mb-1 block">Apellido</label>
-                      <input type="text" value={user?.lastName || ''} readOnly className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-600"/>
+                      <label className="text-sm text-content-secondary mb-1 block">Apellido</label>
+                      <input type="text" value={user?.lastName || ''} readOnly className="w-full px-4 py-3 rounded-xl border border-border bg-surface-secondary text-content-secondary"/>
                     </div>
                   </div>
                   
                   <div>
-                    <label className="text-sm text-gray-600 mb-1 block">Email</label>
+                    <label className="text-sm text-content-secondary mb-1 block">Email</label>
                     <div className="flex flex-col sm:flex-row gap-2">
                       <input 
                         type="email" 
@@ -444,42 +442,42 @@ export default function AdminProfilePage() {
                         readOnly={!isEditingEmail}
                         className={`w-full sm:flex-1 px-4 py-3 rounded-xl border outline-none transition-all ${
                           isEditingEmail 
-                            ? 'border-teal-500 ring-2 ring-teal-200 bg-white' 
-                            : 'border-gray-200 bg-gray-50 text-gray-600'
+                            ? 'border-[color:var(--admin-metric-total-accent)] ring-2 ring-[color:var(--admin-metric-total-accent)] bg-surface-card text-content'
+                            : 'border-border bg-surface-secondary text-content-secondary'
                         }`}
                       />
                       {isEditingEmail ? (
                         <button
                           onClick={handleUpdateEmail}
                           disabled={updateEmail.isPending}
-                          className="w-full sm:w-auto px-4 py-3 sm:py-2 bg-teal-600 text-white rounded-xl font-medium hover:bg-teal-700 disabled:opacity-50 transition-colors"
+                          className="w-full sm:w-auto px-4 py-3 sm:py-2 bg-[var(--admin-metric-total-text)] text-[color:var(--text-on-brand)] rounded-xl font-medium hover:bg-[var(--bg-admin-sidebar-hover)] disabled:opacity-50 transition-colors"
                         >
                           {updateEmail.isPending ? '...' : 'Guardar'}
                         </button>
                       ) : (
                         <button
                           onClick={() => setIsEditingEmail(true)}
-                          className="w-full sm:w-auto px-4 py-3 sm:py-2 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-colors"
+                          className="w-full sm:w-auto px-4 py-3 sm:py-2 bg-surface-tertiary text-content rounded-xl font-medium hover:bg-surface-secondary transition-colors"
                         >
                           Cambiar
                         </button>
                       )}
                     </div>
-                    <p className="text-xs text-gray-400 mt-1">El email es tu identificador unico en Tiyuy.</p>
+                    <p className="text-xs text-content-secondary mt-1">El email es tu identificador unico en Tiyuy.</p>
                   </div>
                   
                   <div>
-                    <label className="text-sm text-gray-600 mb-1 block">Rol</label>
-                    <input type="text" value={user?.role || ''} readOnly className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-600 capitalize"/>
+                    <label className="text-sm text-content-secondary mb-1 block">Rol</label>
+                    <input type="text" value={user?.role || ''} readOnly className="w-full px-4 py-3 rounded-xl border border-border bg-surface-secondary text-content-secondary capitalize"/>
                   </div>
                 </div>
 
                 {/* Cambio de Contrasena */}
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-[var(--text-primary)] mb-4">Cambiar Contrasena</h3>
+                  <h3 className="font-semibold text-content mb-4">Cambiar Contrasena</h3>
                   
                   <div>
-                    <label className="text-sm text-[var(--text-secondary)] mb-1 block">Contrasena Actual</label>
+                    <label className="text-sm text-content-secondary mb-1 block">Contrasena Actual</label>
                     <div className="relative">
                       <input
                         type="password"
@@ -487,13 +485,13 @@ export default function AdminProfilePage() {
                         value={currentPassword}
                         onChange={(e) => setCurrentPassword(e.target.value)}
                         placeholder="Ingresa tu contrasena actual para verificar tu identidad"
-                        className="w-full px-4 py-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-primary)] focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-border-input bg-surface-card text-content focus:border-[color:var(--admin-metric-total-accent)] focus:ring-2 focus:ring-[color:var(--admin-metric-total-accent)] outline-none transition-all"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-sm text-[var(--text-secondary)] mb-1 block">Nueva Contrasena</label>
+                    <label className="text-sm text-content-secondary mb-1 block">Nueva Contrasena</label>
                     <div className="relative">
                       <input
                         type={visiblePasswords.new ? 'text' : 'password'}
@@ -501,16 +499,16 @@ export default function AdminProfilePage() {
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
                         placeholder="Minimo 6 caracteres"
-                        className="w-full px-4 pr-12 py-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-primary)] focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition-all"
+                        className="w-full px-4 pr-12 py-3 rounded-xl border border-border-input bg-surface-card text-content focus:border-[color:var(--admin-metric-total-accent)] focus:ring-2 focus:ring-[color:var(--admin-metric-total-accent)] outline-none transition-all"
                       />
-                      <button type="button" onClick={() => setVisiblePasswords((state) => ({ ...state, new: !state.new }))} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] hover:text-teal-600" aria-label={visiblePasswords.new ? 'Ocultar contrasena' : 'Mostrar contrasena'}>
+                      <button type="button" onClick={() => setVisiblePasswords((state) => ({ ...state, new: !state.new }))} className="absolute right-3 top-1/2 -translate-y-1/2 text-content-secondary hover:text-content" aria-label={visiblePasswords.new ? 'Ocultar contrasena' : 'Mostrar contrasena'}>
                         {visiblePasswords.new ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-sm text-[var(--text-secondary)] mb-1 block">Confirmar Contrasena</label>
+                    <label className="text-sm text-content-secondary mb-1 block">Confirmar Contrasena</label>
                     <div className="relative">
                       <input
                         type={visiblePasswords.confirm ? 'text' : 'password'}
@@ -518,9 +516,9 @@ export default function AdminProfilePage() {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="Repite la nueva contrasena"
-                        className="w-full px-4 pr-12 py-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-primary)] focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition-all"
+                        className="w-full px-4 pr-12 py-3 rounded-xl border border-border-input bg-surface-card text-content focus:border-[color:var(--admin-metric-total-accent)] focus:ring-2 focus:ring-[color:var(--admin-metric-total-accent)] outline-none transition-all"
                       />
-                      <button type="button" onClick={() => setVisiblePasswords((state) => ({ ...state, confirm: !state.confirm }))} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] hover:text-teal-600" aria-label={visiblePasswords.confirm ? 'Ocultar contrasena' : 'Mostrar contrasena'}>
+                      <button type="button" onClick={() => setVisiblePasswords((state) => ({ ...state, confirm: !state.confirm }))} className="absolute right-3 top-1/2 -translate-y-1/2 text-content-secondary hover:text-content" aria-label={visiblePasswords.confirm ? 'Ocultar contrasena' : 'Mostrar contrasena'}>
                         {visiblePasswords.confirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
                     </div>
@@ -529,7 +527,7 @@ export default function AdminProfilePage() {
                   <button
                     onClick={handleChangePassword}
                     disabled={changePassword.isPending}
-                    className="w-full py-3 bg-[var(--brand-primary)] text-white rounded-xl font-medium hover:bg-[var(--brand-primary-hover)] disabled:opacity-50 transition-colors"
+                    className="w-full py-3 bg-[var(--admin-metric-total-text)] text-[color:var(--text-on-brand)] rounded-xl font-medium hover:bg-[var(--bg-admin-sidebar-hover)] disabled:opacity-50 transition-colors"
                   >
                     {changePassword.isPending ? 'Cargando...' : <><Lock className="w-4 h-4 inline mr-1" /> Cambiar Contrasena</>}
                   </button>
@@ -537,67 +535,67 @@ export default function AdminProfilePage() {
               </div>
             </div>
           </div>
-        </main>
+        </div>
       </div>
 
       {/* Modal de error de formato de archivo */}
       {showFormatError && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 overflow-hidden animate-in zoom-in-95">
+        <div className={`fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay-light)] backdrop-blur-sm ${theme === 'dark' ? 'dark' : ''}`}>
+          <div className="bg-surface-card rounded-2xl shadow-2xl max-w-md w-full mx-4 overflow-hidden animate-in zoom-in-95">
             {/* Header con icono */}
-            <div className="bg-red-50 px-6 py-5 flex items-center gap-3 border-b border-red-100">
-              <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center shrink-0">
-                <AlertTriangle className="w-5 h-5 text-red-600" />
+            <div className="bg-surface-secondary px-6 py-5 flex items-center gap-3 border-b border-border">
+              <div className="w-10 h-10 rounded-full bg-[var(--admin-metric-danger-soft)] flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-5 h-5 text-[color:var(--admin-metric-danger-text)]" />
               </div>
               <div>
-                <h3 className="font-bold text-gray-900">Formato no permitido</h3>
-                <p className="text-sm text-gray-500">Solo imágenes JPG, PNG y WEBP</p>
+                <h3 className="font-bold text-content">Formato no permitido</h3>
+                <p className="text-sm text-content-secondary">Solo imágenes JPG, PNG y WEBP</p>
               </div>
             </div>
 
             {/* Cuerpo */}
             <div className="px-6 py-5 space-y-3">
               {formatErrorFile && (
-                <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                <div className="bg-surface-secondary rounded-xl p-4 border border-border">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Archivo</span>
-                    <span className="text-xs text-red-500 font-medium flex items-center gap-1">
+                    <span className="text-xs font-medium text-content-secondary uppercase tracking-wider">Archivo</span>
+                    <span className="flex items-center gap-1 rounded-full bg-[var(--admin-metric-danger-soft)] px-2 py-0.5 text-xs font-medium text-[color:var(--admin-metric-danger-text)]">
                       <XCircle className="w-3 h-3" />
                       Rechazado
                     </span>
                   </div>
-                  <p className="text-sm font-medium text-gray-900 truncate">{formatErrorFile!.name}</p>
-                  <p className="text-xs text-gray-400 mt-1">
-                    Tipo detectado: <span className="font-mono text-gray-500">{formatErrorFile!.type}</span>
+                  <p className="text-sm font-medium text-content truncate">{formatErrorFile!.name}</p>
+                  <p className="text-xs text-content-secondary mt-1">
+                    Tipo detectado: <span className="font-mono text-content-secondary">{formatErrorFile!.type}</span>
                   </p>
                 </div>
               )}
 
               <div className="space-y-2">
-                <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Formatos aceptados</p>
+                <p className="text-xs font-medium text-content-secondary uppercase tracking-wider">Formatos aceptados</p>
                 <div className="flex flex-wrap gap-2">
                   {['JPG', 'JPEG', 'PNG', 'WEBP'].map((fmt) => (
-                    <span key={fmt} className="px-3 py-1 bg-teal-50 text-teal-700 text-xs font-medium rounded-full border border-teal-200">
+                    <span key={fmt} className="px-3 py-1 bg-[var(--admin-metric-total-soft)] text-[color:var(--admin-metric-total-text)] text-xs font-medium rounded-full border border-[color:var(--admin-metric-total-accent)]">
                       .{fmt.toLowerCase()}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 text-xs text-gray-400 bg-amber-50 rounded-lg p-3 border border-amber-200">
-                <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0" />
+              <div className="flex items-center gap-2 text-xs text-[color:var(--admin-metric-pending-text)] bg-[var(--admin-metric-pending-soft)] rounded-lg p-3 border border-[color:var(--admin-metric-pending-accent)]">
+                <AlertTriangle className="w-4 h-4 text-[color:var(--admin-metric-pending-text)] shrink-0" />
                 <span>Selecciona una imagen en formato JPG, PNG o WEBP para continuar.</span>
               </div>
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-4 bg-gray-50 border-t border-gray-100 flex justify-end">
+            <div className="px-6 py-4 bg-surface-secondary border-t border-border flex justify-end">
               <button
                 onClick={() => {
                   setShowFormatError(false);
                   setFormatErrorFile(null);
                 }}
-                className="px-6 py-2.5 bg-teal-600 text-white text-sm font-medium rounded-xl hover:bg-teal-700 transition-colors shadow-sm"
+                className="px-6 py-2.5 bg-[var(--admin-metric-total-text)] text-[color:var(--text-on-brand)] text-sm font-medium rounded-xl hover:bg-[var(--bg-admin-sidebar-hover)] transition-colors shadow-sm"
               >
                 Entendido
               </button>
